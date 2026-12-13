@@ -352,3 +352,34 @@ export class ObnizBleInvalidParameterError extends ObnizError {
     super(21, `${guideMessage}, But input: ${input}`, { cause });
   }
 }
+
+export class ObnizBleUnsupportedOperationError extends ObnizError {
+  constructor(
+    public operation: string,
+    public deviceOS: string,
+    { cause }: { cause?: Error } = {}
+  ) {
+    super(
+      22,
+      `${operation} is not supported by BLE on obnizOS ${deviceOS} (NimBLE).`,
+      { cause }
+    );
+  }
+}
+
+export class ObnizBleOperationFailedError extends ObnizError {
+  constructor(
+    public operation: string,
+    public detail: string,
+    public peripheralAddress?: string,
+    { cause }: { cause?: Error } = {}
+  ) {
+    super(
+      23,
+      `BLE ${operation} failed${
+        peripheralAddress ? ` (peripheral=${peripheralAddress})` : ''
+      }: ${detail}`,
+      { cause }
+    );
+  }
+}

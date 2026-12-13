@@ -5,6 +5,7 @@
 import { ObnizOfflineError } from '../../../ObnizError';
 import { ObnizBLE } from './ble';
 import BleHelper from './bleHelper';
+import { NimblePeripheralBindings } from './protocol/nimble/peripheralBindings';
 import { BleService } from './bleService';
 import { BleDeviceAddress, BleServiceDefine, UUID } from './bleTypes';
 
@@ -66,7 +67,20 @@ export class BlePeripheral {
    * @ignore
    * @private
    */
+  public _getNimbleBindings(): NimblePeripheralBindings | undefined {
+    const binding = this.obnizBle.peripheralBindings;
+    if (binding instanceof NimblePeripheralBindings) {
+      return binding;
+    }
+  }
+
+  /** @ignore */
   public _updateServices() {
+    const native = this._getNimbleBindings();
+    if (native) {
+      native.setServices(this._services);
+      return;
+    }
     const bufData = this._services.map((e) => e.toBufferObj());
     this.obnizBle.peripheralBindings.setServices(bufData);
   }
@@ -103,7 +117,12 @@ export class BlePeripheral {
     this._services.push(service as BleService);
     (service as BleService).peripheral = this;
 
-    this._updateServices();
+    try {
+      this._updateServices();
+    } catch (error) {
+      this._services.pop();
+      throw error;
+    }
   }
 
   /**

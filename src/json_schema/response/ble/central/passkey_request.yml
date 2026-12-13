@@ -1,0 +1,18 @@
+## YAML Template.
+##---
+$schema: http://json-schema.org/draft-04/schema#
+id: "/response/ble/central/passkey_request"
+
+type: object
+required: [passkey_request]
+properties:
+  passkey_request:
+    type: object
+    required: [address, action]
+    additionalProperties: false
+    properties:
+      address: {$ref: "/deviceAddress"}
+      action:
+        type: string
+        enum: [input, unknown]
+        description: "input: send the passkey that the peer shows"

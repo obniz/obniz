@@ -1,0 +1,20 @@
+## YAML Template.
+##---
+$schema: http://json-schema.org/draft-04/schema#
+id: "/request/ble/central/bond_delete"
+related: "/response/ble/central/bond_delete"
+description: "Delete the stored bond of a peer. obnizOS >= 8.0.0"
+
+type: object
+required: [delete_bond]
+properties:
+  delete_bond:
+    type: object
+    required: [address]
+    additionalProperties: false
+    properties:
+      address: {$ref: "/deviceAddress" }
+      address_type:
+        type: string
+        enum: [public, random]
+        default: public

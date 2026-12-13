@@ -6,9 +6,9 @@ related:  "/request/ble/central/characteristic_register_notify"
 deprecated: 3.0.0
 
 type: object
-required: [characteristic_register_notify_result]
+required: [register_notify_characteristic_result]
 properties:
-  characteristic_register_notify_result:
+  register_notify_characteristic_result:
     type: object
     required: [address,service_uuid,characteristic_uuid,result]
     additionalProperties: false
@@ -17,4 +17,5 @@ properties:
       service_uuid: {$ref: "/uuid"}
       characteristic_uuid: {$ref: "/uuid"}
       result:
-        type: boolean
+        type: string
+        enum: [success, failed]

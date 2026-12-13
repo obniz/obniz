@@ -16,3 +16,6 @@ properties:
       status:
         type: string
         enum: [connected, disconnected]
+      mtu:
+        type: integer
+        description: "ATT MTU of the new connection. obnizOS >= 8.0.0"
