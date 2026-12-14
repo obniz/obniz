@@ -17,6 +17,8 @@ const magic = {
   3: [0x83, 0xbc],
   4: [0x83, 0xbc],
   5: [0x83, 0xbc],
+  8: [0x88, 0xbc],
+  9: [0x88, 0xbc],
 };
 
 // battery:       [9, 11, false, 0.01]
@@ -49,7 +51,8 @@ type PresetConfigName =
   | 'triggered'
   | 'triggered_count'
   | 'count'
-  | 'user';
+  | 'user'
+  | 'illuminance';
 
 /** abstract class common to the iBS series iBSシリーズ共通の抽象クラス */
 export abstract class BaseiBS<S> extends ObnizPartsBle<S> {
@@ -173,12 +176,38 @@ export abstract class BaseiBS<S> extends ObnizPartsBle<S> {
       length: 2,
       type: 'unsignedNumLE',
     },
+    /** only for iBS08 / iBS09 (long payload) */
+    illuminance: {
+      index: 9,
+      length: 2,
+      type: 'unsignedNumLE',
+    },
   };
 }
 
 /** abstract class for iBS iBS01のための抽象クラス */
 export abstract class BaseiBS01<S> extends BaseiBS<S> {
   public static readonly CompanyID = [0x59, 0x00];
+}
+
+/**
+ * abstract class for iBS08 / iBS09 (long payload, beacon code 0xBC88)
+ *
+ * iBS08 / iBS09 (長いペイロード、ビーコンコード 0xBC88) のための抽象クラス
+ */
+export abstract class BaseiBS08<S> extends BaseiBS<S> {
+  public static readonly BeaconDataLength: number = 0x1a;
+
+  public static readonly CompanyID = [0x2c, 0x08];
+
+  protected static getUniqueData(
+    series: keyof typeof magic,
+    subtype: number,
+    addLength = 8,
+    scanResponse?: boolean
+  ): { [key in 'magic' | 'subtype']: ObnizBleBeaconStructCheck } {
+    return super.getUniqueData(series, subtype, addLength, scanResponse);
+  }
 }
 
 export default BaseiBS;

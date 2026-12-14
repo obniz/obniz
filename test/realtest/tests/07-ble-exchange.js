@@ -21,7 +21,7 @@ describe('7-ble-exchange', function () {
     obnizA.ble.peripheral.addService(service);
     const ad = service.advData;
     obnizA.ble.advertisement.setAdvData(ad);
-    obnizA.ble.advertisement.start();
+    await obnizA.ble.advertisement.startWait();
 
     let found = false;
     const expectedValue = [2, 1, 6, 3, 2, 0, 0];
@@ -59,7 +59,7 @@ describe('7-ble-exchange', function () {
       localName,
     });
     obnizA.ble.advertisement.setAdvData(ad);
-    obnizA.ble.advertisement.start();
+    await obnizA.ble.advertisement.startWait();
 
     let found = false;
     // let expectedValue = [2, 1, 6, 3, 2, 1, 0];

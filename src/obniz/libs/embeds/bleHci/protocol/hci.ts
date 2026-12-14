@@ -316,12 +316,12 @@ export class Hci extends EventEmitter<HciEventTypes> {
   } = {};
   private _extendedAdvertiseJoinData: any = {};
 
+  private readonly _onClose = () => this.stateChange('poweredOff');
+
   constructor(obnizHci: any) {
     super();
     this._obnizHci = obnizHci;
-    this._obnizHci.Obniz.on('_close', () => {
-      this.stateChange('poweredOff');
-    });
+    this._obnizHci.Obniz.on('_close', this._onClose);
 
     this._socket = {
       write: (data: any) => {
@@ -349,6 +349,16 @@ export class Hci extends EventEmitter<HciEventTypes> {
   public _reset() {
     this.stateChange('poweredOff');
     this.resetBuffers();
+  }
+
+  public dispose() {
+    this._reset();
+    this._obnizHci.Obniz.removeListener('_close', this._onClose);
+    if (this._obnizHci.onread === this._obnizHci.hciProtocolOnSocketData) {
+      this._obnizHci.onread = ObnizBLEHci.prototype.onread;
+    }
+    delete this._obnizHci.hciProtocolOnSocketData;
+    this.removeAllListeners();
   }
 
   /**

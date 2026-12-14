@@ -1,0 +1,20 @@
+## YAML Template.
+##---
+$schema: http://json-schema.org/draft-04/schema#
+id: "/response/ble/central/bond_delete"
+
+type: object
+required: [delete_bond_result]
+properties:
+  delete_bond_result:
+    type: object
+    required: [address, result]
+    additionalProperties: false
+    properties:
+      address: {$ref: "/deviceAddress"}
+      result:
+        type: string
+        enum: [success, failed]
+      status:
+        type: integer
+        description: "0 on success, otherwise the error code of obnizOS"

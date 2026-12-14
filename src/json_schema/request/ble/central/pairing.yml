@@ -1,0 +1,20 @@
+## YAML Template.
+##---
+$schema: http://json-schema.org/draft-04/schema#
+id: "/request/ble/central/pairing"
+related: "/response/ble/central/pairing"
+description: "Encrypt the link. A stored bond is used when there is one, otherwise the device pairs. obnizOS >= 8.0.0"
+
+type: object
+required: [pairing]
+properties:
+  pairing:
+    type: object
+    required: [address]
+    additionalProperties: false
+    properties:
+      address: {$ref: "/deviceAddress" }
+      io_capability:
+        type: string
+        enum: [none, keyboard]
+        default: none

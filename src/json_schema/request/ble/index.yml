@@ -5,6 +5,8 @@ id: "/request/ble"
 basePath: "ble"
 
 "anyOf":
+  - {$ref: "/request/ble/initialize" }
+  - {$ref: "/request/ble/deinitialize" }
   - {$ref: "/request/ble/peripheral" }
   - {$ref: "/request/ble/central" }
   - {$ref: "/request/ble/security" }

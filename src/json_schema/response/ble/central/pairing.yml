@@ -1,0 +1,24 @@
+## YAML Template.
+##---
+$schema: http://json-schema.org/draft-04/schema#
+id: "/response/ble/central/pairing"
+
+type: object
+required: [pairing_result]
+properties:
+  pairing_result:
+    type: object
+    required: [address, result]
+    additionalProperties: false
+    properties:
+      address: {$ref: "/deviceAddress"}
+      result:
+        type: string
+        enum: [success, failed]
+      status:
+        type: integer
+        description: "0 on success, otherwise the error code of obnizOS"
+      encrypted: {type: boolean}
+      authenticated: {type: boolean}
+      bonded: {type: boolean}
+      key_size: {type: integer}

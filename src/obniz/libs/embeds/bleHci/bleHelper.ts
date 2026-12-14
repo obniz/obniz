@@ -4,6 +4,50 @@
  */
 import { BleDeviceAddress, UUID } from './bleTypes';
 
+/** Validate access before exposing a local characteristic. */
+export const gattPermissionBits = (
+  properties: string[],
+  permissions?: string[]
+): number => {
+  const expected =
+    (properties.includes('read') ? 0x01 : 0) |
+    (properties.includes('write') ||
+    properties.includes('write_without_response')
+      ? 0x10
+      : 0);
+  if (permissions === undefined) return expected;
+  if (
+    !Array.isArray(permissions) ||
+    permissions.some((p) => p !== 'read' && p !== 'write')
+  ) {
+    throw new Error('Only read and write GATT permissions are supported.');
+  }
+  const requested =
+    (permissions.includes('read') ? 0x01 : 0) |
+    (permissions.includes('write') ? 0x10 : 0);
+  if (requested !== expected) {
+    throw new Error(
+      'GATT permissions must match the read and write properties of the characteristic.'
+    );
+  }
+  return requested;
+};
+
+/**
+ * Access of the peer to a local descriptor. Peers can only read it unless
+ * told otherwise, as on obnizOS 7.
+ */
+export const descriptorPermissions = (permissions?: string[]): string[] => {
+  if (permissions === undefined) return ['read'];
+  if (
+    !Array.isArray(permissions) ||
+    permissions.some((p) => p !== 'read' && p !== 'write')
+  ) {
+    throw new Error('Only read and write GATT permissions are supported.');
+  }
+  return ['read', 'write'].filter((p) => permissions.includes(p));
+};
+
 export class BleHelper {
   uuidFilter(uuid: string | UUID): UUID {
     return uuid.toLowerCase().replace(/[^0-9abcdef]/g, '');

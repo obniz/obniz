@@ -1,0 +1,26 @@
+## YAML Template.
+##---
+$schema: http://json-schema.org/draft-04/schema#
+id: "/response/ble/central/bond_get"
+
+type: object
+required: [get_bond_result]
+properties:
+  get_bond_result:
+    type: object
+    required: [address, result]
+    additionalProperties: false
+    properties:
+      address: {$ref: "/deviceAddress"}
+      result:
+        type: string
+        enum: [success, failed]
+      status:
+        type: integer
+        description: "0 on success, otherwise the error code of obnizOS"
+      key_size: {type: integer}
+      authenticated: {type: boolean}
+      secure_connection: {type: boolean}
+      ediv: {type: integer}
+      rand: {$ref: "/dataArray"}
+      ltk: {$ref: "/dataArray"}
