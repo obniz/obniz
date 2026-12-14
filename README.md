@@ -31,7 +31,7 @@
 - ☁️ **Cloud Connected** — Control devices remotely via WebSocket
 - ⚡ **Real-time** — Low latency hardware control over the internet
 
-## BLE compatibility in v5.0.0-beta.0
+## BLE compatibility in v5.0.0-beta.1
 
 Call `await obniz.ble.initWait()` as usual. The SDK selects the BLE implementation for the connected firmware.
 
