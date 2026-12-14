@@ -4,7 +4,7 @@
  * @module ObnizCore.Errors
  */
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.ObnizBleInvalidParameterError = exports.ObnizBleInvalidPasskeyError = exports.ObnizBleUnSupportedPeripheralError = exports.ObnizBleGattHandleError = exports.ObnizBleScanStartError = exports.ObnizBlePairingRejectByRemoteError = exports.ObnizBleUnSupportedOSVersionError = exports.ObnizParameterError = exports.ObnizBleUnsupportedHciError = exports.ObnizDeprecatedFunctionError = exports.ObnizBleAttError = exports.ObnizBleHciStateError = exports.ObnizBleOpError = exports.ObnizBleUnknownDescriptorError = exports.ObnizBleUnknownCharacteristicError = exports.ObnizBleUnknownServiceError = exports.ObnizBleUnknownPeripheralError = exports.ObnizI2cWarning = exports.ObnizI2cError = exports.ObnizTimeoutError = exports.ObnizOfflineError = exports.ObnizError = void 0;
+exports.ObnizBleOperationFailedError = exports.ObnizBleUnsupportedOperationError = exports.ObnizBleInvalidParameterError = exports.ObnizBleInvalidPasskeyError = exports.ObnizBleUnSupportedPeripheralError = exports.ObnizBleGattHandleError = exports.ObnizBleScanStartError = exports.ObnizBlePairingRejectByRemoteError = exports.ObnizBleUnSupportedOSVersionError = exports.ObnizParameterError = exports.ObnizBleUnsupportedHciError = exports.ObnizDeprecatedFunctionError = exports.ObnizBleAttError = exports.ObnizBleHciStateError = exports.ObnizBleOpError = exports.ObnizBleUnknownDescriptorError = exports.ObnizBleUnknownCharacteristicError = exports.ObnizBleUnknownServiceError = exports.ObnizBleUnknownPeripheralError = exports.ObnizI2cWarning = exports.ObnizI2cError = exports.ObnizTimeoutError = exports.ObnizOfflineError = exports.ObnizError = void 0;
 class ObnizError extends Error {
     constructor(code, e, { cause } = {}) {
         // eslint-disable-next-line @typescript-eslint/ban-ts-comment
@@ -275,3 +275,20 @@ class ObnizBleInvalidParameterError extends ObnizError {
     }
 }
 exports.ObnizBleInvalidParameterError = ObnizBleInvalidParameterError;
+class ObnizBleUnsupportedOperationError extends ObnizError {
+    constructor(operation, deviceOS, { cause } = {}) {
+        super(22, `${operation} is not supported by BLE on obnizOS ${deviceOS} (NimBLE).`, { cause });
+        this.operation = operation;
+        this.deviceOS = deviceOS;
+    }
+}
+exports.ObnizBleUnsupportedOperationError = ObnizBleUnsupportedOperationError;
+class ObnizBleOperationFailedError extends ObnizError {
+    constructor(operation, detail, peripheralAddress, { cause } = {}) {
+        super(23, `BLE ${operation} failed${peripheralAddress ? ` (peripheral=${peripheralAddress})` : ''}: ${detail}`, { cause });
+        this.operation = operation;
+        this.detail = detail;
+        this.peripheralAddress = peripheralAddress;
+    }
+}
+exports.ObnizBleOperationFailedError = ObnizBleOperationFailedError;

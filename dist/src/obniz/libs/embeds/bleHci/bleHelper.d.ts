@@ -5,6 +5,13 @@
  * @ignore
  */
 import { BleDeviceAddress, UUID } from './bleTypes';
+/** Validate access before exposing a local characteristic. */
+export declare const gattPermissionBits: (properties: string[], permissions?: string[]) => number;
+/**
+ * Access of the peer to a local descriptor. Peers can only read it unless
+ * told otherwise, as on obnizOS 7.
+ */
+export declare const descriptorPermissions: (permissions?: string[]) => string[];
 export declare class BleHelper {
     uuidFilter(uuid: string | UUID): UUID;
     deviceAddressFilter(uuid: string | BleDeviceAddress): BleDeviceAddress;

@@ -44,6 +44,15 @@ export declare class WSCommandBle extends WSCommandAbstract {
     _CommandSecuritySetKeyMaxSize: number;
     _CommandSecuritySetIOCapability: number;
     _CommandSecurityClearBondingDevices: number;
+    _CommandPairing: number;
+    _CommandPasskey: number;
+    _CommandBondGet: number;
+    _CommandBondSet: number;
+    _CommandBondDelete: number;
+    /** An extended advertisement follows this many bytes. Its 10th byte tells it apart. */
+    private readonly _ScanResultExtendedHeaderLength;
+    /** Legacy scan results are always this long. Shorter ones are the compact form. */
+    _ScanResultLegacyLength: number;
     _CommandScanResultsDevice: {
         breder: number;
         ble: number;
@@ -70,6 +79,7 @@ export declare class WSCommandBle extends WSCommandAbstract {
         scannable_advertising: number;
         non_connectable_advertising: number;
         scan_response: number;
+        extended_advertising: number;
     };
     _CommandCharacteristicsProperties: {
         broadcast: number;
@@ -106,6 +116,13 @@ export declare class WSCommandBle extends WSCommandAbstract {
     centralScanStart(params: any): void;
     centralScanStop(params: any): void;
     centralConnect(params: any): void;
+    private _addressBytes;
+    private _bondAddress;
+    centralPairing(params: any): void;
+    centralPasskey(params: any): void;
+    centralBondGet(params: any): void;
+    centralBondSet(params: any): void;
+    centralBondDelete(params: any): void;
     centralDisconnect(params: any): void;
     centralServiceGet(params: any): void;
     centralCharacteristicGet(params: any): void;
@@ -118,6 +135,7 @@ export declare class WSCommandBle extends WSCommandAbstract {
     centralDescriptorWrite(params: any): void;
     peripheralAdvertisementStart(params: any): void;
     peripheralAdvertisementStop(params: any): void;
+    setServices(params: any): void;
     peripheralServiceStart(params: any): void;
     peripheralServiceStop(params: any): void;
     peripheralServiceStopAll(): void;
@@ -135,6 +153,11 @@ export declare class WSCommandBle extends WSCommandAbstract {
     notifyFromBinary(objToSend: any, func: number, payload: Uint8Array): void;
     notifyFromBinaryScanResponse(objToSend: any, payload?: any): void;
     notifyFromBinaryConnect(objToSend: any, payload?: any): void;
+    private _addressFromBinary;
+    notifyFromBinaryPairing(objToSend: any, payload?: any): void;
+    notifyFromBinaryPasskey(objToSend: any, payload?: any): void;
+    notifyFromBinaryBondGet(objToSend: any, payload?: any): void;
+    notifyFromBinaryBondStatus(objToSend: any, payload: any, event: string): void;
     notifyFromBinaryServices(objToSend: any, payload?: any): void;
     notifyFromBinaryChacateristics(objToSend: any, payload?: any): void;
     notifyFromBinaryReadChacateristics(objToSend: any, payload?: any): void;

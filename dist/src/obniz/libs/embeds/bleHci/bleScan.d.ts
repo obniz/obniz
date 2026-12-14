@@ -1,3 +1,7 @@
+/**
+ * @packageDocumentation
+ * @module ObnizCore.Components.Ble.Hci
+ */
 import EventEmitter from 'eventemitter3';
 import { ObnizBLE } from './ble';
 import { BleRemotePeripheral } from './bleRemotePeripheral';
@@ -33,7 +37,8 @@ export interface BleScanTarget {
     /**
      * Advanced search.
      *
-     * You need to enable `filterOnDevice:true` to use this filter.
+     * On obnizOS 8.0.0 and later this filter runs in JS, and with `filterOnDevice:true` on the device too.
+     * Earlier versions require `filterOnDevice:true`.
      *
      * Search partially matches advertisement / scan response regarding provided byte array.
      * If advertisement / scan reponse has a matched byte array in the data, then passed.
@@ -310,6 +315,12 @@ export declare class BleScan {
     protected _setAdvertisementFilter(filterVals: BleScanAdvertisementFilterParam[]): void;
     protected _arrayWrapper<T>(val: T | T[]): T[];
     protected _setTargetFilterOnDevice(scanTarget: BleScanTarget): void;
+    private _nimbleBindings;
+    /**
+     * The scan target as filters of obnizOS >= 8.0.0: an address, or bytes that
+     * occur in the advertisement data. Same patterns as the HCI advertisement filter.
+     */
+    private _nimbleScanFilters;
     protected isTarget(peripheral: BleRemotePeripheral): boolean;
     protected clearTimeoutTimer(): void;
     private finish;

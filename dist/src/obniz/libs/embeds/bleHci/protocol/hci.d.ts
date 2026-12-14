@@ -27,12 +27,14 @@ export declare class Hci extends EventEmitter<HciEventTypes> {
     private _state;
     private _aclStreamObservers;
     private _extendedAdvertiseJoinData;
+    private readonly _onClose;
     constructor(obnizHci: any);
     /**
      * @ignore
      * @private
      */
     _reset(): void;
+    dispose(): void;
     /**
      * @ignore
      * @private

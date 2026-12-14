@@ -11,7 +11,7 @@ import { NobleBindings as CentralBindings } from './protocol/central/bindings';
 import { Hci as HciProtocol, HciPhy } from './protocol/hci';
 import { BlenoBindings as PeripheralBindings } from './protocol/peripheral/bindings';
 import Obniz from '../../../index';
-import { ObnizBleHciStateError } from '../../../ObnizError';
+import { ObnizError } from '../../../ObnizError';
 import { ComponentAbstract } from '../../ComponentAbstact';
 import { BleAdvertisement } from './bleAdvertisement';
 import { BleCharacteristic } from './bleCharacteristic';
@@ -65,7 +65,7 @@ export declare class ObnizBLE extends ComponentAbstract {
      */
     advertisement: BleAdvertisement;
     extendedAdvertisement?: BleExtendedAdvertisement;
-    hciProtocol: HciProtocol;
+    hciProtocol?: HciProtocol;
     protected _initializeWarning: boolean;
     protected remotePeripherals: BleRemotePeripheral[];
     /**
@@ -84,6 +84,18 @@ export declare class ObnizBLE extends ComponentAbstract {
      * @ignore
      */
     private _initialized;
+    private _nimble;
+    /**
+     * obnizOS version which BLE host (NimBLE) runs on device.
+     * obniz.js uses ble commands instead of HCI on it.
+     */
+    static readonly NimbleOSVersion = "8.0.0";
+    /**
+     * true when connected device is obnizOS >= 8.0.0 and BLE host stack runs on the device (NimBLE).
+     *
+     * The firmware handles scanning, GATT client connections, advertising and local GATT services.
+     */
+    get isNimble(): boolean;
     constructor(obniz: Obniz, info: any);
     notifyFromObniz(json: any): void;
     /**
@@ -198,12 +210,13 @@ export declare class ObnizBLE extends ComponentAbstract {
     protected onStateChange(): void;
     protected findPeripheral(address: BleDeviceAddress): BleRemotePeripheral | null;
     protected onDiscover(uuid: any, address?: any, addressType?: any, connectable?: any, advertisement?: any, rssi?: any, primaryPhy?: HciPhy, secondaryPhy?: HciPhy): void;
-    protected onDisconnect(peripheralUuid: any, reason: ObnizBleHciStateError): void;
+    protected onDisconnect(peripheralUuid: any, reason: ObnizError): void;
     protected onNotification(peripheralUuid: any, serviceUuid?: any, characteristicUuid?: any, data?: any, isNotification?: any, isSuccess?: any): void;
     protected onPeripheralStateChange(state: any): void;
     protected onPeripheralAccept(clientAddress: any): void;
     protected onPeripheralMtuChange(mtu: any): void;
     protected onPeripheralDisconnect(clientAddress: any, reason: any): void;
     private debug;
+    private _shouldUseNimble;
     private phyToStr;
 }

@@ -124,7 +124,8 @@ class ObnizParts extends ObnizConnection_1.ObnizConnection {
         const result = Object.entries(_parts)
             .filter(
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        ([, p]) => p.AvailableBleMode !== undefined &&
+        ([, p]) => p.AutoDetect !== false &&
+            p.AvailableBleMode !== undefined &&
             typeof p.getDeviceMode === 'function')
             .map(([n, p]) => [
             n,

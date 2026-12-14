@@ -38,8 +38,8 @@ export declare class NobleBindings extends EventEmitter<NobleBindingsEventType> 
     _reset(): void;
     debugHandler: any;
     addPeripheralData(uuid: BleDeviceAddress, addressType: BleDeviceAddressType): void;
-    startExtendedScanningWait(serviceUuids: UUID[], allowDuplicates: boolean, activeScan: boolean, usePhy1m: boolean, usePhyCoded: boolean): Promise<void>;
-    startScanningWait(serviceUuids: UUID[], allowDuplicates: boolean, activeScan: boolean): Promise<void>;
+    startExtendedScanningWait(serviceUuids: UUID[], allowDuplicates: boolean, activeScan: boolean, usePhy1m: boolean, usePhyCoded: boolean, duration?: number | null): Promise<void>;
+    startScanningWait(serviceUuids: UUID[], allowDuplicates: boolean, activeScan: boolean, duration?: number | null): Promise<void>;
     stopScanningWait(): Promise<void>;
     stopExtendedScanningWait(): Promise<void>;
     connectWait(peripheralUuid: BleDeviceAddress, mtu: number | null, onConnectCallback?: any): Promise<void>;

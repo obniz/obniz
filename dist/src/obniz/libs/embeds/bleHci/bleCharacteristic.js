@@ -6,6 +6,7 @@ exports.BleCharacteristic = void 0;
  * @module ObnizCore.Components.Ble.Hci
  */
 const bleDescriptor_1 = require("./bleDescriptor");
+const bleHelper_1 = require("./bleHelper");
 const bleLocalValueAttributeAbstract_1 = require("./bleLocalValueAttributeAbstract");
 /**
  * @category Use as Peripheral
@@ -39,6 +40,14 @@ class BleCharacteristic extends bleLocalValueAttributeAbstract_1.BleLocalValueAt
         super(obj);
         this._maxValueSize = null;
         this._updateValueCallback = null;
+        const secure = obj
+            .secure;
+        // Only the device-hosted server validates explicit permissions at registration.
+        this._requiresSecurity =
+            secure !== undefined && !(Array.isArray(secure) && secure.length === 0);
+        this.permissions = Array.isArray(obj.permissions)
+            ? obj.permissions.slice()
+            : obj.permissions;
         if (!Array.isArray(obj.properties) && typeof obj.properties === 'string') {
             this.properties = [obj.properties];
         }
@@ -94,9 +103,9 @@ class BleCharacteristic extends bleLocalValueAttributeAbstract_1.BleLocalValueAt
         if (this.properties.length > 0) {
             obj.properties = this.properties;
         }
-        // if (this.permissions.length > 0) {
-        //   obj.permissions = this.permissions;
-        // }
+        if (this.permissions !== undefined) {
+            obj.permissions = this.permissions;
+        }
         return obj;
     }
     /**
@@ -133,14 +142,25 @@ class BleCharacteristic extends bleLocalValueAttributeAbstract_1.BleLocalValueAt
      * @param param
      */
     addPermission(param) {
-        // do nothing.
+        if (!this.permissions)
+            this.permissions = [];
+        if (!this.permissions.includes(param))
+            this.permissions.push(param);
     }
     /**
      * @ignore
      * @param param
      */
     removePermission(param) {
-        // do nothing.
+        if (!this.permissions) {
+            const bits = (0, bleHelper_1.gattPermissionBits)(this.properties);
+            this.permissions = [];
+            if (bits & 0x01)
+                this.permissions.push('read');
+            if (bits & 0x10)
+                this.permissions.push('write');
+        }
+        this.permissions = this.permissions.filter((p) => p !== param);
     }
     /**
      * @ignore
@@ -226,6 +246,11 @@ class BleCharacteristic extends bleLocalValueAttributeAbstract_1.BleLocalValueAt
      * ```
      */
     notify() {
+        const native = this._nativeBindings();
+        if (native) {
+            native.notifyCharacteristic(this.service.uuid, this.uuid);
+            return;
+        }
         if (this._updateValueCallback) {
             this._updateValueCallback(Buffer.from(this.data));
         }

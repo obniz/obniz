@@ -10,6 +10,7 @@ exports.BlePeripheral = void 0;
  */
 const ObnizError_1 = require("../../../ObnizError");
 const bleHelper_1 = __importDefault(require("./bleHelper"));
+const peripheralBindings_1 = require("./protocol/nimble/peripheralBindings");
 const bleService_1 = require("./bleService");
 /**
  * @category Use as Peripheral
@@ -39,7 +40,19 @@ class BlePeripheral {
      * @ignore
      * @private
      */
+    _getNimbleBindings() {
+        const binding = this.obnizBle.peripheralBindings;
+        if (binding instanceof peripheralBindings_1.NimblePeripheralBindings) {
+            return binding;
+        }
+    }
+    /** @ignore */
     _updateServices() {
+        const native = this._getNimbleBindings();
+        if (native) {
+            native.setServices(this._services);
+            return;
+        }
         const bufData = this._services.map((e) => e.toBufferObj());
         this.obnizBle.peripheralBindings.setServices(bufData);
     }
@@ -74,7 +87,13 @@ class BlePeripheral {
         }
         this._services.push(service);
         service.peripheral = this;
-        this._updateServices();
+        try {
+            this._updateServices();
+        }
+        catch (error) {
+            this._services.pop();
+            throw error;
+        }
     }
     /**
      * @ignore

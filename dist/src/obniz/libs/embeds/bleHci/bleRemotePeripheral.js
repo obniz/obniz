@@ -219,7 +219,13 @@ class BleRemotePeripheral {
         const mtuRequest = this._connectSetting.mtuRequest;
         await (0, retry_1.retry)((_a = this._connectSetting.retry) !== null && _a !== void 0 ? _a : 1, async () => {
             try {
-                if (this._extended) {
+                if (this.obnizBle.isNimble) {
+                    // obnizOS >= 8.0.0 pairs by itself when the peripheral asks for it,
+                    // so it gets the keys and the passkey ability before connecting.
+                    this.obnizBle
+                        .centralBindings.setConnectPairingOption(this.address, this._connectSetting.pairingOption);
+                }
+                if (this._extended || this.obnizBle.isNimble) {
                     await this.obnizBle.centralBindings.connectExtendedWait(this.address, mtuRequest, () => {
                         if (this._connectSetting.pairingOption) {
                             this.setPairingOption(this._connectSetting.pairingOption);

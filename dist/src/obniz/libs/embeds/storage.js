@@ -7,19 +7,24 @@ exports.Storage = void 0;
 const ComponentAbstact_1 = require("../ComponentAbstact");
 const semver_1 = __importDefault(require("semver"));
 class Storage extends ComponentAbstact_1.ComponentAbstract {
+    constructor(obniz, info) {
+        super(obniz);
+        this._minFirmwareMajor = Number(info && info.min_firmware_major) || 0;
+    }
     schemaBasePath() {
         return 'storage';
     }
     _reset() {
         // What should I do?
     }
-    constructor(obniz, info) {
-        super(obniz);
+    _requireFirmware(major) {
+        major = Math.max(major, this._minFirmwareMajor);
+        if (semver_1.default.major(this.Obniz.firmware_ver) < major) {
+            throw new Error(`Please update obniz firmware >= ${major}.0.0`);
+        }
     }
     save(fileName, data) {
-        if (semver_1.default.major(this.Obniz.firmware_ver) < 4) {
-            throw new Error(`Please update obniz firmware >= 4.0.0`);
-        }
+        this._requireFirmware(4);
         const obj = {
             storage: {
                 save: {
@@ -31,9 +36,7 @@ class Storage extends ComponentAbstact_1.ComponentAbstract {
         this.Obniz.send(obj);
     }
     savePluginLua(lua_script) {
-        if (semver_1.default.major(this.Obniz.firmware_ver) < 7) {
-            throw new Error(`Please update obniz firmware >= 7.0.0`);
-        }
+        this._requireFirmware(7);
         let send_data = null;
         if (this.Obniz.isNode && lua_script instanceof Buffer) {
             send_data = [...lua_script];
@@ -51,6 +54,7 @@ class Storage extends ComponentAbstact_1.ComponentAbstract {
         this.save('plua', send_data);
     }
     async readWait(fileName) {
+        this._requireFirmware(4);
         const obj = {
             storage: {
                 read: {

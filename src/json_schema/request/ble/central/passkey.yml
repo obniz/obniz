@@ -1,0 +1,20 @@
+## YAML Template.
+##---
+$schema: http://json-schema.org/draft-04/schema#
+id: "/request/ble/central/passkey"
+related: "/response/ble/central/passkey_request"
+description: "Answer to passkey_request. obnizOS >= 8.0.0"
+
+type: object
+required: [passkey]
+properties:
+  passkey:
+    type: object
+    required: [address, passkey]
+    additionalProperties: false
+    properties:
+      address: {$ref: "/deviceAddress" }
+      passkey:
+        type: integer
+        minimum: 0
+        maximum: 999999

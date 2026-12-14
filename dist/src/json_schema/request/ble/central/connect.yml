@@ -4,6 +4,7 @@ $schema: http://json-schema.org/draft-04/schema#
 id: "/request/ble/central/connect"
 related:  "/response/ble/central/status_update"
 deprecated: 3.0.0
+description: "Used by obnizOS < 3.0.0 and obnizOS >= 8.0.0 (NimBLE). address_type is required to connect a random address device on obnizOS >= 8.0.0"
 
 type: object
 required: [connect]
@@ -14,3 +15,18 @@ properties:
     additionalProperties: false
     properties:
       address: {$ref: "/deviceAddress" }
+      address_type:
+        type: string
+        enum: [public, random]
+      mtu_exchange:
+        type: boolean
+        description: "false: do not exchange the ATT MTU after connecting. obnizOS >= 8.0.0"
+      passkey_input:
+        type: boolean
+        description: "true: a passkey can be entered when the peripheral asks for pairing (passkey_request). obnizOS >= 8.0.0"
+      phy_coded:
+        type: boolean
+        description: "true: the peripheral may advertise on LE Coded, so the connection is begun there as well as on LE 1M. obnizOS >= 8.0.0"
+      phy_1m:
+        type: boolean
+        description: "false: with phy_coded, the peripheral does not advertise on LE 1M. obnizOS >= 8.0.0"

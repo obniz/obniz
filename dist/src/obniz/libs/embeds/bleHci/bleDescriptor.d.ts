@@ -14,38 +14,22 @@ export declare class BleDescriptor extends BleLocalValueAttributeAbstract<BleCha
      */
     characteristic: BleCharacteristic;
     /**
-     * Create descriptor.
+     * What the connected central may do with the descriptor. Default: read only.
      *
-     * ```javascript
-     * await obniz.ble.initWait();
-     * var descriptor = new obniz.ble.characteristic({
-     *                     "uuid" : "2901",   //Characteristic User Description
-     *                     "text" : "hello world characteristic",
-     *                 });
-     *
-     *  var characteristic = new obniz.ble.characteristic({
-     *                  "uuid" : "FFF1",
-     *                  "text" : "Hi",
-     *                  "descriptors" : [ descriptor ]
-     *                });
-     *
-     * var service = new obniz.ble.service({
-     *                "uuid" : "fff0",
-     *                "characteristics" : [ characteristic ]
-     * });
-     * obniz.ble.peripheral.addService(service);
-     *
-     * ```
-     *
-     * @param obj
-     */
-    constructor(obj: BleDescriptorDefine);
-    /**
      * @ignore
      */
+    permissions?: BleDescriptorDefine['permissions'];
+    constructor(obj: BleDescriptorDefine);
     get parentName(): "characteristic";
     /**
      * @ignore
+     * @param param
      */
+    addPermission(param: 'read' | 'write'): void;
+    /**
+     * @ignore
+     * @param param
+     */
+    removePermission(param: 'read' | 'write'): void;
     toJSON(): any;
 }

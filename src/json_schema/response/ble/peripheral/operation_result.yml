@@ -1,0 +1,15 @@
+$schema: http://json-schema.org/draft-04/schema#
+id: "/response/ble/peripheral/operation_result"
+description: "NimBLE status code (zero for success)."
+type: object
+required: [peripheral]
+properties:
+  peripheral:
+    type: object
+    additionalProperties: false
+    minProperties: 1
+    maxProperties: 1
+    properties:
+      set_services_result: {type: integer, minimum: 0, maximum: 255}
+      advertisement_start_result: {type: integer, minimum: 0, maximum: 255}
+      advertisement_stop_result: {type: integer, minimum: 0, maximum: 255}

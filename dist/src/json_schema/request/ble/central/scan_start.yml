@@ -6,6 +6,7 @@ related:
   - "/response/ble/central/scan"
   - "/response/ble/central/scan_finish"
 deprecated: 3.0.0
+description: "Used by obnizOS < 3.0.0 and obnizOS >= 8.0.0 (NimBLE). duplicate, compact, extended, phy_1m, phy_coded and filters need obnizOS >= 8.0.0."
 
 type: object
 required: [scan]
@@ -17,3 +18,40 @@ properties:
       duration:
         type: integer
         default: 30
+      active:
+        type: boolean
+      duplicate:
+        type: boolean
+        description: "true: report every advertisement. false: the controller drops duplicates."
+      compact:
+        type: boolean
+        description: "true: one short scan_result for each received packet."
+      extended:
+        type: boolean
+        description: "true: report extended advertisements as well. They are received on LE 1M and on LE Coded. Hardware without BLE 5 reports the ordinary advertisements of LE 1M."
+      phy_1m:
+        type: boolean
+        description: "false: with extended, do not scan on LE 1M."
+      phy_coded:
+        type: boolean
+        description: "false: with extended, do not scan on LE Coded."
+      filters:
+        type: array
+        maxItems: 16
+        description: "Report only packets that match one of them."
+        items:
+          description: "Either an address, or bytes that occur anywhere in the advertisement data of the packet."
+          type: object
+          minProperties: 1
+          maxProperties: 1
+          additionalProperties: false
+          properties:
+            address: {$ref: "/deviceAddress" }
+            data:
+              type: array
+              minItems: 1
+              maxItems: 31
+              items:
+                type: integer
+                minimum: 0
+                maximum: 255

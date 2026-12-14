@@ -2,7 +2,6 @@
  * @packageDocumentation
  * @module ObnizCore.Components.Ble.Hci
  */
-import { rejects } from 'assert';
 import EventEmitter from 'eventemitter3';
 import semver from 'semver';
 import {
@@ -15,6 +14,7 @@ import { ObnizBLE } from './ble';
 import BleHelper from './bleHelper';
 import { BleRemotePeripheral } from './bleRemotePeripheral';
 import { BleDeviceAddress, UUID } from './bleTypes';
+import { NimbleBindings, NimbleScanFilter } from './protocol/nimble/bindings';
 
 export type BleScanMode = 'passive' | 'active';
 export type BleBinary = number[];
@@ -51,7 +51,8 @@ export interface BleScanTarget {
   /**
    * Advanced search.
    *
-   * You need to enable `filterOnDevice:true` to use this filter.
+   * On obnizOS 8.0.0 and later this filter runs in JS, and with `filterOnDevice:true` on the device too.
+   * Earlier versions require `filterOnDevice:true`.
    *
    * Search partially matches advertisement / scan response regarding provided byte array.
    * If advertisement / scan reponse has a matched byte array in the data, then passed.
@@ -364,19 +365,22 @@ export class BleScan {
       if (settings.usePhy1m === undefined) {
         settings.usePhy1m = true;
       }
-      if (this.obnizBle.hci._extended) {
+      // obnizOS >= 8.0.0 scans both PHYs where the hardware has BLE 5.
+      if (this.obnizBle.hci._extended || this.obnizBle.isNimble) {
         await this.obnizBle.centralBindings.startExtendedScanningWait(
           [],
           settings.duplicate,
           settings.activeScan,
           settings.usePhy1m,
-          settings.usePhyCoded
+          settings.usePhyCoded,
+          timeout
         );
       } else {
         await this.obnizBle.centralBindings.startScanningWait(
           [],
           settings.duplicate,
-          settings.activeScan
+          settings.activeScan,
+          timeout
         );
       }
 
@@ -423,29 +427,30 @@ export class BleScan {
   ): Promise<BleRemotePeripheral | null> {
     await this.startWait(target, settings);
 
-    return new Promise((resolve: any, reject: any) => {
-      this.emitter.once(
-        'onfind',
-        async (peripheral: BleRemotePeripheral, error: any) => {
-          if (error) {
-            reject(error);
-            return;
-          }
+    return new Promise<BleRemotePeripheral | null>((resolve, reject) => {
+      const found = (peripheral: BleRemotePeripheral) => {
+        this.emitter.off('onfinish', finished);
+        if (this.obnizBle.isNimble) {
+          this.endWait().then(() => resolve(peripheral), reject);
+        } else {
+          // HCI returns the first match without waiting for scan stop.
           resolve(peripheral);
-          await this.endWait();
+          this.endWait().catch((error) => this.finish(error));
         }
-      );
-
-      this.emitter.once(
-        'onfinish',
-        (peripherals: BleRemotePeripheral[], error: any) => {
-          if (error) {
-            rejects(error);
-            return;
-          }
-          resolve(null);
-        }
-      );
+      };
+      const finished = (_: BleRemotePeripheral[], error?: Error) => {
+        this.emitter.off('onfind', found);
+        if (error) reject(error);
+        else resolve(null);
+      };
+      // A report can arrive while waiting for the device to acknowledge scan start.
+      const first = this.scanedPeripherals[0];
+      if (first) {
+        found(first);
+      } else {
+        this.emitter.once('onfind', found);
+        this.emitter.once('onfinish', finished);
+      }
     });
   }
 
@@ -587,6 +592,12 @@ export class BleScan {
    * Clear advertisement filter.
    */
   public clearAdvertisementFilter() {
+    if (this.obnizBle.isNimble) {
+      delete this.scanTarget.binary;
+      // The device filters of a running scan stay until it ends.
+      this._nimbleBindings().setScanFilters(null);
+      return;
+    }
     this.obnizBle.Obniz.send({
       ble: {
         hci: {
@@ -681,6 +692,14 @@ export class BleScan {
     if (semver.lt(this.obnizBle.Obniz.firmware_ver!, '3.2.0')) {
       return;
     }
+    // obnizOS >= 8.0.0 (NimBLE) takes the filters with the scan start.
+    // Results are filtered on obniz.js as well.
+    if (this.obnizBle.isNimble) {
+      this._nimbleBindings().setScanFilters(
+        this._nimbleScanFilters(scanTarget)
+      );
+      return;
+    }
 
     const adFilters: BleScanAdvertisementFilterParam[] = [];
     if (scanTarget.uuids) {
@@ -715,6 +734,52 @@ export class BleScan {
       }
     }
     this._setAdvertisementFilter(adFilters);
+  }
+
+  private _nimbleBindings() {
+    return (this.obnizBle.centralBindings as unknown) as NimbleBindings;
+  }
+
+  /**
+   * The scan target as filters of obnizOS >= 8.0.0: an address, or bytes that
+   * occur in the advertisement data. Same patterns as the HCI advertisement filter.
+   */
+  private _nimbleScanFilters(scanTarget: BleScanTarget): NimbleScanFilter[] {
+    const filters: NimbleScanFilter[] = [];
+    for (const uuid of scanTarget.uuids || []) {
+      filters.push({
+        data: Util.hexToBinary(BleHelper.uuidFilter(uuid), true),
+      });
+    }
+    const names = [
+      ...(scanTarget.localName ? this._arrayWrapper(scanTarget.localName) : []),
+      ...(scanTarget.localNamePrefix
+        ? this._arrayWrapper(scanTarget.localNamePrefix)
+        : []),
+    ];
+    for (const name of names) {
+      // shortened and complete local name
+      filters.push({ data: [0x08, ...Util.string2dataArray(name)] });
+      filters.push({ data: [0x09, ...Util.string2dataArray(name)] });
+    }
+    if (scanTarget.deviceAddress) {
+      for (const address of this._arrayWrapper(scanTarget.deviceAddress)) {
+        filters.push({ address: BleHelper.deviceAddressFilter(address) });
+      }
+    }
+    const binary = scanTarget.binary;
+    if (binary && binary.length > 0) {
+      const patterns = Array.isArray(binary[0])
+        ? (binary as BleBinary[])
+        : [binary as BleBinary];
+      for (const pattern of patterns) {
+        // An empty pattern matches nothing.
+        if (pattern.length > 0) {
+          filters.push({ data: pattern.slice() });
+        }
+      }
+    }
+    return filters;
   }
 
   protected isTarget(peripheral: BleRemotePeripheral) {
@@ -823,10 +888,26 @@ export class BleScan {
   }
 
   private isBinaryTarget(peripheral: BleRemotePeripheral) {
-    if (!this.scanTarget.binary) {
+    const binary = this.scanTarget.binary;
+    if (!this.obnizBle.isNimble) {
+      return !!binary; // The HCI advertisement filter runs on the device.
+    }
+    if (!binary || binary.length === 0) {
       return false;
     }
-    return true; // cannot detect on obnizjs
+    const patterns = Array.isArray(binary[0])
+      ? (binary as BleBinary[])
+      : [binary as BleBinary];
+    const packets = [peripheral.adv_data, peripheral.scan_resp];
+    return patterns.some(
+      (pattern) =>
+        pattern.length > 0 &&
+        packets.some((packet) =>
+          packet?.some((_, offset) =>
+            pattern.every((byte, i) => packet[offset + i] === byte)
+          )
+        )
+    );
   }
 
   private isUuidTarget(peripheral: BleRemotePeripheral) {

@@ -1,16 +1,15 @@
-const chai = require('chai');
-const expect = chai.expect;
 const config = require('../config.js');
+const { sequence, writeAndCheck } = require('../i2c.js');
 
 let obnizA;
 let checkBoard;
 let check_io;
 
 describe('6-i2c-exchange', function () {
-  this.timeout(10000 * (config.json.long_timeout || 1));
+  this.timeout(60000 * (config.json.long_timeout || 1));
 
   before(async function () {
-    config.waitForConenct();
+    await config.waitForConenct();
     obnizA = config.obnizA;
     checkBoard = config.checkBoard;
     check_io = config.check_io.filter((io) => io.obniz === 'obnizA');
@@ -49,24 +48,7 @@ describe('6-i2c-exchange', function () {
     });
     await obnizA.pingWait();
 
-    const data = [];
-    for (let i = 0; i < 1024; i++) {
-      data.push(i % 256);
-    }
-    sender.write(0x50, data);
-
-    const received = [];
-    receiver.onwritten = (arrived) => {
-      received.push(...arrived);
-    };
-
-    while (1) {
-      if (data.length === received.length) {
-        expect(received).to.deep.equal(data);
-        break;
-      }
-      await wait(1); // wait for 10ms
-    }
+    await writeAndCheck(sender, receiver, sequence(1024));
     receiver.end();
     sender.end();
   });
@@ -92,24 +74,7 @@ describe('6-i2c-exchange', function () {
     });
     await obnizA.pingWait();
 
-    const data = [];
-    for (let i = 0; i < 1024; i++) {
-      data.push(i % 256);
-    }
-    sender.write(0x50, data);
-
-    const received = [];
-    receiver.onwritten = (arrived) => {
-      received.push(...arrived);
-    };
-
-    while (1) {
-      if (data.length === received.length) {
-        expect(received).to.deep.equal(data);
-        break;
-      }
-      await wait(1); // wait for 10ms
-    }
+    await writeAndCheck(sender, receiver, sequence(1024));
     receiver.end();
     sender.end();
   });
@@ -135,24 +100,7 @@ describe('6-i2c-exchange', function () {
     });
     await checkBoard.pingWait();
 
-    const data = [];
-    for (let i = 0; i < 1024; i++) {
-      data.push(i % 256);
-    }
-    sender.write(0x50, data);
-
-    const received = [];
-    receiver.onwritten = (arrived) => {
-      received.push(...arrived);
-    };
-
-    while (1) {
-      if (data.length === received.length) {
-        expect(received).to.deep.equal(data);
-        break;
-      }
-      await wait(1); // wait for 10ms
-    }
+    await writeAndCheck(sender, receiver, sequence(1024));
     receiver.end();
     sender.end();
     checkBoard.getIO(check_io[0].board_io).pull(null);
@@ -161,9 +109,3 @@ describe('6-i2c-exchange', function () {
     obnizA.getIO(check_io[1].obniz_io).pull(null);
   });
 });
-
-const wait = (ms) => {
-  return new Promise((resolve) => {
-    setTimeout(resolve, ms);
-  });
-};

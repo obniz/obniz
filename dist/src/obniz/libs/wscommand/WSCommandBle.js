@@ -6,6 +6,7 @@ exports.WSCommandBle = void 0;
  * @ignore
  */
 const jsonBinaryConverter_1 = require("./jsonBinaryConverter");
+const bleHelper_1 = require("../embeds/bleHci/bleHelper");
 const WSCommandAbstract_1 = require("./WSCommandAbstract");
 const WSCommandBleHci_1 = require("./WSCommandBleHci");
 class WSCommandBle extends WSCommandAbstract_1.WSCommandAbstract {
@@ -54,6 +55,16 @@ class WSCommandBle extends WSCommandAbstract_1.WSCommandAbstract {
         this._CommandSecuritySetKeyMaxSize = 38;
         this._CommandSecuritySetIOCapability = 39;
         this._CommandSecurityClearBondingDevices = 40;
+        // obnizOS >= 8.0.0 (NimBLE) central security
+        this._CommandPairing = 46;
+        this._CommandPasskey = 47;
+        this._CommandBondGet = 48;
+        this._CommandBondSet = 49;
+        this._CommandBondDelete = 50;
+        /** An extended advertisement follows this many bytes. Its 10th byte tells it apart. */
+        this._ScanResultExtendedHeaderLength = 18;
+        /** Legacy scan results are always this long. Shorter ones are the compact form. */
+        this._ScanResultLegacyLength = 86;
         this._CommandScanResultsDevice = {
             breder: 0x01,
             ble: 0x02,
@@ -81,6 +92,7 @@ class WSCommandBle extends WSCommandAbstract_1.WSCommandAbstract {
             scannable_advertising: 0x02 /* !< Scannable undirected advertising (ADV_SCAN_IND) */,
             non_connectable_advertising: 0x03 /* !< Non connectable undirected advertising (ADV_NONCONN_IND) */,
             scan_response: 0x04 /* !< Scan Response (SCAN_RSP) */,
+            extended_advertising: 0x05 /* !< Extended advertisement or its scan response (obnizOS >= 8.0.0) */,
         };
         this._CommandCharacteristicsProperties = {
             broadcast: 0x01,
@@ -125,6 +137,17 @@ class WSCommandBle extends WSCommandAbstract_1.WSCommandAbstract {
         funcList[this._CommandDescriptors] = this.notifyFromBinaryDescriptors.bind(this);
         funcList[this._CommandWriteDescriptor] = this.notifyFromBinaryWriteDescriptor.bind(this);
         funcList[this._CommandReadDescriptor] = this.notifyFromBinaryReadDescriptor.bind(this);
+        for (const [command, event] of [
+            [this._CommandStartAdv, 'advertisement_start_result'],
+            [this._CommandStopAdv, 'advertisement_stop_result'],
+            [this._CommandServerStartPeripheral, 'set_services_result'],
+        ]) {
+            funcList[command] = (obj, payload) => {
+                if ((payload === null || payload === void 0 ? void 0 : payload.length) === 1) {
+                    this._addRowForPath(obj, 'ble.peripheral.' + event, payload[0]);
+                }
+            };
+        }
         funcList[this._CommandServerNotifyConnect] = this.notifyFromBinaryServerConnectionState.bind(this);
         funcList[this._CommandServerReadCharavteristicValue] = this.notifyFromBinaryServerReadCharavteristicValue.bind(this);
         funcList[this._CommandServerWriteCharavteristicValue] = this.notifyFromBinaryServerWriteCharavteristicValue.bind(this);
@@ -134,17 +157,51 @@ class WSCommandBle extends WSCommandAbstract_1.WSCommandAbstract {
         funcList[this._CommandServerWriteDescriptorValue] = this.notifyFromBinaryServerWriteDescriptorValue.bind(this);
         funcList[this._CommandServerNotifyReadDescriptorValue] = this.notifyFromBinaryServerNotifyReadDescriptorValue.bind(this);
         funcList[this._CommandServerNotifyWriteDescriptorValue] = this.notifyFromBinaryServerNotifyWriteDescriptorValue.bind(this);
+        funcList[this._CommandPairing] = this.notifyFromBinaryPairing.bind(this);
+        funcList[this._CommandPasskey] = this.notifyFromBinaryPasskey.bind(this);
+        funcList[this._CommandBondGet] = this.notifyFromBinaryBondGet.bind(this);
+        funcList[this._CommandBondSet] = (obj, payload) => this.notifyFromBinaryBondStatus(obj, payload, 'set_bond_result');
+        funcList[this._CommandBondDelete] = (obj, payload) => this.notifyFromBinaryBondStatus(obj, payload, 'delete_bond_result');
         funcList[this.COMMAND_FUNC_ID_ERROR] = this.notifyFromBinaryError.bind(this);
         Object.assign(funcList, this.hciCommand.notifyFunctionList());
         this._funcList = funcList;
     }
     /* CENTRAL   */
     centralScanStart(params) {
-        const schema = [
-            { path: 'scan.duration', length: 4, type: 'int', default: 30 },
-        ];
-        const buf = jsonBinaryConverter_1.JsonBinaryConverter.createSendBuffer(schema, params);
-        this.sendCommand(this._CommandStartScan, buf);
+        const scan = params.scan;
+        const duration = scan.duration === undefined ? 30 : scan.duration;
+        const packet = jsonBinaryConverter_1.JsonBinaryConverter.intToBinary(duration);
+        // obnizOS >= 8.0.0 (NimBLE): options and device filters follow the scan mode.
+        const withOptions = scan.duplicate !== undefined ||
+            scan.compact !== undefined ||
+            scan.extended !== undefined ||
+            scan.phy_1m !== undefined ||
+            scan.phy_coded !== undefined ||
+            scan.filters !== undefined;
+        if (scan.active !== undefined || withOptions) {
+            packet.push(scan.active === false ? 0 : 1);
+        }
+        if (withOptions) {
+            // bit2: extended advertisements too, received on LE 1M and LE Coded
+            // unless bit3 (not on LE 1M) or bit4 (not on LE Coded) is set.
+            packet.push((scan.duplicate ? 0x01 : 0) |
+                (scan.compact ? 0x02 : 0) |
+                (scan.extended ? 0x04 : 0) |
+                (scan.phy_1m === false ? 0x08 : 0) |
+                (scan.phy_coded === false ? 0x10 : 0));
+        }
+        if (scan.filters !== undefined) {
+            packet.push(scan.filters.length);
+            for (const filter of scan.filters) {
+                const bytes = filter.address !== undefined
+                    ? jsonBinaryConverter_1.JsonBinaryConverter.hexToBinary(filter.address, {
+                        endianness: 'little',
+                    })
+                    : filter.data;
+                packet.push(filter.address !== undefined ? 0 : 1, bytes.length, ...bytes);
+            }
+        }
+        this.sendCommand(this._CommandStartScan, Uint8Array.from(packet));
     }
     centralScanStop(params) {
         this.sendCommand(this._CommandStopScan, null);
@@ -160,8 +217,82 @@ class WSCommandBle extends WSCommandAbstract_1.WSCommandAbstract {
             },
             { path: null, length: 1, type: 'char', default: false }, // const val
         ];
-        const buf = jsonBinaryConverter_1.JsonBinaryConverter.createSendBuffer(schema, params);
+        const { address_type, mtu_exchange, passkey_input, phy_coded, phy_1m, } = params.connect;
+        const withOptions = mtu_exchange !== undefined ||
+            passkey_input !== undefined ||
+            phy_coded !== undefined ||
+            phy_1m !== undefined;
+        // Keep address-only requests at seven bytes. NimBLE always supplies
+        // address_type, even on firmware that does not support options.
+        if (address_type !== undefined || withOptions) {
+            schema.push({
+                path: 'connect.address_type',
+                length: 1,
+                type: 'enum',
+                enum: this._CommandScanResultsDeviceAddress,
+                default: 'public',
+            });
+        }
+        let buf = jsonBinaryConverter_1.JsonBinaryConverter.createSendBuffer(schema, params);
+        if (withOptions) {
+            // options: bit0 = do not exchange the ATT MTU,
+            //          bit1 = a passkey can be entered for this peer,
+            //          bit2 = the peer may advertise on LE Coded,
+            //          bit3 = the peer does not advertise on LE 1M
+            buf = Uint8Array.from([
+                ...buf,
+                (mtu_exchange === false ? 0x01 : 0) |
+                    (passkey_input ? 0x02 : 0) |
+                    (phy_coded ? 0x04 : 0) |
+                    (phy_1m === false ? 0x08 : 0),
+            ]);
+        }
         this.sendCommand(this._CommandConnect, buf);
+    }
+    /* CENTRAL SECURITY (obnizOS >= 8.0.0) */
+    _addressBytes(address) {
+        return jsonBinaryConverter_1.JsonBinaryConverter.hexToBinary(address, { endianness: 'little' });
+    }
+    _bondAddress(bond) {
+        return [
+            ...this._addressBytes(bond.address),
+            bond.address_type === 'random' ? 1 : 0,
+        ];
+    }
+    centralPairing(params) {
+        const pairing = params.pairing;
+        this.sendCommand(this._CommandPairing, Uint8Array.from([
+            ...this._addressBytes(pairing.address),
+            pairing.io_capability === 'keyboard' ? 1 : 0,
+        ]));
+    }
+    centralPasskey(params) {
+        const value = params.passkey.passkey;
+        this.sendCommand(this._CommandPasskey, Uint8Array.from([
+            ...this._addressBytes(params.passkey.address),
+            value & 0xff,
+            (value >> 8) & 0xff,
+            (value >> 16) & 0xff,
+            (value >> 24) & 0xff,
+        ]));
+    }
+    centralBondGet(params) {
+        this.sendCommand(this._CommandBondGet, Uint8Array.from(this._bondAddress(params.get_bond)));
+    }
+    centralBondSet(params) {
+        const bond = params.set_bond;
+        this.sendCommand(this._CommandBondSet, Uint8Array.from([
+            ...this._bondAddress(bond),
+            bond.key_size === undefined ? 16 : bond.key_size,
+            (bond.authenticated ? 0x01 : 0) | (bond.secure_connection ? 0x02 : 0),
+            (bond.ediv || 0) & 0xff,
+            ((bond.ediv || 0) >> 8) & 0xff,
+            ...(bond.rand || [0, 0, 0, 0, 0, 0, 0, 0]),
+            ...bond.ltk,
+        ]));
+    }
+    centralBondDelete(params) {
+        this.sendCommand(this._CommandBondDelete, Uint8Array.from(this._bondAddress(params.delete_bond)));
     }
     centralDisconnect(params) {
         const schema = [
@@ -420,6 +551,61 @@ class WSCommandBle extends WSCommandAbstract_1.WSCommandAbstract {
     }
     peripheralAdvertisementStop(params) {
         this.sendCommand(this._CommandStopAdv, null);
+    }
+    setServices(params) {
+        const services = params.set_services;
+        // Descriptors are sent only when there are any: obnizOS 8.0.0-beta.7 and
+        // earlier know the table without them.
+        const withDescriptors = services.some((service) => (service.characteristics || []).some((characteristic) => { var _a; return (_a = characteristic.descriptors) === null || _a === void 0 ? void 0 : _a.length; }));
+        const descriptorPermissions = {
+            read: 0x01,
+            read_encrypted: 0x02,
+            read_encrypted_mitm: 0x04,
+            write: 0x10,
+            write_encrypted: 0x20,
+            write_encrypted_mitm: 0x40,
+        };
+        let descriptorCount = 0;
+        const packet = [services.length | (withDescriptors ? 0x80 : 0)];
+        for (const service of services) {
+            const characteristics = service.characteristics || [];
+            packet.push(...jsonBinaryConverter_1.JsonBinaryConverter.uuidToBinary(service.uuid), characteristics.length);
+            for (const characteristic of characteristics) {
+                const properties = characteristic.properties || ['read', 'write'];
+                const permissions = (0, bleHelper_1.gattPermissionBits)(properties, characteristic.permissions);
+                const flags = properties.reduce((mask, name) => mask |
+                    (this._CommandCharacteristicsProperties[name] || 0), 0);
+                const value = characteristic.data || [];
+                packet.push(...jsonBinaryConverter_1.JsonBinaryConverter.uuidToBinary(characteristic.uuid), permissions, 0, flags, value.length & 0xff, value.length >> 8, ...value);
+                if (!withDescriptors) {
+                    continue;
+                }
+                const descriptors = characteristic.descriptors || [];
+                descriptorCount += descriptors.length;
+                if (descriptorCount > 16) {
+                    throw new Error('The GATT server supports up to 16 descriptors.');
+                }
+                packet.push(descriptors.length);
+                for (const descriptor of descriptors) {
+                    const short = String(descriptor.uuid)
+                        .toLowerCase()
+                        .replace(/[^0-9a-f]/g, '')
+                        .replace(/^0000([0-9a-f]{4})00001000800000805f9b34fb$/, '$1');
+                    if (short === '2902') {
+                        throw new Error('The 2902 descriptor is added by obnizOS for notify and indicate.');
+                    }
+                    const access = (descriptor.permissions || ['read', 'write']).reduce((mask, name) => {
+                        if (descriptorPermissions[name] === undefined) {
+                            throw new Error(`GATT descriptor permission ${name} is unsupported.`);
+                        }
+                        return mask | descriptorPermissions[name];
+                    }, 0);
+                    const data = descriptor.data || [];
+                    packet.push(...jsonBinaryConverter_1.JsonBinaryConverter.uuidToBinary(descriptor.uuid), access, data.length & 0xff, data.length >> 8, ...data);
+                }
+            }
+        }
+        this.sendCommand(this._CommandServerStartPeripheral, Uint8Array.from(packet));
     }
     peripheralServiceStart(params) {
         const val = params.peripheral;
@@ -725,6 +911,18 @@ class WSCommandBle extends WSCommandAbstract_1.WSCommandAbstract {
         }
         const schemaData = [
             {
+                uri: '/request/ble/peripheral/set_services',
+                onValid: this.setServices,
+            },
+            {
+                uri: '/request/ble/initialize',
+                onValid: () => this.sendCommand(41, null),
+            },
+            {
+                uri: '/request/ble/deinitialize',
+                onValid: () => this.sendCommand(42, null),
+            },
+            {
                 uri: '/request/ble/central/scan_start',
                 onValid: this.centralScanStart,
             },
@@ -769,6 +967,14 @@ class WSCommandBle extends WSCommandAbstract_1.WSCommandAbstract {
             {
                 uri: '/request/ble/central/descriptor_write',
                 onValid: this.centralDescriptorWrite,
+            },
+            { uri: '/request/ble/central/pairing', onValid: this.centralPairing },
+            { uri: '/request/ble/central/passkey', onValid: this.centralPasskey },
+            { uri: '/request/ble/central/bond_get', onValid: this.centralBondGet },
+            { uri: '/request/ble/central/bond_set', onValid: this.centralBondSet },
+            {
+                uri: '/request/ble/central/bond_delete',
+                onValid: this.centralBondDelete,
             },
             {
                 uri: '/request/ble/peripheral/advertisement_start',
@@ -848,6 +1054,64 @@ class WSCommandBle extends WSCommandAbstract_1.WSCommandAbstract {
         }
     }
     notifyFromBinaryScanResponse(objToSend, payload) {
+        var _a, _b;
+        if (payload.byteLength >= this._ScanResultExtendedHeaderLength &&
+            payload[0] === this._CommandScanResultsEvet.discovery_result &&
+            payload[9] === this._CommandScanResultsBleEvent.extended_advertising) {
+            // extended advertisement (obnizOS >= 8.0.0, asked for with scan.extended)
+            const header = this._ScanResultExtendedHeaderLength;
+            const length = payload[16] | (payload[17] << 8);
+            const data = Array.from(payload.slice(header, header + length));
+            const properties = payload[11];
+            const isScanResponse = (properties & 0x08) !== 0;
+            const phys = ['none', '1m', '2m', 'coded'];
+            const txPower = (payload[15] << 24) >> 24;
+            this._addRowForPath(objToSend, 'ble.scan_result', {
+                address: jsonBinaryConverter_1.JsonBinaryConverter.hexFromBinary(payload.slice(1, 7), {
+                    endianness: 'little',
+                }),
+                device_type: jsonBinaryConverter_1.JsonBinaryConverter.keyForVal(this._CommandScanResultsDevice, payload[7]),
+                address_type: jsonBinaryConverter_1.JsonBinaryConverter.keyForVal(this._CommandScanResultsDeviceAddress, payload[8]),
+                ble_event_type: 'extended_advertising',
+                rssi: (payload[10] << 24) >> 24,
+                adv_data: isScanResponse ? [] : data,
+                flag: 0,
+                scan_resp: isScanResponse ? data : [],
+                extended: {
+                    connectable: (properties & 0x01) !== 0,
+                    scannable: (properties & 0x02) !== 0,
+                    directed: (properties & 0x04) !== 0,
+                    scan_response: isScanResponse,
+                    primary_phy: (_a = phys[payload[12]]) !== null && _a !== void 0 ? _a : 'none',
+                    secondary_phy: (_b = phys[payload[13]]) !== null && _b !== void 0 ? _b : 'none',
+                    sid: payload[14] === 0xff ? null : payload[14],
+                    tx_power: txPower === 127 ? null : txPower,
+                },
+            });
+            return;
+        }
+        if (payload.byteLength >= 12 &&
+            payload.byteLength < this._ScanResultLegacyLength) {
+            // compact form (obnizOS >= 8.0.0, asked for with scan.compact)
+            if (payload[0] !== this._CommandScanResultsEvet.discovery_result) {
+                return;
+            }
+            const data = Array.from(payload.slice(12, 12 + Math.min(payload[11], 31)));
+            const isScanResponse = payload[9] === this._CommandScanResultsBleEvent.scan_response;
+            this._addRowForPath(objToSend, 'ble.scan_result', {
+                address: jsonBinaryConverter_1.JsonBinaryConverter.hexFromBinary(payload.slice(1, 7), {
+                    endianness: 'little',
+                }),
+                device_type: jsonBinaryConverter_1.JsonBinaryConverter.keyForVal(this._CommandScanResultsDevice, payload[7]),
+                address_type: jsonBinaryConverter_1.JsonBinaryConverter.keyForVal(this._CommandScanResultsDeviceAddress, payload[8]),
+                ble_event_type: jsonBinaryConverter_1.JsonBinaryConverter.keyForVal(this._CommandScanResultsBleEvent, payload[9]),
+                rssi: (payload[10] << 24) >> 24,
+                adv_data: isScanResponse ? [] : data,
+                flag: 0,
+                scan_resp: isScanResponse ? data : [],
+            });
+            return;
+        }
         if (payload.byteLength > 1) {
             const schema = [
                 {
@@ -883,23 +1147,32 @@ class WSCommandBle extends WSCommandAbstract_1.WSCommandAbstract {
                 { name: 'scan_response_length', type: 'number', length: 1 },
             ];
             const results = jsonBinaryConverter_1.JsonBinaryConverter.convertFromBinaryToJson(schema, payload);
+            if (results.rssi < -128 || results.rssi > 127) {
+                // obnizOS 8.0.0 beta sends rssi as little endian int32.
+                const raw = payload.slice(10, 14);
+                results.rssi =
+                    (raw[0] | (raw[1] << 8) | (raw[2] << 16) | (raw[3] << 24)) >> 0;
+            }
             results.scan_resp = results.adv_data.slice(results.advertise_length, results.advertise_length + results.scan_response_length);
             results.adv_data = results.adv_data.slice(0, results.advertise_length);
             delete results.num_response;
             delete results.advertise_length;
             delete results.scan_response_length;
             delete results.advertise_data;
-            if (results.event_type === 'inquiry_result') {
+            if (results.event_type === 'inquiry_result' ||
+                // obnizOS 8.0.0 beta (NimBLE) reports results as discovery_result
+                results.event_type === 'discovery_result') {
                 delete results.event_type;
                 this._addRowForPath(objToSend, 'ble.scan_result', results);
             }
-            else if (results.event_type === 'inquiry_complete') {
+            else if (results.event_type === 'inquiry_complete' ||
+                results.event_type === 'discovery_cmoplete') {
                 this._addRowForPath(objToSend, 'ble.scan_result_finish', true);
             }
         }
     }
     notifyFromBinaryConnect(objToSend, payload) {
-        if (payload.length === 7) {
+        if (payload.length === 7 || payload.length === 9) {
             const schema = [
                 { name: 'address', type: 'hex', length: 6, endianness: 'little' },
                 {
@@ -909,9 +1182,74 @@ class WSCommandBle extends WSCommandAbstract_1.WSCommandAbstract {
                     enum: { connected: 0, disconnected: 1 },
                 },
             ];
-            const results = jsonBinaryConverter_1.JsonBinaryConverter.convertFromBinaryToJson(schema, payload);
+            const results = jsonBinaryConverter_1.JsonBinaryConverter.convertFromBinaryToJson(schema, payload.slice(0, 7));
+            if (payload.length === 9 && results.status === 'connected') {
+                // ATT MTU after the exchange (obnizOS >= 8.0.0)
+                results.mtu = payload[7] | (payload[8] << 8);
+            }
             this._addRowForPath(objToSend, 'ble.status_update', results);
         }
+    }
+    _addressFromBinary(payload) {
+        return jsonBinaryConverter_1.JsonBinaryConverter.hexFromBinary(payload.slice(0, 6), {
+            endianness: 'little',
+        });
+    }
+    notifyFromBinaryPairing(objToSend, payload) {
+        if (!payload || payload.length < 7) {
+            return;
+        }
+        const flags = payload.length > 7 ? payload[7] : 0;
+        this._addRowForPath(objToSend, 'ble.pairing_result', {
+            address: this._addressFromBinary(payload),
+            result: payload[6] === 0 ? 'success' : 'failed',
+            status: payload[6],
+            encrypted: !!(flags & 0x01),
+            authenticated: !!(flags & 0x02),
+            bonded: !!(flags & 0x04),
+            key_size: payload.length > 8 ? payload[8] : 0,
+        });
+    }
+    notifyFromBinaryPasskey(objToSend, payload) {
+        if (!payload || payload.length < 7) {
+            return;
+        }
+        this._addRowForPath(objToSend, 'ble.passkey_request', {
+            address: this._addressFromBinary(payload),
+            action: payload[6] === 1 ? 'input' : 'unknown',
+        });
+    }
+    notifyFromBinaryBondGet(objToSend, payload) {
+        if (!payload || payload.length < 7) {
+            return;
+        }
+        const results = {
+            address: this._addressFromBinary(payload),
+            result: payload[6] === 0 ? 'success' : 'failed',
+            status: payload[6],
+        };
+        if (payload[6] === 0 && payload.length >= 35) {
+            results.key_size = payload[7];
+            results.authenticated = !!(payload[8] & 0x01);
+            results.secure_connection = !!(payload[8] & 0x02);
+            results.ediv = payload[9] | (payload[10] << 8);
+            results.rand = Array.from(payload.slice(11, 19));
+            results.ltk = Array.from(payload.slice(19, 35));
+        }
+        else if (payload[6] === 0) {
+            results.result = 'failed';
+        }
+        this._addRowForPath(objToSend, 'ble.get_bond_result', results);
+    }
+    notifyFromBinaryBondStatus(objToSend, payload, event) {
+        if (!payload || payload.length < 7) {
+            return;
+        }
+        this._addRowForPath(objToSend, 'ble.' + event, {
+            address: this._addressFromBinary(payload),
+            result: payload[6] === 0 ? 'success' : 'failed',
+            status: payload[6],
+        });
     }
     notifyFromBinaryServices(objToSend, payload) {
         const schema = [
@@ -1152,6 +1490,45 @@ class WSCommandBle extends WSCommandAbstract_1.WSCommandAbstract {
         this._addRowForPath(objToSend, 'ble.peripheral.notify_write_descriptor', results);
     }
     notifyFromBinaryError(objToSend, payload) {
+        if (payload && payload.length === 3) {
+            // generic wscommand error. obnizOS >= 8.0.0 (NimBLE) reports command rejection with this.
+            const funcNames = {
+                4: 'scan start',
+                5: 'scan stop',
+                7: 'connect/disconnect',
+                8: 'get services',
+                9: 'get characteristics',
+                10: 'write characteristic',
+                11: 'read characteristic',
+                12: 'register notify',
+                13: 'unregister notify',
+                14: 'get descriptors',
+                15: 'write descriptor',
+                16: 'read descriptor',
+                20: 'set services',
+                25: 'write local characteristic',
+                26: 'read local characteristic',
+                29: 'write local descriptor',
+                30: 'read local descriptor',
+                41: 'BLE initialize',
+                42: 'BLE deinitialize',
+                43: 'hci write',
+                45: 'hci advertisement filter',
+                46: 'pairing',
+                47: 'passkey',
+                48: 'get bond',
+                49: 'set bond',
+                50: 'delete bond',
+            };
+            const functionCode = payload[2];
+            this.envelopError(objToSend, 'ble', {
+                module_error_code: payload[0],
+                error_code: payload[1],
+                function_code: functionCode,
+                message: `obnizOS rejected ble command(${funcNames[functionCode] || `func=${functionCode}`}) error=${payload[1]}`,
+            });
+            return;
+        }
         const schema = [
             { name: 'module_error_code', type: 'char', length: 1 },
             { name: 'error_code', type: 'char', length: 1 },

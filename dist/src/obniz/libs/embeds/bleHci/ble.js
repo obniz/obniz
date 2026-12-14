@@ -16,6 +16,8 @@ const hci_1 = require("./hci");
 const bindings_1 = require("./protocol/central/bindings");
 const hci_2 = require("./protocol/hci");
 const bindings_2 = require("./protocol/peripheral/bindings");
+const bindings_3 = require("./protocol/nimble/bindings");
+const peripheralBindings_1 = require("./protocol/nimble/peripheralBindings");
 const semver_1 = __importDefault(require("semver"));
 const ObnizError_1 = require("../../../ObnizError");
 const ComponentAbstact_1 = require("../../ComponentAbstact");
@@ -39,9 +41,9 @@ class ObnizBLE extends ComponentAbstact_1.ComponentAbstract {
          * @ignore
          */
         this._initialized = false;
+        this._nimble = false;
         // eslint-disable-next-line
-        this.debugHandler = (text) => {
-        };
+        this.debugHandler = (text) => { };
         const extended = info.extended;
         this.hci = new hci_1.ObnizBLEHci(obniz, extended);
         this.service = bleService_1.BleService;
@@ -121,8 +123,27 @@ class ObnizBLE extends ComponentAbstact_1.ComponentAbstract {
         }
         return str;
     }
+    /**
+     * true when connected device is obnizOS >= 8.0.0 and BLE host stack runs on the device (NimBLE).
+     *
+     * The firmware handles scanning, GATT client connections, advertising and local GATT services.
+     */
+    get isNimble() {
+        return this._nimble;
+    }
     notifyFromObniz(json) {
-        if (json.hci) {
+        if (this._nimble) {
+            if (json.peripheral) {
+                this
+                    .peripheralBindings.notified(json.peripheral);
+            }
+            const handled = this
+                .centralBindings.notified(json);
+            if (handled) {
+                return;
+            }
+        }
+        else if (json.hci) {
             this.hci.notified(json.hci);
         }
         if (json.error) {
@@ -177,6 +198,17 @@ class ObnizBLE extends ComponentAbstact_1.ComponentAbstract {
      * ```
      */
     async initWait(supportType = {}) {
+        if (this._shouldUseNimble() !== this._nimble) {
+            // OS was changed (ex: updated) after this object was created.
+            this._reset();
+        }
+        if (this._nimble) {
+            if (!this._initialized) {
+                await this.centralBindings.initWait();
+                this._initialized = true;
+            }
+            return;
+        }
         if (this.hci._extended &&
             supportType &&
             typeof supportType.extended === 'boolean') {
@@ -215,6 +247,14 @@ class ObnizBLE extends ComponentAbstact_1.ComponentAbstract {
      * ```
      */
     async resetWait() {
+        if (this._nimble) {
+            if (this._initialized) {
+                this._reset();
+                await this.centralBindings.resetWait();
+                this._initialized = true;
+            }
+            return;
+        }
         try {
             if (this._initialized) {
                 this._reset();
@@ -234,6 +274,10 @@ class ObnizBLE extends ComponentAbstact_1.ComponentAbstract {
      * @private
      */
     _reset(keepExtended = false) {
+        var _a;
+        const nimble = this._shouldUseNimble();
+        const modeChanged = nimble !== this._nimble;
+        this._nimble = nimble;
         // reset state at first
         this._initialized = false;
         this._initializeWarning = true;
@@ -260,6 +304,12 @@ class ObnizBLE extends ComponentAbstact_1.ComponentAbstract {
         if (!this.advertisement) {
             this.advertisement = new bleAdvertisement_1.BleAdvertisement(this);
         }
+        // Restore the board capability before deciding which advertising API to expose.
+        this.hci._reset(keepExtended);
+        if (nimble) {
+            // NimBLE can scan extended advertisements but cannot send them.
+            this.hci._extended = false;
+        }
         if (!this.extendedAdvertisement && this.hci._extended) {
             this.extendedAdvertisement = new bleExtendedAdvertisement_1.BleExtendedAdvertisement(this);
         }
@@ -273,9 +323,24 @@ class ObnizBLE extends ComponentAbstact_1.ComponentAbstract {
         if (this.extendedAdvertisement) {
             this.extendedAdvertisement._reset();
         }
-        // clear scanning
-        this.hci._reset(keepExtended);
-        if (!this.hciProtocol) {
+        if (modeChanged) {
+            // recreate bindings for current OS
+            if (this.centralBindings) {
+                this.centralBindings._reset();
+                this.centralBindings.removeAllListeners();
+            }
+            if (this.peripheralBindings) {
+                this.peripheralBindings._reset();
+                this.peripheralBindings.removeAllListeners();
+            }
+            this.centralBindings = undefined;
+            this.peripheralBindings = undefined;
+        }
+        if (nimble) {
+            (_a = this.hciProtocol) === null || _a === void 0 ? void 0 : _a.dispose();
+            this.hciProtocol = undefined;
+        }
+        else if (!this.hciProtocol) {
             this.hciProtocol = new hci_2.Hci(this.hci);
             this.hciProtocol.debugHandler = (text) => {
                 this.debug(`BLE-HCI: ${text}`);
@@ -285,7 +350,9 @@ class ObnizBLE extends ComponentAbstact_1.ComponentAbstract {
             this.hciProtocol._reset();
         }
         if (!this.centralBindings) {
-            this.centralBindings = new bindings_1.NobleBindings(this.hciProtocol);
+            this.centralBindings = nimble
+                ? new bindings_3.NimbleBindings(this.Obniz)
+                : new bindings_1.NobleBindings(this.hciProtocol);
             this.centralBindings.debugHandler = (text) => {
                 this.debug(`BLE: ${text}`);
             };
@@ -299,7 +366,9 @@ class ObnizBLE extends ComponentAbstact_1.ComponentAbstract {
             this.centralBindings._reset();
         }
         if (!this.peripheralBindings) {
-            this.peripheralBindings = new bindings_2.BlenoBindings(this.hciProtocol);
+            this.peripheralBindings = nimble
+                ? new peripheralBindings_1.NimblePeripheralBindings(this)
+                : new bindings_2.BlenoBindings(this.hciProtocol);
             this.peripheralBindings.on('stateChange', this.onPeripheralStateChange.bind(this));
             this.peripheralBindings.on('accept', this.onPeripheralAccept.bind(this));
             this.peripheralBindings.on('mtuChange', this.onPeripheralMtuChange.bind(this));
@@ -453,6 +522,9 @@ class ObnizBLE extends ComponentAbstact_1.ComponentAbstract {
     }
     onDisconnect(peripheralUuid, reason) {
         const peripheral = this.findPeripheral(peripheralUuid);
+        if (!peripheral) {
+            return;
+        }
         peripheral.notifyFromServer('statusupdate', {
             status: 'disconnected',
             reason,
@@ -520,6 +592,17 @@ class ObnizBLE extends ComponentAbstact_1.ComponentAbstract {
     debug(text) {
         this.debugHandler(text);
     }
+    _shouldUseNimble() {
+        const ver = this.Obniz.firmware_ver;
+        if (!ver) {
+            return false;
+        }
+        const coerced = semver_1.default.coerce(ver);
+        if (!coerced) {
+            return false;
+        }
+        return semver_1.default.gte(coerced, ObnizBLE.NimbleOSVersion);
+    }
     phyToStr(phy) {
         switch (phy) {
             case 1:
@@ -534,3 +617,8 @@ class ObnizBLE extends ComponentAbstact_1.ComponentAbstract {
     }
 }
 exports.ObnizBLE = ObnizBLE;
+/**
+ * obnizOS version which BLE host (NimBLE) runs on device.
+ * obniz.js uses ble commands instead of HCI on it.
+ */
+ObnizBLE.NimbleOSVersion = '8.0.0';

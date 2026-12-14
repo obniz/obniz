@@ -60,6 +60,9 @@ export declare class BleCharacteristic extends BleLocalValueAttributeAbstract<Bl
      * @ignore
      */
     properties: BleAttributePropery[];
+    permissions?: BleCharacteristicDefine['permissions'];
+    /** @ignore */
+    readonly _requiresSecurity: boolean;
     private _maxValueSize;
     private _updateValueCallback;
     /**
@@ -123,12 +126,12 @@ export declare class BleCharacteristic extends BleLocalValueAttributeAbstract<Bl
      * @ignore
      * @param param
      */
-    addPermission(param: any): void;
+    addPermission(param: 'read' | 'write'): void;
     /**
      * @ignore
      * @param param
      */
-    removePermission(param: any): void;
+    removePermission(param: 'read' | 'write'): void;
     /**
      * @ignore
      * @param name

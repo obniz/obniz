@@ -1,4 +1,5 @@
 import { ObnizBLE } from './ble';
+import { NimblePeripheralBindings } from './protocol/nimble/peripheralBindings';
 import { BleService } from './bleService';
 import { BleDeviceAddress, BleServiceDefine, UUID } from './bleTypes';
 export declare type BleConnectionState = 'connected' | 'disconnected';
@@ -39,6 +40,8 @@ export declare class BlePeripheral {
      * @ignore
      * @private
      */
+    _getNimbleBindings(): NimblePeripheralBindings | undefined;
+    /** @ignore */
     _updateServices(): void;
     /**
      * This starts a service as peripheral.

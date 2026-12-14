@@ -6,6 +6,7 @@ basePath: "ble"
 description: "use obniz Board as peripheral"
 
 "anyOf":
+  - {$ref: "/request/ble/peripheral/set_services"}
   - {$ref: "/request/ble/peripheral/advertisement_start"}
   - {$ref: "/request/ble/peripheral/advertisement_stop"}
   - {$ref: "/request/ble/peripheral/service_start"}

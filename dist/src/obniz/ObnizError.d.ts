@@ -145,3 +145,18 @@ export declare class ObnizBleInvalidParameterError extends ObnizError {
         cause?: Error;
     });
 }
+export declare class ObnizBleUnsupportedOperationError extends ObnizError {
+    operation: string;
+    deviceOS: string;
+    constructor(operation: string, deviceOS: string, { cause }?: {
+        cause?: Error;
+    });
+}
+export declare class ObnizBleOperationFailedError extends ObnizError {
+    operation: string;
+    detail: string;
+    peripheralAddress?: string | undefined;
+    constructor(operation: string, detail: string, peripheralAddress?: string | undefined, { cause }?: {
+        cause?: Error;
+    });
+}

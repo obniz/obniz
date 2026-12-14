@@ -92,7 +92,7 @@ var Obniz =
 
 module.exports = {
   "name": "obniz",
-  "version": "4.1.0",
+  "version": "5.0.0-beta.1",
   "description": "obniz sdk for javascript",
   "main": "./dist/src/obniz/index.js",
   "types": "./dist/src/obniz/index.d.ts",
@@ -272,6 +272,9 @@ var map = {
 	"./request/ad/deinit.yml": "./dist/src/json_schema/request/ad/deinit.yml",
 	"./request/ad/index.yml": "./dist/src/json_schema/request/ad/index.yml",
 	"./request/ad/input.yml": "./dist/src/json_schema/request/ad/input.yml",
+	"./request/ble/central/bond_delete.yml": "./dist/src/json_schema/request/ble/central/bond_delete.yml",
+	"./request/ble/central/bond_get.yml": "./dist/src/json_schema/request/ble/central/bond_get.yml",
+	"./request/ble/central/bond_set.yml": "./dist/src/json_schema/request/ble/central/bond_set.yml",
 	"./request/ble/central/characteristic_get.yml": "./dist/src/json_schema/request/ble/central/characteristic_get.yml",
 	"./request/ble/central/characteristic_read.yml": "./dist/src/json_schema/request/ble/central/characteristic_read.yml",
 	"./request/ble/central/characteristic_register_notify.yml": "./dist/src/json_schema/request/ble/central/characteristic_register_notify.yml",
@@ -283,15 +286,19 @@ var map = {
 	"./request/ble/central/descriptor_write.yml": "./dist/src/json_schema/request/ble/central/descriptor_write.yml",
 	"./request/ble/central/disconnect.yml": "./dist/src/json_schema/request/ble/central/disconnect.yml",
 	"./request/ble/central/index.yml": "./dist/src/json_schema/request/ble/central/index.yml",
+	"./request/ble/central/pairing.yml": "./dist/src/json_schema/request/ble/central/pairing.yml",
+	"./request/ble/central/passkey.yml": "./dist/src/json_schema/request/ble/central/passkey.yml",
 	"./request/ble/central/scan_start.yml": "./dist/src/json_schema/request/ble/central/scan_start.yml",
 	"./request/ble/central/scan_stop.yml": "./dist/src/json_schema/request/ble/central/scan_stop.yml",
 	"./request/ble/central/service_get.yml": "./dist/src/json_schema/request/ble/central/service_get.yml",
+	"./request/ble/deinitialize.yml": "./dist/src/json_schema/request/ble/deinitialize.yml",
 	"./request/ble/hci/advertisement_filter.yml": "./dist/src/json_schema/request/ble/hci/advertisement_filter.yml",
 	"./request/ble/hci/deinit.yml": "./dist/src/json_schema/request/ble/hci/deinit.yml",
 	"./request/ble/hci/index.yml": "./dist/src/json_schema/request/ble/hci/index.yml",
 	"./request/ble/hci/init.yml": "./dist/src/json_schema/request/ble/hci/init.yml",
 	"./request/ble/hci/write.yml": "./dist/src/json_schema/request/ble/hci/write.yml",
 	"./request/ble/index.yml": "./dist/src/json_schema/request/ble/index.yml",
+	"./request/ble/initialize.yml": "./dist/src/json_schema/request/ble/initialize.yml",
 	"./request/ble/peripheral/advertisement_start.yml": "./dist/src/json_schema/request/ble/peripheral/advertisement_start.yml",
 	"./request/ble/peripheral/advertisement_stop.yml": "./dist/src/json_schema/request/ble/peripheral/advertisement_stop.yml",
 	"./request/ble/peripheral/characteristic_notify.yml": "./dist/src/json_schema/request/ble/peripheral/characteristic_notify.yml",
@@ -303,6 +310,7 @@ var map = {
 	"./request/ble/peripheral/servie_start.yml": "./dist/src/json_schema/request/ble/peripheral/servie_start.yml",
 	"./request/ble/peripheral/servie_stop.yml": "./dist/src/json_schema/request/ble/peripheral/servie_stop.yml",
 	"./request/ble/peripheral/servie_stop_all.yml": "./dist/src/json_schema/request/ble/peripheral/servie_stop_all.yml",
+	"./request/ble/peripheral/set_services.yml": "./dist/src/json_schema/request/ble/peripheral/set_services.yml",
 	"./request/ble/security/auth.yml": "./dist/src/json_schema/request/ble/security/auth.yml",
 	"./request/ble/security/devices_clear.yml": "./dist/src/json_schema/request/ble/security/devices_clear.yml",
 	"./request/ble/security/index.yml": "./dist/src/json_schema/request/ble/security/index.yml",
@@ -398,6 +406,9 @@ var map = {
 	"./request/ws/reset_obniz_on_ws_disconnection.yml": "./dist/src/json_schema/request/ws/reset_obniz_on_ws_disconnection.yml",
 	"./response/ad/get.yml": "./dist/src/json_schema/response/ad/get.yml",
 	"./response/ad/index.yml": "./dist/src/json_schema/response/ad/index.yml",
+	"./response/ble/central/bond_delete.yml": "./dist/src/json_schema/response/ble/central/bond_delete.yml",
+	"./response/ble/central/bond_get.yml": "./dist/src/json_schema/response/ble/central/bond_get.yml",
+	"./response/ble/central/bond_set.yml": "./dist/src/json_schema/response/ble/central/bond_set.yml",
 	"./response/ble/central/characteristic_get.yml": "./dist/src/json_schema/response/ble/central/characteristic_get.yml",
 	"./response/ble/central/characteristic_get_finish.yml": "./dist/src/json_schema/response/ble/central/characteristic_get_finish.yml",
 	"./response/ble/central/characteristic_notify.yml": "./dist/src/json_schema/response/ble/central/characteristic_notify.yml",
@@ -410,6 +421,8 @@ var map = {
 	"./response/ble/central/descriptor_read.yml": "./dist/src/json_schema/response/ble/central/descriptor_read.yml",
 	"./response/ble/central/descriptor_write.yml": "./dist/src/json_schema/response/ble/central/descriptor_write.yml",
 	"./response/ble/central/index.yml": "./dist/src/json_schema/response/ble/central/index.yml",
+	"./response/ble/central/pairing.yml": "./dist/src/json_schema/response/ble/central/pairing.yml",
+	"./response/ble/central/passkey_request.yml": "./dist/src/json_schema/response/ble/central/passkey_request.yml",
 	"./response/ble/central/scan.yml": "./dist/src/json_schema/response/ble/central/scan.yml",
 	"./response/ble/central/scan_finish.yml": "./dist/src/json_schema/response/ble/central/scan_finish.yml",
 	"./response/ble/central/service_get.yml": "./dist/src/json_schema/response/ble/central/service_get.yml",
@@ -428,6 +441,7 @@ var map = {
 	"./response/ble/peripheral/descriptor_read.yml": "./dist/src/json_schema/response/ble/peripheral/descriptor_read.yml",
 	"./response/ble/peripheral/descriptor_write.yml": "./dist/src/json_schema/response/ble/peripheral/descriptor_write.yml",
 	"./response/ble/peripheral/index.yml": "./dist/src/json_schema/response/ble/peripheral/index.yml",
+	"./response/ble/peripheral/operation_result.yml": "./dist/src/json_schema/response/ble/peripheral/operation_result.yml",
 	"./response/ble/peripheral/status.yml": "./dist/src/json_schema/response/ble/peripheral/status.yml",
 	"./response/canbus/index.yml": "./dist/src/json_schema/response/canbus/index.yml",
 	"./response/canbus/receive.yml": "./dist/src/json_schema/response/canbus/receive.yml",
@@ -537,6 +551,27 @@ module.exports = {"$schema":"http://json-schema.org/draft-04/schema#","id":"/req
 
 /***/ }),
 
+/***/ "./dist/src/json_schema/request/ble/central/bond_delete.yml":
+/***/ (function(module, exports) {
+
+module.exports = {"$schema":"http://json-schema.org/draft-04/schema#","id":"/request/ble/central/bond_delete","related":"/response/ble/central/bond_delete","type":"object","required":["delete_bond"],"properties":{"delete_bond":{"type":"object","required":["address"],"additionalProperties":false,"properties":{"address":{"$ref":"/deviceAddress"},"address_type":{"type":"string","enum":["public","random"],"default":"public"}}}}}
+
+/***/ }),
+
+/***/ "./dist/src/json_schema/request/ble/central/bond_get.yml":
+/***/ (function(module, exports) {
+
+module.exports = {"$schema":"http://json-schema.org/draft-04/schema#","id":"/request/ble/central/bond_get","related":"/response/ble/central/bond_get","type":"object","required":["get_bond"],"properties":{"get_bond":{"type":"object","required":["address"],"additionalProperties":false,"properties":{"address":{"$ref":"/deviceAddress"},"address_type":{"type":"string","enum":["public","random"],"default":"public"}}}}}
+
+/***/ }),
+
+/***/ "./dist/src/json_schema/request/ble/central/bond_set.yml":
+/***/ (function(module, exports) {
+
+module.exports = {"$schema":"http://json-schema.org/draft-04/schema#","id":"/request/ble/central/bond_set","related":"/response/ble/central/bond_set","type":"object","required":["set_bond"],"properties":{"set_bond":{"type":"object","required":["address","ltk"],"additionalProperties":false,"properties":{"address":{"$ref":"/deviceAddress"},"address_type":{"type":"string","enum":["public","random"],"default":"public"},"key_size":{"type":"integer","minimum":7,"maximum":16,"default":16},"authenticated":{"type":"boolean","default":false},"secure_connection":{"type":"boolean","default":false},"ediv":{"type":"integer","minimum":0,"maximum":65535,"default":0},"rand":{"type":"array","minItems":8,"maxItems":8,"items":{"type":"integer","minimum":0,"maximum":255}},"ltk":{"type":"array","minItems":16,"maxItems":16,"items":{"type":"integer","minimum":0,"maximum":255}}}}}}
+
+/***/ }),
+
 /***/ "./dist/src/json_schema/request/ble/central/characteristic_get.yml":
 /***/ (function(module, exports) {
 
@@ -575,7 +610,7 @@ module.exports = {"$schema":"http://json-schema.org/draft-04/schema#","id":"/req
 /***/ "./dist/src/json_schema/request/ble/central/connect.yml":
 /***/ (function(module, exports) {
 
-module.exports = {"$schema":"http://json-schema.org/draft-04/schema#","id":"/request/ble/central/connect","related":"/response/ble/central/status_update","deprecated":"3.0.0","type":"object","required":["connect"],"properties":{"connect":{"type":"object","required":["address"],"additionalProperties":false,"properties":{"address":{"$ref":"/deviceAddress"}}}}}
+module.exports = {"$schema":"http://json-schema.org/draft-04/schema#","id":"/request/ble/central/connect","related":"/response/ble/central/status_update","deprecated":"3.0.0","type":"object","required":["connect"],"properties":{"connect":{"type":"object","required":["address"],"additionalProperties":false,"properties":{"address":{"$ref":"/deviceAddress"},"address_type":{"type":"string","enum":["public","random"]},"mtu_exchange":{"type":"boolean"},"passkey_input":{"type":"boolean"},"phy_coded":{"type":"boolean"},"phy_1m":{"type":"boolean"}}}}}
 
 /***/ }),
 
@@ -610,14 +645,28 @@ module.exports = {"$schema":"http://json-schema.org/draft-04/schema#","id":"/req
 /***/ "./dist/src/json_schema/request/ble/central/index.yml":
 /***/ (function(module, exports) {
 
-module.exports = {"$schema":"http://json-schema.org/draft-04/schema#","id":"/request/ble/central","basePath":"ble","anyOf":[{"$ref":"/request/ble/central/scan_start"},{"$ref":"/request/ble/central/scan_stop"},{"$ref":"/request/ble/central/connect"},{"$ref":"/request/ble/central/disconnect"},{"$ref":"/request/ble/central/service_get"},{"$ref":"/request/ble/central/characteristic_get"},{"$ref":"/request/ble/central/characteristic_read"},{"$ref":"/request/ble/central/characteristic_write"},{"$ref":"/request/ble/central/characteristic_register_notify"},{"$ref":"/request/ble/central/characteristic_unregister_notify"},{"$ref":"/request/ble/central/descriptor_get"},{"$ref":"/request/ble/central/descriptor_read"},{"$ref":"/request/ble/central/descriptor_write"}]}
+module.exports = {"$schema":"http://json-schema.org/draft-04/schema#","id":"/request/ble/central","basePath":"ble","anyOf":[{"$ref":"/request/ble/central/scan_start"},{"$ref":"/request/ble/central/scan_stop"},{"$ref":"/request/ble/central/connect"},{"$ref":"/request/ble/central/disconnect"},{"$ref":"/request/ble/central/service_get"},{"$ref":"/request/ble/central/characteristic_get"},{"$ref":"/request/ble/central/characteristic_read"},{"$ref":"/request/ble/central/characteristic_write"},{"$ref":"/request/ble/central/characteristic_register_notify"},{"$ref":"/request/ble/central/characteristic_unregister_notify"},{"$ref":"/request/ble/central/descriptor_get"},{"$ref":"/request/ble/central/descriptor_read"},{"$ref":"/request/ble/central/descriptor_write"},{"$ref":"/request/ble/central/pairing"},{"$ref":"/request/ble/central/passkey"},{"$ref":"/request/ble/central/bond_get"},{"$ref":"/request/ble/central/bond_set"},{"$ref":"/request/ble/central/bond_delete"}]}
+
+/***/ }),
+
+/***/ "./dist/src/json_schema/request/ble/central/pairing.yml":
+/***/ (function(module, exports) {
+
+module.exports = {"$schema":"http://json-schema.org/draft-04/schema#","id":"/request/ble/central/pairing","related":"/response/ble/central/pairing","type":"object","required":["pairing"],"properties":{"pairing":{"type":"object","required":["address"],"additionalProperties":false,"properties":{"address":{"$ref":"/deviceAddress"},"io_capability":{"type":"string","enum":["none","keyboard"],"default":"none"}}}}}
+
+/***/ }),
+
+/***/ "./dist/src/json_schema/request/ble/central/passkey.yml":
+/***/ (function(module, exports) {
+
+module.exports = {"$schema":"http://json-schema.org/draft-04/schema#","id":"/request/ble/central/passkey","related":"/response/ble/central/passkey_request","type":"object","required":["passkey"],"properties":{"passkey":{"type":"object","required":["address","passkey"],"additionalProperties":false,"properties":{"address":{"$ref":"/deviceAddress"},"passkey":{"type":"integer","minimum":0,"maximum":999999}}}}}
 
 /***/ }),
 
 /***/ "./dist/src/json_schema/request/ble/central/scan_start.yml":
 /***/ (function(module, exports) {
 
-module.exports = {"$schema":"http://json-schema.org/draft-04/schema#","id":"/request/ble/central/scan_start","related":["/response/ble/central/scan","/response/ble/central/scan_finish"],"deprecated":"3.0.0","type":"object","required":["scan"],"properties":{"scan":{"type":"object","additionalProperties":false,"properties":{"duration":{"type":"integer","default":30}}}}}
+module.exports = {"$schema":"http://json-schema.org/draft-04/schema#","id":"/request/ble/central/scan_start","related":["/response/ble/central/scan","/response/ble/central/scan_finish"],"deprecated":"3.0.0","type":"object","required":["scan"],"properties":{"scan":{"type":"object","additionalProperties":false,"properties":{"duration":{"type":"integer","default":30},"active":{"type":"boolean"},"duplicate":{"type":"boolean"},"compact":{"type":"boolean"},"extended":{"type":"boolean"},"phy_1m":{"type":"boolean"},"phy_coded":{"type":"boolean"},"filters":{"type":"array","maxItems":16,"items":{"type":"object","minProperties":1,"maxProperties":1,"additionalProperties":false,"properties":{"address":{"$ref":"/deviceAddress"},"data":{"type":"array","minItems":1,"maxItems":31,"items":{"type":"integer","minimum":0,"maximum":255}}}}}}}}}
 
 /***/ }),
 
@@ -632,6 +681,13 @@ module.exports = {"$schema":"http://json-schema.org/draft-04/schema#","id":"/req
 /***/ (function(module, exports) {
 
 module.exports = {"$schema":"http://json-schema.org/draft-04/schema#","id":"/request/ble/central/service_get","related":"/response/ble/central/service_get","deprecated":"3.0.0","type":"object","required":["get_services"],"properties":{"get_services":{"type":"object","required":["address"],"additionalProperties":false,"properties":{"address":{"$ref":"/deviceAddress"}}}}}
+
+/***/ }),
+
+/***/ "./dist/src/json_schema/request/ble/deinitialize.yml":
+/***/ (function(module, exports) {
+
+module.exports = {"$schema":"http://json-schema.org/draft-04/schema#","id":"/request/ble/deinitialize","type":"object","required":["deinitialize"],"properties":{"deinitialize":{"type":"boolean","enum":[true]}}}
 
 /***/ }),
 
@@ -673,7 +729,14 @@ module.exports = {"$schema":"http://json-schema.org/draft-04/schema#","id":"/req
 /***/ "./dist/src/json_schema/request/ble/index.yml":
 /***/ (function(module, exports) {
 
-module.exports = {"$schema":"http://json-schema.org/draft-04/schema#","id":"/request/ble","basePath":"ble","anyOf":[{"$ref":"/request/ble/peripheral"},{"$ref":"/request/ble/central"},{"$ref":"/request/ble/security"},{"$ref":"/request/ble/hci"}]}
+module.exports = {"$schema":"http://json-schema.org/draft-04/schema#","id":"/request/ble","basePath":"ble","anyOf":[{"$ref":"/request/ble/initialize"},{"$ref":"/request/ble/deinitialize"},{"$ref":"/request/ble/peripheral"},{"$ref":"/request/ble/central"},{"$ref":"/request/ble/security"},{"$ref":"/request/ble/hci"}]}
+
+/***/ }),
+
+/***/ "./dist/src/json_schema/request/ble/initialize.yml":
+/***/ (function(module, exports) {
+
+module.exports = {"$schema":"http://json-schema.org/draft-04/schema#","id":"/request/ble/initialize","type":"object","required":["initialize"],"properties":{"initialize":{"type":"boolean","enum":[true]}}}
 
 /***/ }),
 
@@ -729,14 +792,14 @@ module.exports = {"$schema":"http://json-schema.org/draft-04/schema#","id":"/req
 /***/ "./dist/src/json_schema/request/ble/peripheral/index.yml":
 /***/ (function(module, exports) {
 
-module.exports = {"$schema":"http://json-schema.org/draft-04/schema#","id":"/request/ble/peripheral","basePath":"ble","anyOf":[{"$ref":"/request/ble/peripheral/advertisement_start"},{"$ref":"/request/ble/peripheral/advertisement_stop"},{"$ref":"/request/ble/peripheral/service_start"},{"$ref":"/request/ble/peripheral/service_stop"},{"$ref":"/request/ble/peripheral/service_stop_all"},{"$ref":"/request/ble/peripheral/characteristic_read"},{"$ref":"/request/ble/peripheral/characteristic_write"},{"$ref":"/request/ble/peripheral/descriptor_read"},{"$ref":"/request/ble/peripheral/descriptor_write"}]}
+module.exports = {"$schema":"http://json-schema.org/draft-04/schema#","id":"/request/ble/peripheral","basePath":"ble","anyOf":[{"$ref":"/request/ble/peripheral/set_services"},{"$ref":"/request/ble/peripheral/advertisement_start"},{"$ref":"/request/ble/peripheral/advertisement_stop"},{"$ref":"/request/ble/peripheral/service_start"},{"$ref":"/request/ble/peripheral/service_stop"},{"$ref":"/request/ble/peripheral/service_stop_all"},{"$ref":"/request/ble/peripheral/characteristic_read"},{"$ref":"/request/ble/peripheral/characteristic_write"},{"$ref":"/request/ble/peripheral/descriptor_read"},{"$ref":"/request/ble/peripheral/descriptor_write"}]}
 
 /***/ }),
 
 /***/ "./dist/src/json_schema/request/ble/peripheral/servie_start.yml":
 /***/ (function(module, exports) {
 
-module.exports = {"$schema":"http://json-schema.org/draft-04/schema#","id":"/request/ble/peripheral/service_start","related":["/response/ble/peripheral/status","/response/ble/peripheral/characteristic_notify_read","/response/ble/peripheral/characteristic_notify_write","/response/ble/peripheral/descriptor_notify_read","/response/ble/peripheral/descriptor_notify_write"],"deprecated":"3.0.0","type":"object","required":["peripheral"],"properties":{"peripheral":{"type":"object","required":["services"],"properties":{"services":{"type":"array","minItems":1,"items":{"type":"object","required":["uuid"],"additionalProperties":false,"properties":{"uuid":{"$ref":"/uuid"},"characteristics":{"type":"array","minItems":0,"items":{"type":"object","required":["uuid"],"additionalProperties":false,"properties":{"uuid":{"$ref":"/uuid"},"data":{"$ref":"/dataArray"},"properties":{"type":"array","default":["read","write"],"items":{"type":"string","enum":["broadcast","read","write_without_response","write","notify","indicate","auth","extended_properties"]}},"permissions":{"type":"array","default":["read","write"],"items":{"default":["read","write"],"type":"string","enum":["read","read_encrypted","read_encrypted_mitm","write","write_encrypted","write_encrypted_mitm","write_signed","write_signed_mitm"]}},"descriptors":{"type":"array","minItems":0,"items":{"type":"object","required":["uuid"],"additionalProperties":false,"properties":{"uuid":{"$ref":"/uuid"},"data":{"$ref":"/dataArray"},"permissions":{"type":"array","default":["read","write"],"items":{"default":["read","write"],"type":"string","enum":["read","read_encrypted","read_encrypted_mitm","write","write_encrypted","write_encrypted_mitm","write_signed","write_signed_mitm"]}}}}}}}}}}}}}}}
+module.exports = {"$schema":"http://json-schema.org/draft-04/schema#","id":"/request/ble/peripheral/service_start","related":["/response/ble/peripheral/status","/response/ble/peripheral/characteristic_notify_read","/response/ble/peripheral/characteristic_notify_write","/response/ble/peripheral/descriptor_notify_read","/response/ble/peripheral/descriptor_notify_write"],"deprecated":"3.0.0","type":"object","required":["peripheral"],"properties":{"peripheral":{"type":"object","required":["services"],"properties":{"services":{"type":"array","minItems":1,"items":{"type":"object","required":["uuid"],"additionalProperties":false,"properties":{"uuid":{"$ref":"/uuid"},"characteristics":{"type":"array","minItems":0,"items":{"type":"object","required":["uuid"],"additionalProperties":false,"properties":{"uuid":{"$ref":"/uuid"},"data":{"$ref":"/dataArray"},"properties":{"type":"array","default":["read","write"],"items":{"type":"string","enum":["broadcast","read","write_without_response","write","notify","indicate","auth","extended_properties"]}},"permissions":{"type":"array","items":{"default":["read","write"],"type":"string","enum":["read","read_encrypted","read_encrypted_mitm","write","write_encrypted","write_encrypted_mitm","write_signed","write_signed_mitm"]}},"descriptors":{"type":"array","minItems":0,"items":{"type":"object","required":["uuid"],"additionalProperties":false,"properties":{"uuid":{"$ref":"/uuid"},"data":{"$ref":"/dataArray"},"permissions":{"type":"array","default":["read","write"],"items":{"default":["read","write"],"type":"string","enum":["read","read_encrypted","read_encrypted_mitm","write","write_encrypted","write_encrypted_mitm","write_signed","write_signed_mitm"]}}}}}}}}}}}}}}}
 
 /***/ }),
 
@@ -751,6 +814,13 @@ module.exports = {"$schema":"http://json-schema.org/draft-04/schema#","id":"/req
 /***/ (function(module, exports) {
 
 module.exports = {"$schema":"http://json-schema.org/draft-04/schema#","id":"/request/ble/peripheral/service_stop_all","deprecated":"3.0.0","type":"object","required":["peripheral"],"properties":{"peripheral":{"type":"null"}}}
+
+/***/ }),
+
+/***/ "./dist/src/json_schema/request/ble/peripheral/set_services.yml":
+/***/ (function(module, exports) {
+
+module.exports = {"$schema":"http://json-schema.org/draft-04/schema#","id":"/request/ble/peripheral/set_services","type":"object","required":["set_services"],"properties":{"set_services":{"type":"array","maxItems":4,"items":{"$ref":"/request/ble/peripheral/service_start#/properties/peripheral/properties/services/items"}}}}
 
 /***/ }),
 
@@ -1419,6 +1489,27 @@ module.exports = {"$schema":"http://json-schema.org/draft-04/schema#","id":"/res
 
 /***/ }),
 
+/***/ "./dist/src/json_schema/response/ble/central/bond_delete.yml":
+/***/ (function(module, exports) {
+
+module.exports = {"$schema":"http://json-schema.org/draft-04/schema#","id":"/response/ble/central/bond_delete","type":"object","required":["delete_bond_result"],"properties":{"delete_bond_result":{"type":"object","required":["address","result"],"additionalProperties":false,"properties":{"address":{"$ref":"/deviceAddress"},"result":{"type":"string","enum":["success","failed"]},"status":{"type":"integer"}}}}}
+
+/***/ }),
+
+/***/ "./dist/src/json_schema/response/ble/central/bond_get.yml":
+/***/ (function(module, exports) {
+
+module.exports = {"$schema":"http://json-schema.org/draft-04/schema#","id":"/response/ble/central/bond_get","type":"object","required":["get_bond_result"],"properties":{"get_bond_result":{"type":"object","required":["address","result"],"additionalProperties":false,"properties":{"address":{"$ref":"/deviceAddress"},"result":{"type":"string","enum":["success","failed"]},"status":{"type":"integer"},"key_size":{"type":"integer"},"authenticated":{"type":"boolean"},"secure_connection":{"type":"boolean"},"ediv":{"type":"integer"},"rand":{"$ref":"/dataArray"},"ltk":{"$ref":"/dataArray"}}}}}
+
+/***/ }),
+
+/***/ "./dist/src/json_schema/response/ble/central/bond_set.yml":
+/***/ (function(module, exports) {
+
+module.exports = {"$schema":"http://json-schema.org/draft-04/schema#","id":"/response/ble/central/bond_set","type":"object","required":["set_bond_result"],"properties":{"set_bond_result":{"type":"object","required":["address","result"],"additionalProperties":false,"properties":{"address":{"$ref":"/deviceAddress"},"result":{"type":"string","enum":["success","failed"]},"status":{"type":"integer"}}}}}
+
+/***/ }),
+
 /***/ "./dist/src/json_schema/response/ble/central/characteristic_get.yml":
 /***/ (function(module, exports) {
 
@@ -1436,7 +1527,7 @@ module.exports = {"$schema":"http://json-schema.org/draft-04/schema#","id":"/res
 /***/ "./dist/src/json_schema/response/ble/central/characteristic_notify.yml":
 /***/ (function(module, exports) {
 
-module.exports = {"$schema":"http://json-schema.org/draft-04/schema#","id":"/response/ble/central/characteristic_notify","deprecated":"3.0.0","type":"object","required":["notify_characteristic"],"properties":{"notify_characteristic":{"type":"object","required":["address","service_uuid","characteristic_uuid","data"],"additionalProperties":false,"properties":{"address":{"$ref":"/deviceAddress"},"service_uuid":{"$ref":"/uuid"},"characteristic_uuid":{"$ref":"/uuid"},"data":{"$ref":"/dataArray"}}}}}
+module.exports = {"$schema":"http://json-schema.org/draft-04/schema#","id":"/response/ble/central/characteristic_notify","deprecated":"3.0.0","type":"object","required":["notify_characteristic"],"properties":{"notify_characteristic":{"type":"object","required":["address","service_uuid","characteristic_uuid","data"],"additionalProperties":false,"properties":{"address":{"$ref":"/deviceAddress"},"service_uuid":{"$ref":"/uuid"},"characteristic_uuid":{"$ref":"/uuid"},"is_notify":{"type":"boolean"},"data":{"$ref":"/dataArray"}}}}}
 
 /***/ }),
 
@@ -1450,14 +1541,14 @@ module.exports = {"$schema":"http://json-schema.org/draft-04/schema#","id":"/res
 /***/ "./dist/src/json_schema/response/ble/central/characteristic_register_notify.yml":
 /***/ (function(module, exports) {
 
-module.exports = {"$schema":"http://json-schema.org/draft-04/schema#","id":"/response/ble/central/characteristic_register_notify","related":"/request/ble/central/characteristic_register_notify","deprecated":"3.0.0","type":"object","required":["characteristic_register_notify_result"],"properties":{"characteristic_register_notify_result":{"type":"object","required":["address","service_uuid","characteristic_uuid","result"],"additionalProperties":false,"properties":{"address":{"$ref":"/deviceAddress"},"service_uuid":{"$ref":"/uuid"},"characteristic_uuid":{"$ref":"/uuid"},"result":{"type":"boolean"}}}}}
+module.exports = {"$schema":"http://json-schema.org/draft-04/schema#","id":"/response/ble/central/characteristic_register_notify","related":"/request/ble/central/characteristic_register_notify","deprecated":"3.0.0","type":"object","required":["register_notify_characteristic_result"],"properties":{"register_notify_characteristic_result":{"type":"object","required":["address","service_uuid","characteristic_uuid","result"],"additionalProperties":false,"properties":{"address":{"$ref":"/deviceAddress"},"service_uuid":{"$ref":"/uuid"},"characteristic_uuid":{"$ref":"/uuid"},"result":{"type":"string","enum":["success","failed"]}}}}}
 
 /***/ }),
 
 /***/ "./dist/src/json_schema/response/ble/central/characteristic_unregister_notify.yml":
 /***/ (function(module, exports) {
 
-module.exports = {"$schema":"http://json-schema.org/draft-04/schema#","id":"/response/ble/central/characteristic_unregister_notify","related":"/request/ble/central/characteristic_unregister_notify","deprecated":"3.0.0","type":"object","required":["unregister_notify_characteristic_result"],"properties":{"unregister_notify_characteristic_result":{"type":"object","required":["address","service_uuid","characteristic_uuid","result"],"additionalProperties":false,"properties":{"address":{"$ref":"/deviceAddress"},"service_uuid":{"$ref":"/uuid"},"characteristic_uuid":{"$ref":"/uuid"},"result":{"type":"boolean"}}}}}
+module.exports = {"$schema":"http://json-schema.org/draft-04/schema#","id":"/response/ble/central/characteristic_unregister_notify","related":"/request/ble/central/characteristic_unregister_notify","deprecated":"3.0.0","type":"object","required":["unregister_notify_characteristic_result"],"properties":{"unregister_notify_characteristic_result":{"type":"object","required":["address","service_uuid","characteristic_uuid","result"],"additionalProperties":false,"properties":{"address":{"$ref":"/deviceAddress"},"service_uuid":{"$ref":"/uuid"},"characteristic_uuid":{"$ref":"/uuid"},"result":{"type":"string","enum":["success","failed"]}}}}}
 
 /***/ }),
 
@@ -1485,28 +1576,42 @@ module.exports = {"$schema":"http://json-schema.org/draft-04/schema#","id":"/res
 /***/ "./dist/src/json_schema/response/ble/central/descriptor_read.yml":
 /***/ (function(module, exports) {
 
-module.exports = {"$schema":"http://json-schema.org/draft-04/schema#","id":"/response/ble/central/descriptor_read","deprecated":"3.0.0","type":"object","required":["read_descriptor_result"],"properties":{"read_descriptor_results":{"type":"object","required":["address","service_uuid","characteristic_uuid","descriptor_uuid","result","data"],"additionalProperties":false,"properties":{"address":{"$ref":"/deviceAddress"},"service_uuid":{"$ref":"/uuid"},"characteristic_uuid":{"$ref":"/uuid"},"descriptor_uuid":{"$ref":"/uuid"},"result":{"type":"string","enum":["success","failed"]},"data":{"$ref":"/dataArray"}}}}}
+module.exports = {"$schema":"http://json-schema.org/draft-04/schema#","id":"/response/ble/central/descriptor_read","deprecated":"3.0.0","type":"object","required":["read_descriptor_result"],"properties":{"read_descriptor_result":{"type":"object","required":["address","service_uuid","characteristic_uuid","descriptor_uuid","result","data"],"additionalProperties":false,"properties":{"address":{"$ref":"/deviceAddress"},"service_uuid":{"$ref":"/uuid"},"characteristic_uuid":{"$ref":"/uuid"},"descriptor_uuid":{"$ref":"/uuid"},"result":{"type":"string","enum":["success","failed"]},"data":{"$ref":"/dataArray"}}}}}
 
 /***/ }),
 
 /***/ "./dist/src/json_schema/response/ble/central/descriptor_write.yml":
 /***/ (function(module, exports) {
 
-module.exports = {"$schema":"http://json-schema.org/draft-04/schema#","id":"/response/ble/central/descriptor_write","deprecated":"3.0.0","type":"object","required":["write_descriptor_result"],"properties":{"write_descriptor_results":{"type":"object","required":["address","service_uuid","characteristic_uuid","descriptor_uuid","result"],"additionalProperties":false,"properties":{"address":{"$ref":"/deviceAddress"},"service_uuid":{"$ref":"/uuid"},"characteristic_uuid":{"$ref":"/uuid"},"descriptor_uuid":{"$ref":"/uuid"},"result":{"type":"string","enum":["success","failed"]}}}}}
+module.exports = {"$schema":"http://json-schema.org/draft-04/schema#","id":"/response/ble/central/descriptor_write","deprecated":"3.0.0","type":"object","required":["write_descriptor_result"],"properties":{"write_descriptor_result":{"type":"object","required":["address","service_uuid","characteristic_uuid","descriptor_uuid","result"],"additionalProperties":false,"properties":{"address":{"$ref":"/deviceAddress"},"service_uuid":{"$ref":"/uuid"},"characteristic_uuid":{"$ref":"/uuid"},"descriptor_uuid":{"$ref":"/uuid"},"result":{"type":"string","enum":["success","failed"]}}}}}
 
 /***/ }),
 
 /***/ "./dist/src/json_schema/response/ble/central/index.yml":
 /***/ (function(module, exports) {
 
-module.exports = {"$schema":"http://json-schema.org/draft-04/schema#","id":"/response/ble/central","basePath":"ble","anyOf":[{"$ref":"/response/ble/central/scan"},{"$ref":"/response/ble/central/scan_finish"},{"$ref":"/response/ble/central/status_update"},{"$ref":"/response/ble/central/service_get"},{"$ref":"/response/ble/central/service_get_finish"},{"$ref":"/response/ble/central/characteristic_get"},{"$ref":"/response/ble/central/characteristic_get_finish"},{"$ref":"/response/ble/central/characteristic_write"},{"$ref":"/response/ble/central/characteristic_read"},{"$ref":"/response/ble/central/characteristic_register_notify"},{"$ref":"/response/ble/central/characteristic_notify"},{"$ref":"/response/ble/central/characteristic_notify"},{"$ref":"/response/ble/central/descriptor_get"},{"$ref":"/response/ble/central/descriptor_get_finish"},{"$ref":"/response/ble/central/descriptor_write"},{"$ref":"/response/ble/central/descriptor_read"}]}
+module.exports = {"$schema":"http://json-schema.org/draft-04/schema#","id":"/response/ble/central","basePath":"ble","anyOf":[{"$ref":"/response/ble/central/scan"},{"$ref":"/response/ble/central/scan_finish"},{"$ref":"/response/ble/central/status_update"},{"$ref":"/response/ble/central/service_get"},{"$ref":"/response/ble/central/service_get_finish"},{"$ref":"/response/ble/central/characteristic_get"},{"$ref":"/response/ble/central/characteristic_get_finish"},{"$ref":"/response/ble/central/characteristic_write"},{"$ref":"/response/ble/central/characteristic_read"},{"$ref":"/response/ble/central/characteristic_register_notify"},{"$ref":"/response/ble/central/characteristic_notify"},{"$ref":"/response/ble/central/characteristic_notify"},{"$ref":"/response/ble/central/descriptor_get"},{"$ref":"/response/ble/central/descriptor_get_finish"},{"$ref":"/response/ble/central/descriptor_write"},{"$ref":"/response/ble/central/descriptor_read"},{"$ref":"/response/ble/central/pairing"},{"$ref":"/response/ble/central/passkey_request"},{"$ref":"/response/ble/central/bond_get"},{"$ref":"/response/ble/central/bond_set"},{"$ref":"/response/ble/central/bond_delete"}]}
+
+/***/ }),
+
+/***/ "./dist/src/json_schema/response/ble/central/pairing.yml":
+/***/ (function(module, exports) {
+
+module.exports = {"$schema":"http://json-schema.org/draft-04/schema#","id":"/response/ble/central/pairing","type":"object","required":["pairing_result"],"properties":{"pairing_result":{"type":"object","required":["address","result"],"additionalProperties":false,"properties":{"address":{"$ref":"/deviceAddress"},"result":{"type":"string","enum":["success","failed"]},"status":{"type":"integer"},"encrypted":{"type":"boolean"},"authenticated":{"type":"boolean"},"bonded":{"type":"boolean"},"key_size":{"type":"integer"}}}}}
+
+/***/ }),
+
+/***/ "./dist/src/json_schema/response/ble/central/passkey_request.yml":
+/***/ (function(module, exports) {
+
+module.exports = {"$schema":"http://json-schema.org/draft-04/schema#","id":"/response/ble/central/passkey_request","type":"object","required":["passkey_request"],"properties":{"passkey_request":{"type":"object","required":["address","action"],"additionalProperties":false,"properties":{"address":{"$ref":"/deviceAddress"},"action":{"type":"string","enum":["input","unknown"]}}}}}
 
 /***/ }),
 
 /***/ "./dist/src/json_schema/response/ble/central/scan.yml":
 /***/ (function(module, exports) {
 
-module.exports = {"$schema":"http://json-schema.org/draft-04/schema#","id":"/response/ble/central/scan","deprecated":"3.0.0","type":"object","required":["scan_result"],"properties":{"scan_result":{"type":"object","required":["address","ble_event_type","device_type","address_type","flag","rssi"],"additionalProperties":false,"properties":{"address":{"$ref":"/deviceAddress"},"ble_event_type":{"type":"string","enum":["connectable_advertisemnt","connectable_directed_advertisemnt","scannable_advertising","non_connectable_advertising","scan_response"]},"device_type":{"type":"string","enum":["ble","dumo","breder"]},"address_type":{"type":"string","enum":["public","random","rpa_public","rpa_random"]},"flag":{"type":"integer","minimum":0},"rssi":{"type":"integer","maximum":0},"adv_data":{"$ref":"/bleAdvertiseData"},"scan_resp":{"$ref":"/bleAdvertiseData"}}}}}
+module.exports = {"$schema":"http://json-schema.org/draft-04/schema#","id":"/response/ble/central/scan","deprecated":"3.0.0","type":"object","required":["scan_result"],"properties":{"scan_result":{"type":"object","required":["address","ble_event_type","device_type","address_type","flag","rssi"],"additionalProperties":false,"properties":{"address":{"$ref":"/deviceAddress"},"ble_event_type":{"type":"string","enum":["connectable_advertisemnt","connectable_directed_advertisemnt","scannable_advertising","non_connectable_advertising","scan_response","extended_advertising"]},"device_type":{"type":"string","enum":["ble","dumo","breder"]},"address_type":{"type":"string","enum":["public","random","rpa_public","rpa_random"]},"flag":{"type":"integer","minimum":0},"rssi":{"type":"integer","maximum":0},"adv_data":{"type":"array","maxItems":1650,"items":{"type":"integer","minimum":0,"maximum":255}},"scan_resp":{"type":"array","maxItems":1650,"items":{"type":"integer","minimum":0,"maximum":255}},"extended":{"type":"object","required":["connectable","scannable","directed","scan_response","primary_phy","secondary_phy","sid","tx_power"],"additionalProperties":false,"properties":{"connectable":{"type":"boolean"},"scannable":{"type":"boolean"},"directed":{"type":"boolean"},"scan_response":{"type":"boolean"},"primary_phy":{"type":"string","enum":["1m","coded"]},"secondary_phy":{"type":"string","enum":["none","1m","2m","coded"]},"sid":{"type":["integer","null"],"minimum":0,"maximum":15},"tx_power":{"type":["integer","null"]}}}}}}}
 
 /***/ }),
 
@@ -1534,7 +1639,7 @@ module.exports = {"$schema":"http://json-schema.org/draft-04/schema#","id":"/res
 /***/ "./dist/src/json_schema/response/ble/central/status_update.yml":
 /***/ (function(module, exports) {
 
-module.exports = {"$schema":"http://json-schema.org/draft-04/schema#","id":"/response/ble/central/status_update","deprecated":"3.0.0","type":"object","required":["status_update"],"properties":{"status_update":{"type":"object","required":["address","status"],"additionalProperties":false,"properties":{"address":{"$ref":"/deviceAddress"},"status":{"type":"string","enum":["connected","disconnected"]}}}}}
+module.exports = {"$schema":"http://json-schema.org/draft-04/schema#","id":"/response/ble/central/status_update","deprecated":"3.0.0","type":"object","required":["status_update"],"properties":{"status_update":{"type":"object","required":["address","status"],"additionalProperties":false,"properties":{"address":{"$ref":"/deviceAddress"},"status":{"type":"string","enum":["connected","disconnected"]},"mtu":{"type":"integer"}}}}}
 
 /***/ }),
 
@@ -1625,7 +1730,14 @@ module.exports = {"$schema":"http://json-schema.org/draft-04/schema#","id":"/res
 /***/ "./dist/src/json_schema/response/ble/peripheral/index.yml":
 /***/ (function(module, exports) {
 
-module.exports = {"$schema":"http://json-schema.org/draft-04/schema#","id":"/response/ble/peripheral","basePath":"ble","anyOf":[{"$ref":"/response/ble/peripheral/status"},{"$ref":"/response/ble/peripheral/characteristic_read"},{"$ref":"/response/ble/peripheral/characteristic_write"},{"$ref":"/response/ble/peripheral/characteristic_notify_read"},{"$ref":"/response/ble/peripheral/characteristic_notify_write"},{"$ref":"/response/ble/peripheral/descriptor_read"},{"$ref":"/response/ble/peripheral/descriptor_write"},{"$ref":"/response/ble/peripheral/descriptor_notify_read"},{"$ref":"/response/ble/peripheral/descriptor_notify_write"}]}
+module.exports = {"$schema":"http://json-schema.org/draft-04/schema#","id":"/response/ble/peripheral","basePath":"ble","anyOf":[{"$ref":"/response/ble/peripheral/operation_result"},{"$ref":"/response/ble/peripheral/status"},{"$ref":"/response/ble/peripheral/characteristic_read"},{"$ref":"/response/ble/peripheral/characteristic_write"},{"$ref":"/response/ble/peripheral/characteristic_notify_read"},{"$ref":"/response/ble/peripheral/characteristic_notify_write"},{"$ref":"/response/ble/peripheral/descriptor_read"},{"$ref":"/response/ble/peripheral/descriptor_write"},{"$ref":"/response/ble/peripheral/descriptor_notify_read"},{"$ref":"/response/ble/peripheral/descriptor_notify_write"}]}
+
+/***/ }),
+
+/***/ "./dist/src/json_schema/response/ble/peripheral/operation_result.yml":
+/***/ (function(module, exports) {
+
+module.exports = {"$schema":"http://json-schema.org/draft-04/schema#","id":"/response/ble/peripheral/operation_result","type":"object","required":["peripheral"],"properties":{"peripheral":{"type":"object","additionalProperties":false,"minProperties":1,"maxProperties":1,"properties":{"set_services_result":{"type":"integer","minimum":0,"maximum":255},"advertisement_start_result":{"type":"integer","minimum":0,"maximum":255},"advertisement_stop_result":{"type":"integer","minimum":0,"maximum":255}}}}}
 
 /***/ }),
 
@@ -3884,7 +3996,7 @@ exports.ObnizDevice = ObnizDevice;
  * @module ObnizCore.Errors
  */
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.ObnizBleInvalidParameterError = exports.ObnizBleInvalidPasskeyError = exports.ObnizBleUnSupportedPeripheralError = exports.ObnizBleGattHandleError = exports.ObnizBleScanStartError = exports.ObnizBlePairingRejectByRemoteError = exports.ObnizBleUnSupportedOSVersionError = exports.ObnizParameterError = exports.ObnizBleUnsupportedHciError = exports.ObnizDeprecatedFunctionError = exports.ObnizBleAttError = exports.ObnizBleHciStateError = exports.ObnizBleOpError = exports.ObnizBleUnknownDescriptorError = exports.ObnizBleUnknownCharacteristicError = exports.ObnizBleUnknownServiceError = exports.ObnizBleUnknownPeripheralError = exports.ObnizI2cWarning = exports.ObnizI2cError = exports.ObnizTimeoutError = exports.ObnizOfflineError = exports.ObnizError = void 0;
+exports.ObnizBleOperationFailedError = exports.ObnizBleUnsupportedOperationError = exports.ObnizBleInvalidParameterError = exports.ObnizBleInvalidPasskeyError = exports.ObnizBleUnSupportedPeripheralError = exports.ObnizBleGattHandleError = exports.ObnizBleScanStartError = exports.ObnizBlePairingRejectByRemoteError = exports.ObnizBleUnSupportedOSVersionError = exports.ObnizParameterError = exports.ObnizBleUnsupportedHciError = exports.ObnizDeprecatedFunctionError = exports.ObnizBleAttError = exports.ObnizBleHciStateError = exports.ObnizBleOpError = exports.ObnizBleUnknownDescriptorError = exports.ObnizBleUnknownCharacteristicError = exports.ObnizBleUnknownServiceError = exports.ObnizBleUnknownPeripheralError = exports.ObnizI2cWarning = exports.ObnizI2cError = exports.ObnizTimeoutError = exports.ObnizOfflineError = exports.ObnizError = void 0;
 class ObnizError extends Error {
     constructor(code, e, { cause } = {}) {
         // eslint-disable-next-line @typescript-eslint/ban-ts-comment
@@ -4155,6 +4267,23 @@ class ObnizBleInvalidParameterError extends ObnizError {
     }
 }
 exports.ObnizBleInvalidParameterError = ObnizBleInvalidParameterError;
+class ObnizBleUnsupportedOperationError extends ObnizError {
+    constructor(operation, deviceOS, { cause } = {}) {
+        super(22, `${operation} is not supported by BLE on obnizOS ${deviceOS} (NimBLE).`, { cause });
+        this.operation = operation;
+        this.deviceOS = deviceOS;
+    }
+}
+exports.ObnizBleUnsupportedOperationError = ObnizBleUnsupportedOperationError;
+class ObnizBleOperationFailedError extends ObnizError {
+    constructor(operation, detail, peripheralAddress, { cause } = {}) {
+        super(23, `BLE ${operation} failed${peripheralAddress ? ` (peripheral=${peripheralAddress})` : ''}: ${detail}`, { cause });
+        this.operation = operation;
+        this.detail = detail;
+        this.peripheralAddress = peripheralAddress;
+    }
+}
+exports.ObnizBleOperationFailedError = ObnizBleOperationFailedError;
 
 
 /***/ }),
@@ -4289,7 +4418,8 @@ class ObnizParts extends ObnizConnection_1.ObnizConnection {
         const result = Object.entries(_parts)
             .filter(
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        ([, p]) => p.AvailableBleMode !== undefined &&
+        ([, p]) => p.AutoDetect !== false &&
+            p.AvailableBleMode !== undefined &&
             typeof p.getDeviceMode === 'function')
             .map(([n, p]) => [
             n,
@@ -6037,6 +6167,8 @@ const hci_1 = __webpack_require__("./dist/src/obniz/libs/embeds/bleHci/hci.js");
 const bindings_1 = __webpack_require__("./dist/src/obniz/libs/embeds/bleHci/protocol/central/bindings.js");
 const hci_2 = __webpack_require__("./dist/src/obniz/libs/embeds/bleHci/protocol/hci.js");
 const bindings_2 = __webpack_require__("./dist/src/obniz/libs/embeds/bleHci/protocol/peripheral/bindings.js");
+const bindings_3 = __webpack_require__("./dist/src/obniz/libs/embeds/bleHci/protocol/nimble/bindings.js");
+const peripheralBindings_1 = __webpack_require__("./dist/src/obniz/libs/embeds/bleHci/protocol/nimble/peripheralBindings.js");
 const semver_1 = __importDefault(__webpack_require__("./node_modules/semver/semver.js"));
 const ObnizError_1 = __webpack_require__("./dist/src/obniz/ObnizError.js");
 const ComponentAbstact_1 = __webpack_require__("./dist/src/obniz/libs/ComponentAbstact.js");
@@ -6060,9 +6192,9 @@ class ObnizBLE extends ComponentAbstact_1.ComponentAbstract {
          * @ignore
          */
         this._initialized = false;
+        this._nimble = false;
         // eslint-disable-next-line
-        this.debugHandler = (text) => {
-        };
+        this.debugHandler = (text) => { };
         const extended = info.extended;
         this.hci = new hci_1.ObnizBLEHci(obniz, extended);
         this.service = bleService_1.BleService;
@@ -6142,8 +6274,27 @@ class ObnizBLE extends ComponentAbstact_1.ComponentAbstract {
         }
         return str;
     }
+    /**
+     * true when connected device is obnizOS >= 8.0.0 and BLE host stack runs on the device (NimBLE).
+     *
+     * The firmware handles scanning, GATT client connections, advertising and local GATT services.
+     */
+    get isNimble() {
+        return this._nimble;
+    }
     notifyFromObniz(json) {
-        if (json.hci) {
+        if (this._nimble) {
+            if (json.peripheral) {
+                this
+                    .peripheralBindings.notified(json.peripheral);
+            }
+            const handled = this
+                .centralBindings.notified(json);
+            if (handled) {
+                return;
+            }
+        }
+        else if (json.hci) {
             this.hci.notified(json.hci);
         }
         if (json.error) {
@@ -6198,6 +6349,17 @@ class ObnizBLE extends ComponentAbstact_1.ComponentAbstract {
      * ```
      */
     async initWait(supportType = {}) {
+        if (this._shouldUseNimble() !== this._nimble) {
+            // OS was changed (ex: updated) after this object was created.
+            this._reset();
+        }
+        if (this._nimble) {
+            if (!this._initialized) {
+                await this.centralBindings.initWait();
+                this._initialized = true;
+            }
+            return;
+        }
         if (this.hci._extended &&
             supportType &&
             typeof supportType.extended === 'boolean') {
@@ -6236,6 +6398,14 @@ class ObnizBLE extends ComponentAbstact_1.ComponentAbstract {
      * ```
      */
     async resetWait() {
+        if (this._nimble) {
+            if (this._initialized) {
+                this._reset();
+                await this.centralBindings.resetWait();
+                this._initialized = true;
+            }
+            return;
+        }
         try {
             if (this._initialized) {
                 this._reset();
@@ -6255,6 +6425,10 @@ class ObnizBLE extends ComponentAbstact_1.ComponentAbstract {
      * @private
      */
     _reset(keepExtended = false) {
+        var _a;
+        const nimble = this._shouldUseNimble();
+        const modeChanged = nimble !== this._nimble;
+        this._nimble = nimble;
         // reset state at first
         this._initialized = false;
         this._initializeWarning = true;
@@ -6281,6 +6455,12 @@ class ObnizBLE extends ComponentAbstact_1.ComponentAbstract {
         if (!this.advertisement) {
             this.advertisement = new bleAdvertisement_1.BleAdvertisement(this);
         }
+        // Restore the board capability before deciding which advertising API to expose.
+        this.hci._reset(keepExtended);
+        if (nimble) {
+            // NimBLE can scan extended advertisements but cannot send them.
+            this.hci._extended = false;
+        }
         if (!this.extendedAdvertisement && this.hci._extended) {
             this.extendedAdvertisement = new bleExtendedAdvertisement_1.BleExtendedAdvertisement(this);
         }
@@ -6294,9 +6474,24 @@ class ObnizBLE extends ComponentAbstact_1.ComponentAbstract {
         if (this.extendedAdvertisement) {
             this.extendedAdvertisement._reset();
         }
-        // clear scanning
-        this.hci._reset(keepExtended);
-        if (!this.hciProtocol) {
+        if (modeChanged) {
+            // recreate bindings for current OS
+            if (this.centralBindings) {
+                this.centralBindings._reset();
+                this.centralBindings.removeAllListeners();
+            }
+            if (this.peripheralBindings) {
+                this.peripheralBindings._reset();
+                this.peripheralBindings.removeAllListeners();
+            }
+            this.centralBindings = undefined;
+            this.peripheralBindings = undefined;
+        }
+        if (nimble) {
+            (_a = this.hciProtocol) === null || _a === void 0 ? void 0 : _a.dispose();
+            this.hciProtocol = undefined;
+        }
+        else if (!this.hciProtocol) {
             this.hciProtocol = new hci_2.Hci(this.hci);
             this.hciProtocol.debugHandler = (text) => {
                 this.debug(`BLE-HCI: ${text}`);
@@ -6306,7 +6501,9 @@ class ObnizBLE extends ComponentAbstact_1.ComponentAbstract {
             this.hciProtocol._reset();
         }
         if (!this.centralBindings) {
-            this.centralBindings = new bindings_1.NobleBindings(this.hciProtocol);
+            this.centralBindings = nimble
+                ? new bindings_3.NimbleBindings(this.Obniz)
+                : new bindings_1.NobleBindings(this.hciProtocol);
             this.centralBindings.debugHandler = (text) => {
                 this.debug(`BLE: ${text}`);
             };
@@ -6320,7 +6517,9 @@ class ObnizBLE extends ComponentAbstact_1.ComponentAbstract {
             this.centralBindings._reset();
         }
         if (!this.peripheralBindings) {
-            this.peripheralBindings = new bindings_2.BlenoBindings(this.hciProtocol);
+            this.peripheralBindings = nimble
+                ? new peripheralBindings_1.NimblePeripheralBindings(this)
+                : new bindings_2.BlenoBindings(this.hciProtocol);
             this.peripheralBindings.on('stateChange', this.onPeripheralStateChange.bind(this));
             this.peripheralBindings.on('accept', this.onPeripheralAccept.bind(this));
             this.peripheralBindings.on('mtuChange', this.onPeripheralMtuChange.bind(this));
@@ -6474,6 +6673,9 @@ class ObnizBLE extends ComponentAbstact_1.ComponentAbstract {
     }
     onDisconnect(peripheralUuid, reason) {
         const peripheral = this.findPeripheral(peripheralUuid);
+        if (!peripheral) {
+            return;
+        }
         peripheral.notifyFromServer('statusupdate', {
             status: 'disconnected',
             reason,
@@ -6541,6 +6743,17 @@ class ObnizBLE extends ComponentAbstact_1.ComponentAbstract {
     debug(text) {
         this.debugHandler(text);
     }
+    _shouldUseNimble() {
+        const ver = this.Obniz.firmware_ver;
+        if (!ver) {
+            return false;
+        }
+        const coerced = semver_1.default.coerce(ver);
+        if (!coerced) {
+            return false;
+        }
+        return semver_1.default.gte(coerced, ObnizBLE.NimbleOSVersion);
+    }
     phyToStr(phy) {
         switch (phy) {
             case 1:
@@ -6555,6 +6768,11 @@ class ObnizBLE extends ComponentAbstact_1.ComponentAbstract {
     }
 }
 exports.ObnizBLE = ObnizBLE;
+/**
+ * obnizOS version which BLE host (NimBLE) runs on device.
+ * obniz.js uses ble commands instead of HCI on it.
+ */
+ObnizBLE.NimbleOSVersion = '8.0.0';
 
 
 /***/ }),
@@ -7171,6 +7389,7 @@ exports.BleCharacteristic = void 0;
  * @module ObnizCore.Components.Ble.Hci
  */
 const bleDescriptor_1 = __webpack_require__("./dist/src/obniz/libs/embeds/bleHci/bleDescriptor.js");
+const bleHelper_1 = __webpack_require__("./dist/src/obniz/libs/embeds/bleHci/bleHelper.js");
 const bleLocalValueAttributeAbstract_1 = __webpack_require__("./dist/src/obniz/libs/embeds/bleHci/bleLocalValueAttributeAbstract.js");
 /**
  * @category Use as Peripheral
@@ -7204,6 +7423,14 @@ class BleCharacteristic extends bleLocalValueAttributeAbstract_1.BleLocalValueAt
         super(obj);
         this._maxValueSize = null;
         this._updateValueCallback = null;
+        const secure = obj
+            .secure;
+        // Only the device-hosted server validates explicit permissions at registration.
+        this._requiresSecurity =
+            secure !== undefined && !(Array.isArray(secure) && secure.length === 0);
+        this.permissions = Array.isArray(obj.permissions)
+            ? obj.permissions.slice()
+            : obj.permissions;
         if (!Array.isArray(obj.properties) && typeof obj.properties === 'string') {
             this.properties = [obj.properties];
         }
@@ -7259,9 +7486,9 @@ class BleCharacteristic extends bleLocalValueAttributeAbstract_1.BleLocalValueAt
         if (this.properties.length > 0) {
             obj.properties = this.properties;
         }
-        // if (this.permissions.length > 0) {
-        //   obj.permissions = this.permissions;
-        // }
+        if (this.permissions !== undefined) {
+            obj.permissions = this.permissions;
+        }
         return obj;
     }
     /**
@@ -7298,14 +7525,25 @@ class BleCharacteristic extends bleLocalValueAttributeAbstract_1.BleLocalValueAt
      * @param param
      */
     addPermission(param) {
-        // do nothing.
+        if (!this.permissions)
+            this.permissions = [];
+        if (!this.permissions.includes(param))
+            this.permissions.push(param);
     }
     /**
      * @ignore
      * @param param
      */
     removePermission(param) {
-        // do nothing.
+        if (!this.permissions) {
+            const bits = (0, bleHelper_1.gattPermissionBits)(this.properties);
+            this.permissions = [];
+            if (bits & 0x01)
+                this.permissions.push('read');
+            if (bits & 0x10)
+                this.permissions.push('write');
+        }
+        this.permissions = this.permissions.filter((p) => p !== param);
     }
     /**
      * @ignore
@@ -7391,6 +7629,11 @@ class BleCharacteristic extends bleLocalValueAttributeAbstract_1.BleLocalValueAt
      * ```
      */
     notify() {
+        const native = this._nativeBindings();
+        if (native) {
+            native.notifyCharacteristic(this.service.uuid, this.uuid);
+            return;
+        }
         if (this._updateValueCallback) {
             this._updateValueCallback(Buffer.from(this.data));
         }
@@ -7410,68 +7653,42 @@ exports.BleCharacteristic = BleCharacteristic;
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.BleDescriptor = void 0;
 const bleLocalValueAttributeAbstract_1 = __webpack_require__("./dist/src/obniz/libs/embeds/bleHci/bleLocalValueAttributeAbstract.js");
+const bleHelper_1 = __webpack_require__("./dist/src/obniz/libs/embeds/bleHci/bleHelper.js");
 /**
  * @category Use as Peripheral
  */
 class BleDescriptor extends bleLocalValueAttributeAbstract_1.BleLocalValueAttributeAbstract {
-    // public permissions: any;
-    /**
-     * Create descriptor.
-     *
-     * ```javascript
-     * await obniz.ble.initWait();
-     * var descriptor = new obniz.ble.characteristic({
-     *                     "uuid" : "2901",   //Characteristic User Description
-     *                     "text" : "hello world characteristic",
-     *                 });
-     *
-     *  var characteristic = new obniz.ble.characteristic({
-     *                  "uuid" : "FFF1",
-     *                  "text" : "Hi",
-     *                  "descriptors" : [ descriptor ]
-     *                });
-     *
-     * var service = new obniz.ble.service({
-     *                "uuid" : "fff0",
-     *                "characteristics" : [ characteristic ]
-     * });
-     * obniz.ble.peripheral.addService(service);
-     *
-     * ```
-     *
-     * @param obj
-     */
     constructor(obj) {
         super(obj);
-        // this.permissions = obj.permissions || [];
-        // if (!Array.isArray(this.permissions)) {
-        //   this.permissions = [this.permissions];
-        // }
+        // Checked when the service is installed on obnizOS 8.0.0 and later.
+        // Earlier versions never looked at it.
+        this.permissions = Array.isArray(obj.permissions)
+            ? obj.permissions.slice()
+            : obj.permissions;
     }
-    /**
-     * @ignore
-     */
     get parentName() {
         return 'characteristic';
     }
-    // public addPermission(param: any) {
-    //   if (!this.permissions.includes(param)) {
-    //     this.permissions.push(param);
-    //   }
-    // }
-    // public removePermission(param: any) {
-    //   this.permissions = this.permissions.filter ((elm: any ) => {
-    //     return elm !== param;
-    //   });
-    // }
     /**
      * @ignore
+     * @param param
      */
+    addPermission(param) {
+        const permissions = (0, bleHelper_1.descriptorPermissions)(this.permissions);
+        this.permissions = (0, bleHelper_1.descriptorPermissions)([...permissions, param]);
+    }
+    /**
+     * @ignore
+     * @param param
+     */
+    removePermission(param) {
+        this.permissions = (0, bleHelper_1.descriptorPermissions)(this.permissions).filter((p) => p !== param);
+    }
     toJSON() {
         const obj = super.toJSON();
-        // if (this.permissions.length > 0) {
-        //   obj.permissions = this.permissions;
-        // }
+        if (this.permissions !== undefined) {
+            obj.permissions = this.permissions;
+        }
         return obj;
     }
 }
@@ -7737,7 +7954,42 @@ exports.BleExtendedAdvertisement = BleExtendedAdvertisement;
 "use strict";
 /* WEBPACK VAR INJECTION */(function(Buffer) {
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.BleHelper = void 0;
+exports.BleHelper = exports.descriptorPermissions = exports.gattPermissionBits = void 0;
+/** Validate access before exposing a local characteristic. */
+const gattPermissionBits = (properties, permissions) => {
+    const expected = (properties.includes('read') ? 0x01 : 0) |
+        (properties.includes('write') ||
+            properties.includes('write_without_response')
+            ? 0x10
+            : 0);
+    if (permissions === undefined)
+        return expected;
+    if (!Array.isArray(permissions) ||
+        permissions.some((p) => p !== 'read' && p !== 'write')) {
+        throw new Error('Only read and write GATT permissions are supported.');
+    }
+    const requested = (permissions.includes('read') ? 0x01 : 0) |
+        (permissions.includes('write') ? 0x10 : 0);
+    if (requested !== expected) {
+        throw new Error('GATT permissions must match the read and write properties of the characteristic.');
+    }
+    return requested;
+};
+exports.gattPermissionBits = gattPermissionBits;
+/**
+ * Access of the peer to a local descriptor. Peers can only read it unless
+ * told otherwise, as on obnizOS 7.
+ */
+const descriptorPermissions = (permissions) => {
+    if (permissions === undefined)
+        return ['read'];
+    if (!Array.isArray(permissions) ||
+        permissions.some((p) => p !== 'read' && p !== 'write')) {
+        throw new Error('Only read and write GATT permissions are supported.');
+    }
+    return ['read', 'write'].filter((p) => permissions.includes(p));
+};
+exports.descriptorPermissions = descriptorPermissions;
 class BleHelper {
     uuidFilter(uuid) {
         return uuid.toLowerCase().replace(/[^0-9abcdef]/g, '');
@@ -7940,10 +8192,6 @@ exports.BleLocalAttributeAbstract = BleLocalAttributeAbstract;
 
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.BleLocalValueAttributeAbstract = void 0;
-/**
- * @packageDocumentation
- * @module ObnizCore.Components.Ble.Hci
- */
 const bleLocalAttributeAbstract_1 = __webpack_require__("./dist/src/obniz/libs/embeds/bleHci/bleLocalAttributeAbstract.js");
 /**
  * @category Use as Peripheral
@@ -7951,6 +8199,28 @@ const bleLocalAttributeAbstract_1 = __webpack_require__("./dist/src/obniz/libs/e
 class BleLocalValueAttributeAbstract extends bleLocalAttributeAbstract_1.BleLocalAttributeAbstract {
     constructor(params) {
         super(params);
+    }
+    /** @ignore */
+    _nativeBindings() {
+        var _a, _b;
+        const service = this.parentName === 'characteristic'
+            ? (_a = this.characteristic) === null || _a === void 0 ? void 0 : _a.service
+            : this.service;
+        return (_b = service === null || service === void 0 ? void 0 : service.peripheral) === null || _b === void 0 ? void 0 : _b._getNimbleBindings();
+    }
+    /** @ignore */
+    writeFromRemoteWait() {
+        if (!this._nativeBindings()) {
+            return super.writeFromRemoteWait();
+        }
+        return new Promise((resolve) => {
+            this.emitter.once('onwritefromremote', (params) => resolve(params.data));
+        });
+    }
+    /** @ignore */
+    _writtenByPeer(address, data) {
+        this.data = data;
+        this.notifyFromServer('onwritefromremote', { address, data });
     }
     /**
      * This writes dataArray.
@@ -7965,6 +8235,15 @@ class BleLocalValueAttributeAbstract extends bleLocalAttributeAbstract_1.BleLoca
      * @param data
      */
     async writeWait(data) {
+        const native = this._nativeBindings();
+        if (native) {
+            if (this.parentName === 'characteristic') {
+                await native.writeDescriptorWait(this.characteristic.service.uuid, this.characteristic.uuid, this.uuid, data);
+            }
+            else {
+                await native.writeCharacteristicWait(this.service.uuid, this.uuid, data);
+            }
+        }
         this.data = data;
         this.notifyFromServer('onwrite', { result: 'success' });
         return true;
@@ -7982,6 +8261,10 @@ class BleLocalValueAttributeAbstract extends bleLocalAttributeAbstract_1.BleLoca
      * ```
      */
     async readWait() {
+        const native = this._nativeBindings();
+        if (native && this.parentName === 'characteristic') {
+            this.data = await native.readDescriptorWait(this.characteristic.service.uuid, this.characteristic.uuid, this.uuid);
+        }
         this.notifyFromServer('onread', { data: this.data });
         return this.data;
     }
@@ -8026,6 +8309,7 @@ exports.BlePeripheral = void 0;
  */
 const ObnizError_1 = __webpack_require__("./dist/src/obniz/ObnizError.js");
 const bleHelper_1 = __importDefault(__webpack_require__("./dist/src/obniz/libs/embeds/bleHci/bleHelper.js"));
+const peripheralBindings_1 = __webpack_require__("./dist/src/obniz/libs/embeds/bleHci/protocol/nimble/peripheralBindings.js");
 const bleService_1 = __webpack_require__("./dist/src/obniz/libs/embeds/bleHci/bleService.js");
 /**
  * @category Use as Peripheral
@@ -8055,7 +8339,19 @@ class BlePeripheral {
      * @ignore
      * @private
      */
+    _getNimbleBindings() {
+        const binding = this.obnizBle.peripheralBindings;
+        if (binding instanceof peripheralBindings_1.NimblePeripheralBindings) {
+            return binding;
+        }
+    }
+    /** @ignore */
     _updateServices() {
+        const native = this._getNimbleBindings();
+        if (native) {
+            native.setServices(this._services);
+            return;
+        }
         const bufData = this._services.map((e) => e.toBufferObj());
         this.obnizBle.peripheralBindings.setServices(bufData);
     }
@@ -8090,7 +8386,13 @@ class BlePeripheral {
         }
         this._services.push(service);
         service.peripheral = this;
-        this._updateServices();
+        try {
+            this._updateServices();
+        }
+        catch (error) {
+            this._services.pop();
+            throw error;
+        }
     }
     /**
      * @ignore
@@ -9099,7 +9401,13 @@ class BleRemotePeripheral {
         const mtuRequest = this._connectSetting.mtuRequest;
         await (0, retry_1.retry)((_a = this._connectSetting.retry) !== null && _a !== void 0 ? _a : 1, async () => {
             try {
-                if (this._extended) {
+                if (this.obnizBle.isNimble) {
+                    // obnizOS >= 8.0.0 pairs by itself when the peripheral asks for it,
+                    // so it gets the keys and the passkey ability before connecting.
+                    this.obnizBle
+                        .centralBindings.setConnectPairingOption(this.address, this._connectSetting.pairingOption);
+                }
+                if (this._extended || this.obnizBle.isNimble) {
                     await this.obnizBle.centralBindings.connectExtendedWait(this.address, mtuRequest, () => {
                         if (this._connectSetting.pairingOption) {
                             this.setPairingOption(this._connectSetting.pairingOption);
@@ -9927,7 +10235,6 @@ exports.BleScan = void 0;
  * @packageDocumentation
  * @module ObnizCore.Components.Ble.Hci
  */
-const assert_1 = __webpack_require__("./node_modules/assert/assert.js");
 const eventemitter3_1 = __importDefault(__webpack_require__("./node_modules/eventemitter3/index.js"));
 const semver_1 = __importDefault(__webpack_require__("./node_modules/semver/semver.js"));
 const ObnizError_1 = __webpack_require__("./dist/src/obniz/ObnizError.js");
@@ -10065,11 +10372,12 @@ class BleScan {
             if (settings.usePhy1m === undefined) {
                 settings.usePhy1m = true;
             }
-            if (this.obnizBle.hci._extended) {
-                await this.obnizBle.centralBindings.startExtendedScanningWait([], settings.duplicate, settings.activeScan, settings.usePhy1m, settings.usePhyCoded);
+            // obnizOS >= 8.0.0 scans both PHYs where the hardware has BLE 5.
+            if (this.obnizBle.hci._extended || this.obnizBle.isNimble) {
+                await this.obnizBle.centralBindings.startExtendedScanningWait([], settings.duplicate, settings.activeScan, settings.usePhy1m, settings.usePhyCoded, timeout);
             }
             else {
-                await this.obnizBle.centralBindings.startScanningWait([], settings.duplicate, settings.activeScan);
+                await this.obnizBle.centralBindings.startScanningWait([], settings.duplicate, settings.activeScan, timeout);
             }
             this.clearTimeoutTimer();
             if (timeout !== null) {
@@ -10111,21 +10419,33 @@ class BleScan {
     async startOneWait(target, settings = {}) {
         await this.startWait(target, settings);
         return new Promise((resolve, reject) => {
-            this.emitter.once('onfind', async (peripheral, error) => {
-                if (error) {
+            const found = (peripheral) => {
+                this.emitter.off('onfinish', finished);
+                if (this.obnizBle.isNimble) {
+                    this.endWait().then(() => resolve(peripheral), reject);
+                }
+                else {
+                    // HCI returns the first match without waiting for scan stop.
+                    resolve(peripheral);
+                    this.endWait().catch((error) => this.finish(error));
+                }
+            };
+            const finished = (_, error) => {
+                this.emitter.off('onfind', found);
+                if (error)
                     reject(error);
-                    return;
-                }
-                resolve(peripheral);
-                await this.endWait();
-            });
-            this.emitter.once('onfinish', (peripherals, error) => {
-                if (error) {
-                    (0, assert_1.rejects)(error);
-                    return;
-                }
-                resolve(null);
-            });
+                else
+                    resolve(null);
+            };
+            // A report can arrive while waiting for the device to acknowledge scan start.
+            const first = this.scanedPeripherals[0];
+            if (first) {
+                found(first);
+            }
+            else {
+                this.emitter.once('onfind', found);
+                this.emitter.once('onfinish', finished);
+            }
         });
     }
     /**
@@ -10250,6 +10570,12 @@ class BleScan {
      * Clear advertisement filter.
      */
     clearAdvertisementFilter() {
+        if (this.obnizBle.isNimble) {
+            delete this.scanTarget.binary;
+            // The device filters of a running scan stay until it ends.
+            this._nimbleBindings().setScanFilters(null);
+            return;
+        }
         this.obnizBle.Obniz.send({
             ble: {
                 hci: {
@@ -10333,6 +10659,12 @@ class BleScan {
         if (semver_1.default.lt(this.obnizBle.Obniz.firmware_ver, '3.2.0')) {
             return;
         }
+        // obnizOS >= 8.0.0 (NimBLE) takes the filters with the scan start.
+        // Results are filtered on obniz.js as well.
+        if (this.obnizBle.isNimble) {
+            this._nimbleBindings().setScanFilters(this._nimbleScanFilters(scanTarget));
+            return;
+        }
         const adFilters = [];
         if (scanTarget.uuids) {
             scanTarget.uuids.map((elm) => {
@@ -10365,6 +10697,50 @@ class BleScan {
             }
         }
         this._setAdvertisementFilter(adFilters);
+    }
+    _nimbleBindings() {
+        return this.obnizBle.centralBindings;
+    }
+    /**
+     * The scan target as filters of obnizOS >= 8.0.0: an address, or bytes that
+     * occur in the advertisement data. Same patterns as the HCI advertisement filter.
+     */
+    _nimbleScanFilters(scanTarget) {
+        const filters = [];
+        for (const uuid of scanTarget.uuids || []) {
+            filters.push({
+                data: util_1.ObnizUtil.hexToBinary(bleHelper_1.default.uuidFilter(uuid), true),
+            });
+        }
+        const names = [
+            ...(scanTarget.localName ? this._arrayWrapper(scanTarget.localName) : []),
+            ...(scanTarget.localNamePrefix
+                ? this._arrayWrapper(scanTarget.localNamePrefix)
+                : []),
+        ];
+        for (const name of names) {
+            // shortened and complete local name
+            filters.push({ data: [0x08, ...util_1.ObnizUtil.string2dataArray(name)] });
+            filters.push({ data: [0x09, ...util_1.ObnizUtil.string2dataArray(name)] });
+        }
+        if (scanTarget.deviceAddress) {
+            for (const address of this._arrayWrapper(scanTarget.deviceAddress)) {
+                filters.push({ address: bleHelper_1.default.deviceAddressFilter(address) });
+            }
+        }
+        const binary = scanTarget.binary;
+        if (binary && binary.length > 0) {
+            const patterns = Array.isArray(binary[0])
+                ? binary
+                : [binary];
+            for (const pattern of patterns) {
+                // An empty pattern matches nothing.
+                if (pattern.length > 0) {
+                    filters.push({ data: pattern.slice() });
+                }
+            }
+        }
+        return filters;
     }
     isTarget(peripheral) {
         const functionBinding = {
@@ -10453,10 +10829,19 @@ class BleScan {
         return false;
     }
     isBinaryTarget(peripheral) {
-        if (!this.scanTarget.binary) {
+        const binary = this.scanTarget.binary;
+        if (!this.obnizBle.isNimble) {
+            return !!binary; // The HCI advertisement filter runs on the device.
+        }
+        if (!binary || binary.length === 0) {
             return false;
         }
-        return true; // cannot detect on obnizjs
+        const patterns = Array.isArray(binary[0])
+            ? binary
+            : [binary];
+        const packets = [peripheral.adv_data, peripheral.scan_resp];
+        return patterns.some((pattern) => pattern.length > 0 &&
+            packets.some((packet) => packet === null || packet === void 0 ? void 0 : packet.some((_, offset) => pattern.every((byte, i) => packet[offset + i] === byte))));
     }
     isUuidTarget(peripheral) {
         if (!this.scanTarget.uuids || this.scanTarget.uuids.length === 0) {
@@ -11035,14 +11420,16 @@ class NobleBindings extends eventemitter3_1.default {
             this._connectable[uuid] = true;
         }
     }
-    async startExtendedScanningWait(serviceUuids, allowDuplicates, activeScan, usePhy1m, usePhyCoded) {
+    async startExtendedScanningWait(serviceUuids, allowDuplicates, activeScan, usePhy1m, usePhyCoded, duration // used only by obnizOS >= 8.0.0
+    ) {
         if (!usePhy1m && !usePhyCoded) {
             throw new ObnizError_1.ObnizBleInvalidParameterError('Please make either true', `usePhy1M:${usePhy1m} usePhyCoded:${usePhyCoded}`);
         }
         this._scanServiceUuids = serviceUuids !== null && serviceUuids !== void 0 ? serviceUuids : null;
         await this._gap.startExtendedScanningWait(allowDuplicates, activeScan, usePhy1m, usePhyCoded);
     }
-    async startScanningWait(serviceUuids, allowDuplicates, activeScan) {
+    async startScanningWait(serviceUuids, allowDuplicates, activeScan, duration // used only by obnizOS >= 8.0.0
+    ) {
         this._scanServiceUuids = serviceUuids !== null && serviceUuids !== void 0 ? serviceUuids : null;
         await this._gap.startScanningWait(allowDuplicates, activeScan);
     }
@@ -13697,6 +14084,7 @@ exports.Hci = void 0;
  * @ignore
  */
 const eventemitter3_1 = __importDefault(__webpack_require__("./node_modules/eventemitter3/index.js"));
+const hci_1 = __webpack_require__("./dist/src/obniz/libs/embeds/bleHci/hci.js");
 const ObnizError_1 = __webpack_require__("./dist/src/obniz/ObnizError.js");
 const bleHelper_1 = __importDefault(__webpack_require__("./dist/src/obniz/libs/embeds/bleHci/bleHelper.js"));
 /* eslint rulesdir/non-ascii: 0 */
@@ -13890,6 +14278,7 @@ class Hci extends eventemitter3_1.default {
         this._state = 'poweredOff';
         this._aclStreamObservers = {};
         this._extendedAdvertiseJoinData = {};
+        this._onClose = () => this.stateChange('poweredOff');
         /**
          * @ignore
          * @private
@@ -13898,9 +14287,7 @@ class Hci extends eventemitter3_1.default {
             // do nothing.
         };
         this._obnizHci = obnizHci;
-        this._obnizHci.Obniz.on('_close', () => {
-            this.stateChange('poweredOff');
-        });
+        this._obnizHci.Obniz.on('_close', this._onClose);
         this._socket = {
             write: (data) => {
                 const arr = Array.from(data);
@@ -13925,6 +14312,15 @@ class Hci extends eventemitter3_1.default {
     _reset() {
         this.stateChange('poweredOff');
         this.resetBuffers();
+    }
+    dispose() {
+        this._reset();
+        this._obnizHci.Obniz.removeListener('_close', this._onClose);
+        if (this._obnizHci.onread === this._obnizHci.hciProtocolOnSocketData) {
+            this._obnizHci.onread = hci_1.ObnizBLEHci.prototype.onread;
+        }
+        delete this._obnizHci.hciProtocolOnSocketData;
+        this.removeAllListeners();
     }
     async initWait() {
         await this.resetWait();
@@ -15530,6 +15926,1551 @@ exports.Hci = Hci;
 Hci.STATUS_MAPPER = hci_status_json_1.default;
 
 /* WEBPACK VAR INJECTION */}.call(this, __webpack_require__("./node_modules/buffer/index.js").Buffer, __webpack_require__("./node_modules/process/browser.js")))
+
+/***/ }),
+
+/***/ "./dist/src/obniz/libs/embeds/bleHci/protocol/nimble/bindings.js":
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+/* WEBPACK VAR INJECTION */(function(Buffer) {
+/**
+ * @packageDocumentation
+ *
+ * BLE bindings for obnizOS >= 8.0.0.
+ *
+ * obnizOS 8 runs the BLE host stack (NimBLE) on the device and
+ * no longer accepts raw HCI. Instead it accepts the library based
+ * ble commands (scan / connect / get_services / read_characteristic ...).
+ * This file implements the same interface as protocol/central/bindings.ts
+ * (NobleBindings) on top of those commands, so that ObnizBLE,
+ * BleRemotePeripheral and all BLE parts work without changes.
+ *
+ * @ignore
+ */
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.NimbleBindings = void 0;
+const eventemitter3_1 = __importDefault(__webpack_require__("./node_modules/eventemitter3/index.js"));
+const ObnizError_1 = __webpack_require__("./dist/src/obniz/ObnizError.js");
+const bleHelper_1 = __importDefault(__webpack_require__("./dist/src/obniz/libs/embeds/bleHci/bleHelper.js"));
+const gap_1 = __webpack_require__("./dist/src/obniz/libs/embeds/bleHci/protocol/central/gap.js");
+/** ble wscommand function numbers (WSCommandBle) */
+const Func = {
+    initialize: 41,
+    deinitialize: 42,
+    scanStart: 4,
+    scanStop: 5,
+    connect: 7,
+    services: 8,
+    characteristics: 9,
+    writeCharacteristic: 10,
+    readCharacteristic: 11,
+    registerNotify: 12,
+    unregisterNotify: 13,
+    descriptors: 14,
+    writeDescriptor: 15,
+    readDescriptor: 16,
+    pairing: 46,
+    passkey: 47,
+    bondGet: 48,
+    bondSet: 49,
+    bondDelete: 50,
+};
+const AdvEventType = {
+    connectable_advertisemnt: 0x00,
+    connectable_directed_advertisemnt: 0x01,
+    scannable_advertising: 0x02,
+    non_connectable_advertising: 0x03,
+    scan_response: 0x04,
+};
+const PropertyNames = {
+    broadcast: 'broadcast',
+    read: 'read',
+    write_without_response: 'writeWithoutResponse',
+    write: 'write',
+    notify: 'notify',
+    indicate: 'indicate',
+    auth: 'authenticatedSignedWrites',
+    extended_properties: 'extendedProperties',
+};
+const ConnectTimeout = 90 * 1000;
+const GattTimeout = 30 * 1000;
+const CommandTimeout = 30 * 1000;
+// A passkey may have to be read from the peripheral and typed by a person.
+const PairingTimeout = 90 * 1000;
+/** obnizOS takes at most this many device filters with a scan. */
+const MaxScanFilters = 16;
+/** Longest advertisement data, so the longest pattern that can occur in one. */
+const MaxScanFilterPatternLength = 31;
+/** The ATT MTU of a link on which no MTU was exchanged. */
+const DefaultMtu = 23;
+/** Errors of commands that obnizOS refused before it did anything. */
+const rejections = new WeakSet();
+const isRejection = (error) => typeof error === 'object' && error !== null && rejections.has(error);
+const toHex = (bytes) => Buffer.from(bytes).toString('hex');
+/**
+ * Max scan duration(sec) accepted by obnizOS.
+ * Scanning is stopped by BleScan with scan_stop command.
+ */
+const MaxControllerScanSeconds = 655; // 16-bit duration in 10 ms units
+/**
+ * @ignore
+ */
+class NimbleBindings extends eventemitter3_1.default {
+    constructor(obniz) {
+        super();
+        this._connectable = {};
+        this._signalings = {};
+        this._addresseTypes = {};
+        this._connected = {};
+        this._discoveredDescriptors = {};
+        this._scanServiceUuids = null;
+        this._scanning = false;
+        this._scanAllowDuplicates = false;
+        this._scanReported = new Set();
+        // Results are taken only between the start and the stop request of a scan.
+        this._scanAccepting = false;
+        this._scanStopping = null;
+        this._scanFilters = [];
+        // What the scan start of this obnizOS takes. A refused start lowers it.
+        //  2: extended advertisements, received on LE 1M and LE Coded
+        //  1: options and device filters
+        //  0: obnizOS 8.0.0-beta.7 and earlier: the 5 byte start. Results are filtered here.
+        this._scanStartLevel = 2;
+        // The PHY each peripheral was last found on.
+        this._primaryPhys = {};
+        this._pairings = {};
+        // Pairing options of connections that are about to be made.
+        this._connectPairingOptions = {};
+        this._pending = [];
+        this._queues = {};
+        this._connectQueue = Promise.resolve();
+        this._pongObservers = [];
+        this.debugHandler = () => {
+            // do nothing.
+        };
+        this._obniz = obniz;
+        // Gap is used only for parsing/merging advertisement data.
+        this._gap = new gap_1.Gap(new eventemitter3_1.default());
+        this._gap.on('discover', this.onDiscover.bind(this));
+    }
+    /**
+     * @ignore
+     * @private
+     */
+    _reset() {
+        const error = new ObnizError_1.ObnizOfflineError();
+        const pending = this._pending;
+        this._pending = [];
+        for (const req of pending) {
+            if (req.timer) {
+                clearTimeout(req.timer);
+            }
+            req.reject(error);
+        }
+        for (const cb of this._pongObservers) {
+            this._obniz.removePongObserver(cb);
+        }
+        this._pongObservers = [];
+        this._addresseTypes = {};
+        this._connectable = {};
+        this._connected = {};
+        this._signalings = {};
+        this._discoveredDescriptors = {};
+        this._scanServiceUuids = null;
+        this._scanning = false;
+        this._scanReported.clear();
+        this._scanAccepting = false;
+        this._scanStopping = null;
+        this._scanFilters = [];
+        this._scanStartLevel = 2;
+        this._primaryPhys = {};
+        this._pairings = {};
+        this._connectPairingOptions = {};
+        this._queues = {};
+        this._connectQueue = Promise.resolve();
+        this._gap._reset();
+    }
+    /**
+     * Initialize BLE on obnizOS. It throws when the device rejected (ex: BLE is used by Lua)
+     */
+    async initWait() {
+        await this._requestWait({
+            func: Func.initialize,
+            name: 'initialize',
+            json: { initialize: true },
+            timeout: CommandTimeout,
+        });
+    }
+    async resetWait() {
+        await this._requestWait({
+            func: Func.deinitialize,
+            name: 'deinitialize',
+            json: { deinitialize: true },
+            timeout: CommandTimeout,
+        });
+        await this.initWait();
+    }
+    addPeripheralData(uuid, addressType) {
+        if (!this._addresseTypes[uuid]) {
+            this._addresseTypes[uuid] = addressType;
+            this._connectable[uuid] = true;
+        }
+    }
+    async startScanningWait(serviceUuids, allowDuplicates, activeScan, duration, phys = {}) {
+        // BLE extended controllers accept at most 655 whole seconds. The public
+        // scan timer still ends longer scans at the requested time.
+        const seconds = duration && duration > 0 ? Math.ceil(duration) + 1 : 0;
+        const sec = seconds <= MaxControllerScanSeconds ? seconds : 0;
+        if (this._scanning) {
+            // NimBLE rejects starting discovery while discovering.
+            await this.stopScanningWait();
+        }
+        else if (this._scanStopping) {
+            // A stop that was not awaited. Results of that scan arrive until it is
+            // confirmed and must not be taken as results of this one.
+            await this._scanStopping.catch(() => undefined);
+        }
+        this._scanServiceUuids = serviceUuids !== null && serviceUuids !== void 0 ? serviceUuids : null;
+        this._scanAllowDuplicates = !!allowDuplicates;
+        this._scanReported.clear();
+        this._gap._reset();
+        this._scanAccepting = true;
+        const start = (scan) => this._requestWait({
+            func: Func.scanStart,
+            name: 'scan start',
+            json: { scan },
+            timeout: CommandTimeout,
+        });
+        const basic = { duration: sec, active: !!activeScan };
+        const withOptions = Object.assign(Object.assign(Object.assign({}, basic), { duplicate: this._scanAllowDuplicates, compact: true }), (this._scanFilters.length ? { filters: this._scanFilters } : {}));
+        const requests = [
+            basic,
+            withOptions,
+            Object.assign(Object.assign(Object.assign(Object.assign({}, withOptions), { extended: true }), (phys.usePhy1m === false ? { phy_1m: false } : {})), (phys.usePhyCoded === false ? { phy_coded: false } : {})),
+        ];
+        try {
+            for (let level = this._scanStartLevel;; level--) {
+                try {
+                    await start(requests[level]);
+                    // An obnizOS that did not know a start is asked for less from now on.
+                    this._scanStartLevel = level;
+                    break;
+                }
+                catch (e) {
+                    if (!isRejection(e) || level === 0) {
+                        throw e;
+                    }
+                }
+            }
+        }
+        catch (e) {
+            this._scanAccepting = false;
+            throw e;
+        }
+        this._scanning = true;
+    }
+    /**
+     * Advertisements to report in the scans started from now on. obnizOS drops
+     * the others, which saves the traffic of a crowded place.
+     * Too many filters or a pattern that cannot occur in an advertisement
+     * turn the filtering on the device off.
+     */
+    setScanFilters(filters) {
+        const list = filters || [];
+        const usable = list.length <= MaxScanFilters &&
+            list.every((filter) => 'address' in filter ||
+                (filter.data.length >= 1 &&
+                    filter.data.length <= MaxScanFilterPatternLength));
+        this._scanFilters = usable
+            ? list.map((filter) => 'address' in filter
+                ? { address: filter.address }
+                : { data: Array.from(filter.data) })
+            : [];
+    }
+    async startExtendedScanningWait(serviceUuids, allowDuplicates, activeScan, usePhy1m, usePhyCoded, duration) {
+        if (!usePhy1m && !usePhyCoded) {
+            throw new ObnizError_1.ObnizBleInvalidParameterError('Please make either true', `usePhy1M:${usePhy1m} usePhyCoded:${usePhyCoded}`);
+        }
+        // Hardware without BLE 5 scans on LE 1M whatever is asked, as it always did.
+        await this.startScanningWait(serviceUuids, allowDuplicates, activeScan, duration, { usePhy1m, usePhyCoded });
+    }
+    async stopScanningWait() {
+        this._scanning = false;
+        this._scanAccepting = false;
+        const stopping = this._requestWait({
+            func: Func.scanStop,
+            name: 'scan stop',
+            json: { scan: null },
+            timeout: CommandTimeout,
+        });
+        this._scanStopping = stopping;
+        try {
+            await stopping;
+        }
+        finally {
+            if (this._scanStopping === stopping) {
+                this._scanStopping = null;
+            }
+        }
+    }
+    async stopExtendedScanningWait() {
+        await this.stopScanningWait();
+    }
+    async connectWait(peripheralUuid, mtu, onConnectCallback, phys = {}) {
+        const addressType = this._addresseTypes[peripheralUuid];
+        if (!addressType) {
+            throw new ObnizError_1.ObnizBleUnknownPeripheralError(peripheralUuid);
+        }
+        // NimBLE accept only one pending connection at a time.
+        // obnizOS stops scanning before connecting.
+        this._scanning = false;
+        // The peripheral may ask for security as soon as it is connected, before
+        // anything else can be sent. obnizOS is told what it needs for that first.
+        const pairing = this._connectPairingOptions[peripheralUuid];
+        delete this._connectPairingOptions[peripheralUuid];
+        let importedKeys;
+        const request = (options) => this._requestWait({
+            func: Func.connect,
+            name: 'connect',
+            address: peripheralUuid,
+            json: {
+                connect: Object.assign({ address: peripheralUuid, address_type: addressType === 'random' || addressType === 'rpa_random'
+                        ? 'random'
+                        : 'public' }, options),
+            },
+            timeout: ConnectTimeout,
+            collector: (key, value, done) => {
+                if (key !== 'status_update' || value.address !== peripheralUuid) {
+                    return false;
+                }
+                if (value.status === 'connected') {
+                    // Before anything that follows in the same message is handled.
+                    this._connected[peripheralUuid] = true;
+                    this._signalings[peripheralUuid] = {
+                        connectionParameterUpdateAccept: true,
+                    };
+                    this._pairings[peripheralUuid] = {
+                        options: pairing || {},
+                        keys: null,
+                        running: null,
+                        importedKeys,
+                    };
+                    done(null, value.mtu);
+                }
+                else {
+                    done(new ObnizError_1.ObnizBleOperationFailedError('connect', 'connection was not established (rejected or timed out on device)', peripheralUuid));
+                }
+                return true;
+            },
+        });
+        const doPromise = this._connectQueue
+            .catch(() => {
+            // ignore previous error
+        })
+            .then(async () => {
+            if ((pairing === null || pairing === void 0 ? void 0 : pairing.keys) &&
+                (await this._importKeysWait(peripheralUuid, pairing.keys))) {
+                importedKeys = pairing.keys;
+            }
+            const options = Object.assign(Object.assign({}, (mtu === null || mtu === undefined ? { mtu_exchange: false } : {})), ((pairing === null || pairing === void 0 ? void 0 : pairing.passkeyCallback) ? { passkey_input: true } : {}));
+            // An obnizOS that does not know an option refuses the request. It is asked
+            // again without the PHYs, then as obnizOS 8.0.0-beta.7 and earlier are asked.
+            const requests = [Object.assign(Object.assign({}, options), phys), options, {}].filter((one, index, all) => index === 0 ||
+                Object.keys(one).length < Object.keys(all[index - 1]).length);
+            try {
+                for (let i = 0;; i++) {
+                    try {
+                        return await request(requests[i]);
+                    }
+                    catch (e) {
+                        if (!isRejection(e) || i + 1 === requests.length) {
+                            throw e;
+                        }
+                    }
+                }
+            }
+            catch (e) {
+                if (importedKeys) {
+                    // obnizOS forgets keys when a connection ends. There was none.
+                    this._forgetKeys(peripheralUuid);
+                }
+                throw e;
+            }
+        })
+            .then((negotiated) => {
+            if (onConnectCallback && typeof onConnectCallback === 'function') {
+                onConnectCallback();
+            }
+            // The MTU in use, as the HCI bindings return it.
+            return typeof negotiated === 'number' ? negotiated : DefaultMtu;
+        });
+        this._connectQueue = doPromise;
+        return doPromise;
+    }
+    /**
+     * Pairing options of the next connection to the peripheral. With them
+     * obnizOS can serve a peripheral that asks for security right after it
+     * was connected: it has the stored keys and knows that a passkey can be entered.
+     */
+    setConnectPairingOption(peripheralUuid, options) {
+        if (options) {
+            this._connectPairingOptions[peripheralUuid] = options;
+        }
+        else {
+            delete this._connectPairingOptions[peripheralUuid];
+        }
+    }
+    async connectExtendedWait(peripheralUuid, mtu, onConnectCallback, usePhy1m = true, usePhy2m = true, usePhyCoded = true) {
+        if (!usePhy1m && !usePhyCoded && !usePhy2m) {
+            throw new ObnizError_1.ObnizBleInvalidParameterError('Please make either true', `usePhy1M:${usePhy1m} usePhy2M:${usePhy2m} usePhyCoded:${usePhyCoded}`);
+        }
+        // The connection is begun on LE Coded as well when the peripheral was found
+        // there or was not found by a scan, and only there when LE 1M is not wanted.
+        // A peripheral found on LE 1M is connected as it always was.
+        const coded = usePhyCoded && (this._primaryPhys[peripheralUuid] !== '1m' || !usePhy1m);
+        return await this.connectWait(peripheralUuid, mtu, onConnectCallback, coded ? Object.assign({ phy_coded: true }, (usePhy1m ? {} : { phy_1m: false })) : {});
+    }
+    disconnect(peripheralUuid) {
+        this._requestWait({
+            func: Func.connect,
+            name: 'disconnect',
+            address: peripheralUuid,
+            json: { disconnect: { address: peripheralUuid } },
+            timeout: CommandTimeout,
+        }).catch((e) => {
+            // device does not know the connection. treat it as disconnected.
+            this.debug(`disconnect failed ${e}`);
+            this._onDisconnected(peripheralUuid, e);
+        });
+    }
+    async updateRssiWait(peripheralUuid) {
+        throw this._unsupported('reading RSSI of connection');
+    }
+    async setDefaultPhyWait(usePhy1m, usePhy2m, usePhyCoded) {
+        throw this._unsupported('setDefaultPhyWait');
+    }
+    async readPhyWait(address) {
+        throw this._unsupported('readPhyWait');
+    }
+    async setPhyWait(address, usePhy1m, usePhy2m, usePhyCoded, useCodedModeS8, useCodedModeS2) {
+        throw this._unsupported('setPhyWait');
+    }
+    async discoverServicesWait(peripheralUuid, uuids) {
+        const filter = (uuids || []).map((e) => this._uuid(e));
+        return await this._gattWait(peripheralUuid, async () => {
+            const services = await this._requestWait({
+                func: Func.services,
+                name: 'service discovery',
+                address: peripheralUuid,
+                json: { get_services: { address: peripheralUuid } },
+                timeout: GattTimeout,
+                collector: this._listCollector('get_service_result', 'get_service_result_finish', peripheralUuid, {}, (v) => this._uuid(v.service_uuid)),
+            });
+            if (filter.length === 0) {
+                return services;
+            }
+            return services.filter((e) => filter.includes(e));
+        });
+    }
+    async discoverIncludedServicesWait(peripheralUuid, serviceUuid, serviceUuids) {
+        throw this._unsupported('included service discovery');
+    }
+    async discoverCharacteristicsWait(peripheralUuid, serviceUuid, characteristicUuids) {
+        const svc = this._uuid(serviceUuid);
+        const filter = (characteristicUuids || []).map((e) => this._uuid(e));
+        return await this._gattWait(peripheralUuid, async () => {
+            const chars = await this._requestWait({
+                func: Func.characteristics,
+                name: 'characteristic discovery',
+                address: peripheralUuid,
+                json: {
+                    get_characteristics: {
+                        address: peripheralUuid,
+                        service_uuid: svc,
+                    },
+                },
+                timeout: GattTimeout,
+                collector: this._listCollector('get_characteristic_result', 'get_characteristic_result_finish', peripheralUuid, { service_uuid: svc }, (v) => ({
+                    uuid: this._uuid(v.characteristic_uuid),
+                    properties: (v.properties || []).map((p) => PropertyNames[p] || p),
+                })),
+            });
+            if (filter.length === 0) {
+                return chars;
+            }
+            return chars.filter((e) => filter.includes(e.uuid));
+        });
+    }
+    async readWait(peripheralUuid, serviceUuid, characteristicUuid) {
+        const svc = this._uuid(serviceUuid);
+        const chr = this._uuid(characteristicUuid);
+        return await this._gattWait(peripheralUuid, async () => {
+            const data = await this._requestWait({
+                func: Func.readCharacteristic,
+                name: 'read characteristic',
+                address: peripheralUuid,
+                json: {
+                    read_characteristic: {
+                        address: peripheralUuid,
+                        service_uuid: svc,
+                        characteristic_uuid: chr,
+                    },
+                },
+                timeout: GattTimeout,
+                collector: this._resultCollector('read_characteristic_result', 'read characteristic', peripheralUuid, { service_uuid: svc, characteristic_uuid: chr }, (v) => v.data || []),
+            });
+            return Buffer.from(data);
+        });
+    }
+    async writeWait(peripheralUuid, serviceUuid, characteristicUuid, data, withoutResponse) {
+        const svc = this._uuid(serviceUuid);
+        const chr = this._uuid(characteristicUuid);
+        await this._gattWait(peripheralUuid, async () => {
+            await this._requestWait({
+                func: Func.writeCharacteristic,
+                name: 'write characteristic',
+                address: peripheralUuid,
+                json: {
+                    write_characteristic: {
+                        address: peripheralUuid,
+                        service_uuid: svc,
+                        characteristic_uuid: chr,
+                        data: Array.from(data),
+                        needResponse: !withoutResponse,
+                    },
+                },
+                timeout: GattTimeout,
+                collector: this._resultCollector('write_characteristic_result', 'write characteristic', peripheralUuid, { service_uuid: svc, characteristic_uuid: chr }),
+            });
+        });
+    }
+    async broadcastWait(peripheralUuid, serviceUuid, characteristicUuid, broadcast) {
+        throw this._unsupported('broadcast');
+    }
+    async notifyWait(peripheralUuid, serviceUuid, characteristicUuid, notify) {
+        const svc = this._uuid(serviceUuid);
+        const chr = this._uuid(characteristicUuid);
+        await this._gattWait(peripheralUuid, async () => {
+            // obnizOS needs CCCD handle which is found by descriptor discovery.
+            if (!this._discoveredDescriptors[this._descriptorKey(peripheralUuid, svc, chr)]) {
+                await this._discoverDescriptorsWait(peripheralUuid, svc, chr);
+            }
+            const key = notify
+                ? 'register_notify_characteristic'
+                : 'unregister_notify_characteristic';
+            await this._requestWait({
+                func: notify ? Func.registerNotify : Func.unregisterNotify,
+                name: notify ? 'register notify' : 'unregister notify',
+                address: peripheralUuid,
+                json: {
+                    [key]: {
+                        address: peripheralUuid,
+                        service_uuid: svc,
+                        characteristic_uuid: chr,
+                    },
+                },
+                timeout: GattTimeout,
+                collector: this._resultCollector(key + '_result', notify ? 'register notify' : 'unregister notify', peripheralUuid, { service_uuid: svc, characteristic_uuid: chr }),
+            });
+        });
+    }
+    async discoverDescriptorsWait(peripheralUuid, serviceUuid, characteristicUuid) {
+        const svc = this._uuid(serviceUuid);
+        const chr = this._uuid(characteristicUuid);
+        return await this._gattWait(peripheralUuid, () => this._discoverDescriptorsWait(peripheralUuid, svc, chr));
+    }
+    async readValueWait(peripheralUuid, serviceUuid, characteristicUuid, descriptorUuid) {
+        const svc = this._uuid(serviceUuid);
+        const chr = this._uuid(characteristicUuid);
+        const desc = this._uuid(descriptorUuid);
+        return await this._gattWait(peripheralUuid, async () => {
+            const data = await this._requestWait({
+                func: Func.readDescriptor,
+                name: 'read descriptor',
+                address: peripheralUuid,
+                json: {
+                    read_descriptor: {
+                        address: peripheralUuid,
+                        service_uuid: svc,
+                        characteristic_uuid: chr,
+                        descriptor_uuid: desc,
+                    },
+                },
+                timeout: GattTimeout,
+                collector: this._resultCollector('read_descriptor_result', 'read descriptor', peripheralUuid, {
+                    service_uuid: svc,
+                    characteristic_uuid: chr,
+                    descriptor_uuid: desc,
+                }, (v) => v.data || []),
+            });
+            return Buffer.from(data);
+        });
+    }
+    async writeValueWait(peripheralUuid, serviceUuid, characteristicUuid, descriptorUuid, data) {
+        const svc = this._uuid(serviceUuid);
+        const chr = this._uuid(characteristicUuid);
+        const desc = this._uuid(descriptorUuid);
+        await this._gattWait(peripheralUuid, async () => {
+            await this._requestWait({
+                func: Func.writeDescriptor,
+                name: 'write descriptor',
+                address: peripheralUuid,
+                json: {
+                    write_descriptor: {
+                        address: peripheralUuid,
+                        service_uuid: svc,
+                        characteristic_uuid: chr,
+                        descriptor_uuid: desc,
+                        data: Array.from(data),
+                    },
+                },
+                timeout: GattTimeout,
+                collector: this._resultCollector('write_descriptor_result', 'write descriptor', peripheralUuid, {
+                    service_uuid: svc,
+                    characteristic_uuid: chr,
+                    descriptor_uuid: desc,
+                }),
+            });
+        });
+    }
+    async readHandleWait(peripheralUuid, attHandle) {
+        throw this._unsupported('reading by ATT handle');
+    }
+    async writeHandleWait(peripheralUuid, attHandle, data, withoutResponse) {
+        throw this._unsupported('writing by ATT handle');
+    }
+    async isPairingFinishedWait(peripheralUuid) {
+        return !!this._pairingState(peripheralUuid).keys;
+    }
+    async getPairingKeysWait(peripheralUuid) {
+        return this._pairingState(peripheralUuid).keys;
+    }
+    /**
+     * Encrypt the link, with the given keys or by pairing, and return the keys
+     * to give as `keys` next time.
+     */
+    async pairingWait(peripheralUuid, options) {
+        var _a, _b;
+        const state = this._pairingState(peripheralUuid);
+        state.options = Object.assign(Object.assign({}, state.options), (options || {}));
+        if (state.keys) {
+            (_b = (_a = state.options).onPairedCallback) === null || _b === void 0 ? void 0 : _b.call(_a, state.keys);
+            return state.keys;
+        }
+        // One at a time. Callers that come meanwhile get the same result. It may
+        // be a pairing that the peripheral started.
+        if (!state.running) {
+            this._runPairing(peripheralUuid, state, () => this._pairWait(peripheralUuid, state));
+        }
+        return await state.running;
+    }
+    setPairingOption(peripheralUuid, options) {
+        this._pairingState(peripheralUuid).options = options || {};
+    }
+    _pairingState(peripheralUuid) {
+        if (!this._connected[peripheralUuid]) {
+            throw new ObnizError_1.ObnizBleUnknownPeripheralError(peripheralUuid);
+        }
+        if (!this._pairings[peripheralUuid]) {
+            this._pairings[peripheralUuid] = {
+                options: {},
+                keys: null,
+                running: null,
+            };
+        }
+        return this._pairings[peripheralUuid];
+    }
+    _bondAddress(peripheralUuid) {
+        const type = this._addresseTypes[peripheralUuid];
+        return {
+            address: peripheralUuid,
+            address_type: type === 'random' || type === 'rpa_random' ? 'random' : 'public',
+        };
+    }
+    _runPairing(peripheralUuid, state, task) {
+        const running = this._gattWait(peripheralUuid, task);
+        state.running = running;
+        const finished = () => {
+            if (state.running === running) {
+                state.running = null;
+            }
+        };
+        running.then(finished, finished);
+        return running;
+    }
+    _setBondWait(peripheralUuid, keys) {
+        const stored = this._parseKeys(keys);
+        return this._requestWait({
+            func: Func.bondSet,
+            name: 'set bond',
+            address: peripheralUuid,
+            json: {
+                set_bond: Object.assign(Object.assign({}, this._bondAddress(peripheralUuid)), { key_size: stored.keySize, authenticated: stored.authenticated, secure_connection: stored.secureConnection, ediv: stored.ediv, rand: stored.rand, ltk: stored.ltk }),
+            },
+            timeout: CommandTimeout,
+            collector: this._statusCollector('set_bond_result', 'set bond', peripheralUuid, undefined, { 27: 'obnizOS holds the keys of 7 peripherals already' }),
+        });
+    }
+    /**
+     * Give the keys to obnizOS before connecting. A failure is not one of the
+     * connection: pairingWait() gives them again and reports it.
+     */
+    async _importKeysWait(peripheralUuid, keys) {
+        try {
+            await this._setBondWait(peripheralUuid, keys);
+            return true;
+        }
+        catch (e) {
+            this.debug(`keys of ${peripheralUuid} were not given to obnizOS ${e}`);
+            return false;
+        }
+    }
+    _forgetKeys(peripheralUuid) {
+        this._requestWait({
+            func: Func.bondDelete,
+            name: 'delete bond',
+            address: peripheralUuid,
+            json: { delete_bond: this._bondAddress(peripheralUuid) },
+            timeout: CommandTimeout,
+            collector: this._statusCollector('delete_bond_result', 'delete bond', peripheralUuid),
+        }).catch((e) => {
+            this.debug(`keys of ${peripheralUuid} were not deleted ${e}`);
+        });
+    }
+    async _pairWait(peripheralUuid, state) {
+        // obnizOS keeps a bond only as long as the connection, so the keys are
+        // brought before the pairing and read back after it. Keys that it got
+        // before connecting are not given again: it may have replaced them since.
+        const keys = state.options.keys;
+        if (keys && keys !== state.importedKeys) {
+            await this._setBondWait(peripheralUuid, keys);
+            state.importedKeys = keys;
+        }
+        const result = await this._requestWait({
+            func: Func.pairing,
+            name: 'pairing',
+            address: peripheralUuid,
+            json: {
+                pairing: {
+                    address: peripheralUuid,
+                    // Stored keys the peer has lost end the connection (status 6 or
+                    // 7): the application connects again and pairs without them, as
+                    // it did with obnizOS 7.
+                    io_capability: state.options.passkeyCallback ? 'keyboard' : 'none',
+                },
+            },
+            timeout: PairingTimeout,
+            collector: this._statusCollector('pairing_result', 'pairing', peripheralUuid, (value) => value, {
+                6: 'the peripheral no longer has the stored keys. Connect again and pair without them',
+                7: 'disconnected while pairing',
+            }),
+        });
+        return await this._readKeysWait(peripheralUuid, state, result);
+    }
+    /**
+     * Read the keys of a link that was just encrypted, and report them.
+     * obnizOS may have paired again instead of using the given keys.
+     */
+    async _readKeysWait(peripheralUuid, state, result) {
+        var _a, _b;
+        // The peer may not bond. Then there is nothing to store.
+        const bond = await this._requestWait({
+            func: Func.bondGet,
+            name: 'get bond',
+            address: peripheralUuid,
+            json: { get_bond: this._bondAddress(peripheralUuid) },
+            timeout: CommandTimeout,
+            collector: (key, value, done) => {
+                if (key !== 'get_bond_result' || value.address !== peripheralUuid) {
+                    return false;
+                }
+                done(null, value.result === 'success' && Array.isArray(value.ltk)
+                    ? {
+                        ltk: value.ltk,
+                        ediv: value.ediv || 0,
+                        rand: value.rand || [],
+                        keySize: value.key_size || value.ltk.length,
+                        authenticated: !!value.authenticated,
+                        secureConnection: !!value.secure_connection,
+                    }
+                    : null);
+                return true;
+            },
+        });
+        const keys = this._formatKeys(bond || {
+            ltk: [],
+            ediv: 0,
+            rand: [],
+            keySize: result.key_size || 0,
+            authenticated: !!result.authenticated,
+            secureConnection: false,
+        });
+        state.keys = keys;
+        (_b = (_a = state.options).onPairedCallback) === null || _b === void 0 ? void 0 : _b.call(_a, keys);
+        return keys;
+    }
+    /**
+     * Keys are kept in the container of the HCI bindings (protocol/central/smp.ts),
+     * so keys stored with obnizOS 7 and earlier can be used and the other way around.
+     * ltk, ediv and rand are in the byte order of the HCI commands.
+     */
+    _parseKeys(keys) {
+        let parsed;
+        try {
+            parsed = JSON.parse(Buffer.from(keys, 'base64').toString('ascii'));
+        }
+        catch (e) {
+            parsed = null;
+        }
+        const bytes = (value) => typeof value === 'string' && /^([0-9a-f]{2})*$/i.test(value)
+            ? Array.from(Buffer.from(value, 'hex'))
+            : [];
+        const ltk = bytes(parsed === null || parsed === void 0 ? void 0 : parsed.ltk);
+        const ediv = bytes(parsed === null || parsed === void 0 ? void 0 : parsed.ediv);
+        const rand = bytes(parsed === null || parsed === void 0 ? void 0 : parsed.rand);
+        if (ltk.length < 7 ||
+            ltk.length > 16 ||
+            ediv.length > 2 ||
+            rand.length > 8) {
+            throw new Error('invalid keys');
+        }
+        const fill = (value, length) => value.concat(new Array(length - value.length).fill(0));
+        // Secure connections use neither ediv nor rand.
+        const legacy = ediv.concat(rand).some((v) => v !== 0);
+        return {
+            ltk: fill(ltk, 16),
+            ediv: (ediv[0] || 0) | ((ediv[1] || 0) << 8),
+            rand: fill(rand, 8),
+            keySize: Number.isInteger(parsed.keySize) &&
+                parsed.keySize >= 7 &&
+                parsed.keySize <= 16
+                ? parsed.keySize
+                : ltk.length,
+            authenticated: parsed.authenticated === true,
+            secureConnection: typeof parsed.sc === 'boolean' ? parsed.sc && !legacy : !legacy,
+        };
+    }
+    _formatKeys(bond) {
+        const keys = {
+            stk: null,
+            preq: null,
+            pres: null,
+            tk: null,
+            r: null,
+            pcnf: null,
+            ltk: bond.ltk.length ? toHex(bond.ltk) : null,
+            ediv: bond.ltk.length ? toHex([bond.ediv & 0xff, bond.ediv >> 8]) : null,
+            rand: bond.ltk.length ? toHex(bond.rand) : null,
+            keySize: bond.keySize,
+            authenticated: bond.authenticated,
+            sc: bond.secureConnection,
+        };
+        return Buffer.from(JSON.stringify(keys), 'ascii').toString('base64');
+    }
+    /** The peer shows a passkey that has to be typed in. */
+    _onPasskeyRequest(value) {
+        var _a;
+        const uuid = value.address;
+        const callback = (_a = this._pairings[uuid]) === null || _a === void 0 ? void 0 : _a.options.passkeyCallback;
+        if (!this._connected[uuid] || value.action !== 'input' || !callback) {
+            // Pairing fails on the device when nobody answers.
+            this.debug(`passkey request of ${uuid} is not answered`);
+            return;
+        }
+        Promise.resolve()
+            .then(() => callback())
+            .then((passkey) => {
+            if (!this._connected[uuid]) {
+                return;
+            }
+            return this._requestWait({
+                func: Func.passkey,
+                name: 'passkey',
+                address: uuid,
+                json: { passkey: { address: uuid, passkey } },
+                timeout: CommandTimeout,
+            });
+        })
+            .catch((e) => {
+            this.debug(`passkey of ${uuid} was not sent ${e}`);
+        });
+    }
+    /**
+     * obnizOS reports every change of the encryption of a link. This one was
+     * not asked for with pairingWait(): the peripheral asked for security.
+     */
+    _onUnsolicitedPairingResult(value) {
+        var _a, _b;
+        const uuid = value.address;
+        const state = this._pairings[uuid];
+        if (!state || !this._connected[uuid]) {
+            return;
+        }
+        if (value.result !== 'success') {
+            try {
+                (_b = (_a = state.options).onPairingFailed) === null || _b === void 0 ? void 0 : _b.call(_a, new ObnizError_1.ObnizBleOperationFailedError('pairing', `failed on obnizOS (status=${value.status})`, uuid));
+            }
+            catch (e) {
+                this.debug(`onPairingFailed of ${uuid} threw ${e}`);
+            }
+            return;
+        }
+        if (state.running) {
+            // That pairing reads the keys.
+            return;
+        }
+        this._runPairing(uuid, state, () => this._readKeysWait(uuid, state, value)).catch((e) => {
+            this.debug(`keys of ${uuid} were not read ${e}`);
+        });
+    }
+    /**
+     * Called from ObnizBLE with "ble" object of received json.
+     *
+     * @return true if json.error was handled as a failure of a request.
+     */
+    notified(json) {
+        let errorHandled = false;
+        for (const key of Object.keys(json)) {
+            const value = json[key];
+            switch (key) {
+                case 'scan_result':
+                    this._onScanResult(value);
+                    break;
+                case 'scan_result_finish':
+                    this._scanning = false;
+                    break;
+                case 'notify_characteristic':
+                    this._onNotify(value);
+                    break;
+                case 'passkey_request':
+                    this._onPasskeyRequest(value);
+                    break;
+                case 'pairing_result':
+                    if (!this._offerToPending(key, value)) {
+                        this._onUnsolicitedPairingResult(value);
+                    }
+                    break;
+                case 'error':
+                    errorHandled = this._onError(value);
+                    break;
+                case 'status_update': {
+                    const consumed = this._offerToPending(key, value);
+                    if (!consumed && value.status === 'disconnected') {
+                        this._onDisconnected(value.address, new ObnizError_1.ObnizBleOperationFailedError('connection', 'disconnected', value.address));
+                    }
+                    break;
+                }
+                default:
+                    this._offerToPending(key, value);
+                    break;
+            }
+        }
+        return errorHandled;
+    }
+    onDiscover(status, address, addressType, connectable, advertisement, rssi, primaryPhy, secondaryPhy) {
+        if (this._scanServiceUuids === null) {
+            // scan not started ?
+            return;
+        }
+        let serviceUuids = advertisement.serviceUuids || [];
+        const serviceData = advertisement.serviceData || [];
+        let hasScanServiceUuids = this._scanServiceUuids.length === 0;
+        if (!hasScanServiceUuids) {
+            serviceUuids = serviceUuids.slice();
+            for (const i in serviceData) {
+                serviceUuids.push(serviceData[i].uuid);
+            }
+            for (const i in serviceUuids) {
+                hasScanServiceUuids =
+                    this._scanServiceUuids.indexOf(serviceUuids[i]) !== -1;
+                if (hasScanServiceUuids) {
+                    break;
+                }
+            }
+        }
+        if (hasScanServiceUuids) {
+            const uuid = address.split(':').join('');
+            this._addresseTypes[uuid] = addressType;
+            this._connectable[uuid] = connectable;
+            this._primaryPhys[uuid] = primaryPhy;
+            this.emit('discover', uuid, address, addressType, connectable, advertisement, rssi, primaryPhy, secondaryPhy);
+        }
+    }
+    _onScanResult(value) {
+        const type = AdvEventType[value.ble_event_type];
+        const extended = value.ble_event_type === 'extended_advertising' ? value.extended : null;
+        if ((type === undefined && !extended) ||
+            typeof value.address !== 'string') {
+            return;
+        }
+        const isResponse = extended ? !!extended.scan_response : type === 0x04;
+        if (!this._scanAccepting) {
+            return;
+        }
+        if (!this._scanAllowDuplicates) {
+            // obnizOS reports every packet it receives. Without duplicates BleScan expects
+            // what an HCI controller reports: one advertisement and one scan response for
+            // each advertiser. A repeated advertisement would otherwise be taken as proof
+            // that the advertiser sends no scan response.
+            const kind = isResponse ? 'response' : 'advertisement';
+            const key = `${value.address}/${extended ? 'extended ' : ''}${kind}`;
+            if (this._scanReported.has(key)) {
+                return;
+            }
+            this._scanReported.add(key);
+        }
+        const eir = Buffer.from((isResponse ? value.scan_resp : value.adv_data) || []);
+        const address = bleHelper_1.default.addColon(value.address);
+        if (extended) {
+            // As the event type of an HCI extended advertising report, so that it is
+            // handled as the HCI-based bindings handled it.
+            this._gap.onHciLeAdvertisingReport(0, (extended.connectable ? 0x01 : 0) |
+                (extended.scannable ? 0x02 : 0) |
+                (extended.directed ? 0x04 : 0) |
+                (isResponse ? 0x08 : 0), address, value.address_type, eir, value.rssi, true, extended.primary_phy, extended.secondary_phy === 'none' ? 'noPhy' : extended.secondary_phy);
+            return;
+        }
+        this._gap.onHciLeAdvertisingReport(0, type, address, value.address_type, eir, value.rssi, false, '1m', null);
+    }
+    _onNotify(value) {
+        const uuid = value.address;
+        if (!this._connected[uuid]) {
+            return;
+        }
+        this.emit('notification', uuid, this._uuid(value.service_uuid), this._uuid(value.characteristic_uuid), Buffer.from(value.data || []), true, true);
+    }
+    _onError(value) {
+        const func = value.function_code;
+        const req = this._pending.find((e) => e.func === func && !e.confirmed);
+        if (!req) {
+            return false;
+        }
+        const error = new ObnizError_1.ObnizBleOperationFailedError(req.name, `rejected by obnizOS (error=${value.error_code}). ${req.address ? 'Check connection and discovered attributes.' : ''}`, req.address);
+        rejections.add(error);
+        this._settle(req, error);
+        return true;
+    }
+    _onDisconnected(uuid, reason) {
+        const wasConnected = this._connected[uuid];
+        delete this._connected[uuid];
+        delete this._signalings[uuid];
+        delete this._pairings[uuid];
+        for (const key of Object.keys(this._discoveredDescriptors)) {
+            if (key.startsWith(uuid + '/')) {
+                delete this._discoveredDescriptors[key];
+            }
+        }
+        // fail all operations for this peripheral.
+        for (const req of this._pending.slice()) {
+            if (req.address === uuid && req.func !== Func.connect) {
+                this._settle(req, reason);
+            }
+        }
+        if (wasConnected) {
+            this.emit('disconnect', uuid, reason);
+        }
+    }
+    async _discoverDescriptorsWait(peripheralUuid, svc, chr) {
+        const descriptors = await this._requestWait({
+            func: Func.descriptors,
+            name: 'descriptor discovery',
+            address: peripheralUuid,
+            json: {
+                get_descriptors: {
+                    address: peripheralUuid,
+                    service_uuid: svc,
+                    characteristic_uuid: chr,
+                },
+            },
+            timeout: GattTimeout,
+            collector: this._listCollector('get_descriptor_result', 'get_descriptor_result_finish', peripheralUuid, { service_uuid: svc, characteristic_uuid: chr }, (v) => this._uuid(v.descriptor_uuid)),
+        });
+        this._discoveredDescriptors[this._descriptorKey(peripheralUuid, svc, chr)] = true;
+        return descriptors;
+    }
+    /**
+     * Run GATT operation one by one per peripheral.
+     * Responses from obnizOS are identified by address and uuids only.
+     */
+    _gattWait(peripheralUuid, task) {
+        if (!this._connected[peripheralUuid]) {
+            return Promise.reject(new ObnizError_1.ObnizBleUnknownPeripheralError(peripheralUuid));
+        }
+        const prev = this._queues[peripheralUuid] || Promise.resolve();
+        const next = prev
+            .catch(() => {
+            // ignore previous error
+        })
+            .then(() => {
+            if (!this._connected[peripheralUuid]) {
+                throw new ObnizError_1.ObnizBleUnknownPeripheralError(peripheralUuid);
+            }
+            return task();
+        });
+        this._queues[peripheralUuid] = next;
+        return next;
+    }
+    _requestWait(params) {
+        return new Promise((resolve, reject) => {
+            const req = {
+                func: params.func,
+                name: params.name,
+                address: params.address,
+                confirmed: false,
+                collector: params.collector,
+                resolve,
+                reject,
+            };
+            req.timer = setTimeout(() => {
+                req.timer = undefined;
+                this._settle(req, new ObnizError_1.ObnizTimeoutError(`BLE ${params.name}${params.address ? ` (peripheral=${params.address})` : ''} timed out`));
+            }, params.timeout);
+            this._pending.push(req);
+            this._obniz.send({ ble: params.json });
+            // obnizOS processes commands in order and reports rejection immediately.
+            // So when pong arrives without error, the command was accepted.
+            this._fenceWait().then(() => {
+                if (!this._pending.includes(req)) {
+                    return;
+                }
+                req.confirmed = true;
+                if (!req.collector) {
+                    this._settle(req, null);
+                }
+            });
+        });
+    }
+    _settle(req, error, result) {
+        const index = this._pending.indexOf(req);
+        if (index < 0) {
+            return;
+        }
+        this._pending.splice(index, 1);
+        if (req.timer) {
+            clearTimeout(req.timer);
+            req.timer = undefined;
+        }
+        if (error) {
+            req.reject(error);
+        }
+        else {
+            req.resolve(result);
+        }
+    }
+    _offerToPending(key, value) {
+        for (const req of this._pending.slice()) {
+            if (!req.collector) {
+                continue;
+            }
+            const consumed = req.collector(key, value, (error, result) => {
+                this._settle(req, error, result);
+            });
+            if (consumed) {
+                return true;
+            }
+        }
+        return false;
+    }
+    _fenceWait() {
+        const key = [0xb1, 0xe8];
+        for (let i = 0; i < 10; i++) {
+            key.push(Math.floor(Math.random() * 256));
+        }
+        return new Promise((resolve) => {
+            const callback = (systemObj) => {
+                const received = systemObj && systemObj.pong && systemObj.pong.key;
+                if (!received) {
+                    return;
+                }
+                for (let i = 0; i < key.length; i++) {
+                    if (key[i] !== received[i]) {
+                        return;
+                    }
+                }
+                this._obniz.removePongObserver(callback);
+                this._pongObservers = this._pongObservers.filter((e) => e !== callback);
+                resolve();
+            };
+            this._pongObservers.push(callback);
+            this._obniz.addPongObserver(callback);
+            this._obniz.send({ system: { ping: { key } } });
+        });
+    }
+    _matchUuids(value, expected) {
+        for (const key of Object.keys(expected)) {
+            if (this._uuid(value[key]) !== expected[key]) {
+                return false;
+            }
+        }
+        return true;
+    }
+    _listCollector(resultKey, finishKey, address, expected, map) {
+        const results = [];
+        return (key, value, done) => {
+            if (key !== resultKey && key !== finishKey) {
+                return false;
+            }
+            if (value.address !== address || !this._matchUuids(value, expected)) {
+                return false;
+            }
+            if (key === finishKey) {
+                done(null, results);
+            }
+            else {
+                results.push(map(value));
+            }
+            return true;
+        };
+    }
+    _resultCollector(resultKey, name, address, expected, map) {
+        return (key, value, done) => {
+            if (key !== resultKey) {
+                return false;
+            }
+            if (value.address !== address || !this._matchUuids(value, expected)) {
+                return false;
+            }
+            if (value.result === 'success') {
+                done(null, map ? map(value) : undefined);
+            }
+            else {
+                done(new ObnizError_1.ObnizBleOperationFailedError(name, 'failed on remote peripheral', address));
+            }
+            return true;
+        };
+    }
+    /** For results that carry the status of obnizOS instead of attribute uuids. */
+    _statusCollector(resultKey, name, address, map, reasons = {}) {
+        return (key, value, done) => {
+            if (key !== resultKey || value.address !== address) {
+                return false;
+            }
+            if (value.result === 'success') {
+                done(null, map ? map(value) : undefined);
+            }
+            else {
+                done(new ObnizError_1.ObnizBleOperationFailedError(name, `${reasons[value.status] || 'failed on obnizOS'} (status=${value.status})`, address));
+            }
+            return true;
+        };
+    }
+    _descriptorKey(address, svc, chr) {
+        return `${address}/${svc}/${chr}`;
+    }
+    /**
+     * normalize uuid. 16bit uuid is 4 chars, 128bit uuid is 32 chars without hyphen.
+     */
+    _uuid(uuid) {
+        if (typeof uuid !== 'string') {
+            return '';
+        }
+        let str = bleHelper_1.default.uuidFilter(uuid);
+        if (str.length < 4) {
+            str = ('0000' + str).slice(-4);
+        }
+        return str;
+    }
+    _unsupported(operation) {
+        return new ObnizError_1.ObnizBleUnsupportedOperationError(operation, this._obniz.firmware_ver || 'unknown');
+    }
+    debug(text) {
+        this.debugHandler(`${text}`);
+    }
+}
+exports.NimbleBindings = NimbleBindings;
+
+/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__("./node_modules/buffer/index.js").Buffer))
+
+/***/ }),
+
+/***/ "./dist/src/obniz/libs/embeds/bleHci/protocol/nimble/peripheralBindings.js":
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+/**
+ * @packageDocumentation
+ *
+ * @ignore
+ */
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.NimblePeripheralBindings = void 0;
+const eventemitter3_1 = __importDefault(__webpack_require__("./node_modules/eventemitter3/index.js"));
+const ObnizError_1 = __webpack_require__("./dist/src/obniz/ObnizError.js");
+const bleHelper_1 = __webpack_require__("./dist/src/obniz/libs/embeds/bleHci/bleHelper.js");
+/**
+ * Device-hosted GATT server on obnizOS 8.0.0 and later.
+ *
+ * @ignore
+ */
+class NimblePeripheralBindings extends eventemitter3_1.default {
+    constructor(_ble) {
+        super();
+        this._ble = _ble;
+        this._queue = Promise.resolve();
+        this._generation = 0;
+    }
+    _reset() {
+        var _a;
+        this._generation++;
+        (_a = this._pending) === null || _a === void 0 ? void 0 : _a.fail(new ObnizError_1.ObnizOfflineError());
+        this._configuration = undefined;
+    }
+    notified(events) {
+        var _a;
+        for (const [name, result] of Object.entries(events)) {
+            if (((_a = this._pending) === null || _a === void 0 ? void 0 : _a.event) === name) {
+                this._pending.complete(result);
+            }
+            else if (name === 'connection_status') {
+                this.emit(result.status === 'connected' ? 'accept' : 'disconnect', result.address);
+            }
+            else if (name === 'notify_read_characteristic' ||
+                name === 'notify_write_characteristic') {
+                const characteristic = this._ble.peripheral.findCharacteristic(result);
+                if (name === 'notify_write_characteristic') {
+                    characteristic === null || characteristic === void 0 ? void 0 : characteristic._writtenByPeer(result.address, result.data);
+                }
+                else {
+                    characteristic === null || characteristic === void 0 ? void 0 : characteristic.notifyFromServer('onreadfromremote', result);
+                }
+            }
+            else if (name === 'notify_read_descriptor' ||
+                name === 'notify_write_descriptor') {
+                const descriptor = this._ble.peripheral.findDescriptor(result);
+                if (name === 'notify_write_descriptor') {
+                    descriptor === null || descriptor === void 0 ? void 0 : descriptor._writtenByPeer(result.address, result.data);
+                }
+                else {
+                    descriptor === null || descriptor === void 0 ? void 0 : descriptor.notifyFromServer('onreadfromremote', result);
+                }
+            }
+        }
+    }
+    async startAdvertisingWithEIRDataWait(advertisementData, scanData) {
+        if (!this._configuration && this._services) {
+            this.setServices(this._services);
+        }
+        const ready = this._configuration;
+        return this._serialize(async () => {
+            await ready;
+            await this._request({
+                advertisement: {
+                    adv_data: Array.from(advertisementData),
+                    scan_resp: Array.from(scanData),
+                },
+            }, 'advertisement_start_result');
+        });
+    }
+    stopAdvertisingWait() {
+        return this._serialize(() => this._request({ advertisement: null }, 'advertisement_stop_result'));
+    }
+    setServices(services) {
+        if (services.length > 4 ||
+            services.reduce((n, s) => n + s.characteristics.length, 0) > 16) {
+            throw new RangeError('The GATT server supports up to 4 services and 16 characteristics.');
+        }
+        const uuids = new Set();
+        let descriptorCount = 0;
+        const definitions = services.map((service) => {
+            this._checkUuid(service.uuid, uuids);
+            const charUuids = new Set();
+            return {
+                uuid: service.uuid,
+                characteristics: service.characteristics.map((c) => {
+                    this._checkUuid(c.uuid, charUuids);
+                    if (c._requiresSecurity) {
+                        throw new Error('Secure GATT characteristics are unsupported.');
+                    }
+                    const subscribable = c.properties.includes('notify') ||
+                        c.properties.includes('indicate');
+                    const descriptorUuids = new Set();
+                    const descriptors = [];
+                    for (const d of c.descriptors) {
+                        this._checkUuid(d.uuid, descriptorUuids);
+                        if (d.uuid === '2902') {
+                            // obnizOS adds it to characteristics that notify or indicate.
+                            if (!subscribable) {
+                                throw this._unsupported('the 2902 descriptor without notify or indicate');
+                            }
+                            continue;
+                        }
+                        const value = Array.from(d.toJSON().data || []);
+                        this._checkValue(value);
+                        descriptors.push({
+                            uuid: d.uuid,
+                            permissions: (0, bleHelper_1.descriptorPermissions)(d.permissions),
+                            data: value,
+                        });
+                    }
+                    descriptorCount += descriptors.length;
+                    if (descriptorCount > 16) {
+                        throw new RangeError('The GATT server supports up to 16 descriptors.');
+                    }
+                    const data = Array.from(c.toJSON().data || []);
+                    this._checkValue(data);
+                    (0, bleHelper_1.gattPermissionBits)(c.properties, c.permissions);
+                    return Object.assign(Object.assign(Object.assign({ uuid: c.uuid, properties: c.properties }, (c.permissions === undefined
+                        ? {}
+                        : { permissions: c.permissions })), { data }), (descriptors.length ? { descriptors } : {}));
+                }),
+            };
+        });
+        this._services = services.slice();
+        const ready = this._serialize(() => this._request({ set_services: definitions }, 'set_services_result'));
+        this._configuration = ready;
+        // addService() is synchronous. startWait() also awaits this result.
+        ready.catch((error) => {
+            if (this._configuration === ready) {
+                this._configuration = undefined;
+                this._ble.Obniz.error(error);
+            }
+        });
+    }
+    writeCharacteristicWait(service, characteristic, data) {
+        const value = Array.from(data);
+        this._checkValue(value);
+        const ready = this._configuration;
+        return this._serialize(async () => {
+            await ready;
+            await this._request({
+                peripheral: {
+                    write_characteristic: {
+                        service_uuid: service,
+                        characteristic_uuid: characteristic,
+                        data: value,
+                    },
+                },
+            }, 'write_characteristic_result');
+        });
+    }
+    writeDescriptorWait(service, characteristic, descriptor, data) {
+        const value = Array.from(data);
+        this._checkValue(value);
+        const ready = this._configuration;
+        return this._serialize(async () => {
+            await ready;
+            await this._request({
+                peripheral: {
+                    write_descriptor: {
+                        service_uuid: service,
+                        characteristic_uuid: characteristic,
+                        descriptor_uuid: descriptor,
+                        data: value,
+                    },
+                },
+            }, 'write_descriptor_result');
+        });
+    }
+    readDescriptorWait(service, characteristic, descriptor) {
+        const ready = this._configuration;
+        return this._serialize(async () => {
+            await ready;
+            const result = await this._request({
+                peripheral: {
+                    read_descriptor: {
+                        service_uuid: service,
+                        characteristic_uuid: characteristic,
+                        descriptor_uuid: descriptor,
+                    },
+                },
+            }, 'read_descriptor_result');
+            return Array.from((result === null || result === void 0 ? void 0 : result.data) || []);
+        });
+    }
+    notifyCharacteristic(service, characteristic) {
+        this._ble.Obniz.send({
+            ble: {
+                peripheral: {
+                    notify_characteristic: {
+                        service_uuid: service,
+                        characteristic_uuid: characteristic,
+                    },
+                },
+            },
+        });
+    }
+    _checkUuid(uuid, known) {
+        if (!/^(?:[0-9a-f]{4}|[0-9a-f]{32})$/i.test(uuid) || known.has(uuid)) {
+            throw new Error('Expected a unique 16-bit or 128-bit GATT UUID: ' + uuid);
+        }
+        known.add(uuid);
+    }
+    _checkValue(value) {
+        if (value.length > 512 ||
+            value.some((v) => !Number.isInteger(v) || v < 0 || v > 255)) {
+            throw new RangeError('GATT attribute data must contain at most 512 bytes.');
+        }
+    }
+    _serialize(action) {
+        const generation = this._generation;
+        const result = this._queue.then(() => {
+            if (generation !== this._generation) {
+                throw new ObnizError_1.ObnizOfflineError();
+            }
+            return action();
+        });
+        this._queue = result.then(() => undefined, () => undefined);
+        return result;
+    }
+    _request(command, event) {
+        return new Promise((resolve, reject) => {
+            const finish = (error, result) => {
+                clearTimeout(timeout);
+                this._pending = undefined;
+                if (error)
+                    reject(error);
+                else
+                    resolve(result);
+            };
+            const timeout = setTimeout(() => finish(new ObnizError_1.ObnizBleOperationFailedError(event, 'timeout')), 10000);
+            this._pending = {
+                event,
+                complete: (result) => {
+                    var _a;
+                    const ok = result === 0 || (result === null || result === void 0 ? void 0 : result.result) === 'success';
+                    finish(ok
+                        ? undefined
+                        : new ObnizError_1.ObnizBleOperationFailedError(event, String((_a = result === null || result === void 0 ? void 0 : result.result) !== null && _a !== void 0 ? _a : result)), result);
+                },
+                fail: (error) => finish(error),
+            };
+            try {
+                this._ble.Obniz.send({ ble: command });
+            }
+            catch (error) {
+                finish(error);
+            }
+        });
+    }
+    async setExtendedAdvertisingParametersWait(...args) {
+        throw this._unsupported('extended advertisement');
+    }
+    async setExtendedAdvertisingDataWait(...args) {
+        throw this._unsupported('extended advertisement');
+    }
+    async setExtendedAdvertisingScanResponseDataWait(...args) {
+        throw this._unsupported('extended advertisement');
+    }
+    async startExtendedAdvertisingWait(...args) {
+        throw this._unsupported('extended advertisement');
+    }
+    async stopExtendedAdvertisingWait(...args) {
+        // nothing is advertising.
+    }
+    _unsupported(operation) {
+        return new ObnizError_1.ObnizBleUnsupportedOperationError(operation, this._ble.Obniz.firmware_ver || 'unknown');
+    }
+}
+exports.NimblePeripheralBindings = NimblePeripheralBindings;
+
 
 /***/ }),
 
@@ -18140,19 +20081,24 @@ exports.Storage = void 0;
 const ComponentAbstact_1 = __webpack_require__("./dist/src/obniz/libs/ComponentAbstact.js");
 const semver_1 = __importDefault(__webpack_require__("./node_modules/semver/semver.js"));
 class Storage extends ComponentAbstact_1.ComponentAbstract {
+    constructor(obniz, info) {
+        super(obniz);
+        this._minFirmwareMajor = Number(info && info.min_firmware_major) || 0;
+    }
     schemaBasePath() {
         return 'storage';
     }
     _reset() {
         // What should I do?
     }
-    constructor(obniz, info) {
-        super(obniz);
+    _requireFirmware(major) {
+        major = Math.max(major, this._minFirmwareMajor);
+        if (semver_1.default.major(this.Obniz.firmware_ver) < major) {
+            throw new Error(`Please update obniz firmware >= ${major}.0.0`);
+        }
     }
     save(fileName, data) {
-        if (semver_1.default.major(this.Obniz.firmware_ver) < 4) {
-            throw new Error(`Please update obniz firmware >= 4.0.0`);
-        }
+        this._requireFirmware(4);
         const obj = {
             storage: {
                 save: {
@@ -18164,9 +20110,7 @@ class Storage extends ComponentAbstact_1.ComponentAbstract {
         this.Obniz.send(obj);
     }
     savePluginLua(lua_script) {
-        if (semver_1.default.major(this.Obniz.firmware_ver) < 7) {
-            throw new Error(`Please update obniz firmware >= 7.0.0`);
-        }
+        this._requireFirmware(7);
         let send_data = null;
         if (this.Obniz.isNode && lua_script instanceof Buffer) {
             send_data = [...lua_script];
@@ -18184,6 +20128,7 @@ class Storage extends ComponentAbstact_1.ComponentAbstract {
         this.save('plua', send_data);
     }
     async readWait(fileName) {
+        this._requireFirmware(4);
         const obj = {
             storage: {
                 read: {
@@ -18338,14 +20283,14 @@ module.exports = JSON.parse("{\"rev\":\"2\",\"hw\":\"esp32c6\",\"peripherals\":{
 /***/ "./dist/src/obniz/libs/hw/esp32p.json":
 /***/ (function(module) {
 
-module.exports = JSON.parse("{\"rev\":\"2\",\"hw\":\"esp32w\",\"peripherals\":{\"io\":{\"units\":{\"0\":{},\"2\":{},\"4\":{},\"5\":{},\"9\":{},\"10\":{},\"12\":{},\"13\":{},\"14\":{},\"15\":{},\"18\":{},\"19\":{},\"21\":{},\"22\":{},\"23\":{},\"25\":{},\"26\":{},\"27\":{},\"32\":{},\"33\":{},\"34\":{},\"35\":{},\"36\":{},\"37\":{},\"38\":{},\"39\":{}}},\"ad\":{\"units\":{\"32\":{},\"33\":{},\"34\":{},\"35\":{},\"36\":{},\"37\":{},\"38\":{},\"39\":{}}},\"pwm\":{\"units\":{\"0\":{},\"1\":{},\"2\":{},\"3\":{},\"4\":{},\"5\":{}}},\"uart\":{\"units\":{\"0\":{},\"1\":{}}},\"spi\":{\"units\":{\"0\":{},\"1\":{}}},\"i2c\":{\"units\":{\"0\":{}}}},\"embeds\":{\"ble\":{\"extended\":false}},\"protocol\":{\"tcp\":{\"units\":{\"0\":{},\"1\":{},\"2\":{},\"3\":{},\"4\":{},\"5\":{},\"6\":{},\"7\":{}}}},\"network\":{\"wifi\":{}},\"extraInterface\":{}}");
+module.exports = JSON.parse("{\"rev\":\"2\",\"hw\":\"esp32w\",\"peripherals\":{\"io\":{\"units\":{\"0\":{},\"2\":{},\"4\":{},\"5\":{},\"9\":{},\"10\":{},\"12\":{},\"13\":{},\"14\":{},\"15\":{},\"18\":{},\"19\":{},\"21\":{},\"22\":{},\"23\":{},\"25\":{},\"26\":{},\"27\":{},\"32\":{},\"33\":{},\"34\":{},\"35\":{},\"36\":{},\"37\":{},\"38\":{},\"39\":{}}},\"ad\":{\"units\":{\"32\":{},\"33\":{},\"34\":{},\"35\":{},\"36\":{},\"37\":{},\"38\":{},\"39\":{}}},\"pwm\":{\"units\":{\"0\":{},\"1\":{},\"2\":{},\"3\":{},\"4\":{},\"5\":{}}},\"uart\":{\"units\":{\"0\":{},\"1\":{}}},\"spi\":{\"units\":{\"0\":{},\"1\":{}}},\"i2c\":{\"units\":{\"0\":{}}}},\"embeds\":{\"ble\":{\"extended\":false},\"storage\":{\"min_firmware_major\":8}},\"protocol\":{\"tcp\":{\"units\":{\"0\":{},\"1\":{},\"2\":{},\"3\":{},\"4\":{},\"5\":{},\"6\":{},\"7\":{}}}},\"network\":{\"wifi\":{}},\"extraInterface\":{}}");
 
 /***/ }),
 
 /***/ "./dist/src/obniz/libs/hw/esp32w.json":
 /***/ (function(module) {
 
-module.exports = JSON.parse("{\"rev\":\"2\",\"hw\":\"esp32w\",\"peripherals\":{\"io\":{\"units\":{\"0\":{},\"2\":{},\"4\":{},\"5\":{},\"12\":{},\"13\":{},\"14\":{},\"15\":{},\"16\":{},\"17\":{},\"18\":{},\"19\":{},\"21\":{},\"22\":{},\"23\":{},\"25\":{},\"26\":{},\"27\":{},\"32\":{},\"33\":{},\"34\":{},\"35\":{},\"36\":{},\"37\":{},\"38\":{},\"39\":{}}},\"ad\":{\"units\":{\"32\":{},\"33\":{},\"34\":{},\"35\":{},\"36\":{},\"39\":{}}},\"pwm\":{\"units\":{\"0\":{},\"1\":{},\"2\":{},\"3\":{},\"4\":{},\"5\":{}}},\"uart\":{\"units\":{\"0\":{},\"1\":{}}},\"spi\":{\"units\":{\"0\":{},\"1\":{}}},\"i2c\":{\"units\":{\"0\":{}}}},\"embeds\":{\"ble\":{\"extended\":false}},\"protocol\":{\"tcp\":{\"units\":{\"0\":{},\"1\":{},\"2\":{},\"3\":{},\"4\":{},\"5\":{},\"6\":{},\"7\":{}}}},\"network\":{\"wifi\":{}},\"extraInterface\":{}}");
+module.exports = JSON.parse("{\"rev\":\"2\",\"hw\":\"esp32w\",\"peripherals\":{\"io\":{\"units\":{\"0\":{},\"2\":{},\"4\":{},\"5\":{},\"12\":{},\"13\":{},\"14\":{},\"15\":{},\"16\":{},\"17\":{},\"18\":{},\"19\":{},\"21\":{},\"22\":{},\"23\":{},\"25\":{},\"26\":{},\"27\":{},\"32\":{},\"33\":{},\"34\":{},\"35\":{},\"36\":{},\"37\":{},\"38\":{},\"39\":{}}},\"ad\":{\"units\":{\"32\":{},\"33\":{},\"34\":{},\"35\":{},\"36\":{},\"39\":{}}},\"pwm\":{\"units\":{\"0\":{},\"1\":{},\"2\":{},\"3\":{},\"4\":{},\"5\":{}}},\"uart\":{\"units\":{\"0\":{},\"1\":{}}},\"spi\":{\"units\":{\"0\":{},\"1\":{}}},\"i2c\":{\"units\":{\"0\":{}}}},\"embeds\":{\"ble\":{\"extended\":false},\"storage\":{\"min_firmware_major\":8}},\"protocol\":{\"tcp\":{\"units\":{\"0\":{},\"1\":{},\"2\":{},\"3\":{},\"4\":{},\"5\":{},\"6\":{},\"7\":{}}}},\"network\":{\"wifi\":{}},\"extraInterface\":{}}");
 
 /***/ }),
 
@@ -18767,14 +20712,14 @@ module.exports = JSON.parse("{\"rev\":\"3\",\"hw\":\"m5stickc\",\"peripherals\":
 /***/ "./dist/src/obniz/libs/hw/obnizb1.json":
 /***/ (function(module) {
 
-module.exports = JSON.parse("{\"rev\":\"2\",\"hw\":\"obnizb1\",\"peripherals\":{\"io\":{\"units\":{\"0\":{},\"1\":{},\"2\":{},\"3\":{},\"4\":{},\"5\":{},\"6\":{},\"7\":{},\"8\":{},\"9\":{},\"10\":{},\"11\":{}}},\"ad\":{\"units\":{\"0\":{},\"1\":{},\"2\":{},\"3\":{},\"4\":{},\"5\":{},\"6\":{},\"7\":{},\"8\":{},\"9\":{},\"10\":{},\"11\":{}}},\"pwm\":{\"units\":{\"0\":{},\"1\":{},\"2\":{},\"3\":{},\"4\":{},\"5\":{}}},\"uart\":{\"units\":{\"0\":{},\"1\":{}}},\"spi\":{\"units\":{\"0\":{},\"1\":{}}},\"i2c\":{\"units\":{\"0\":{}}}},\"embeds\":{\"ble\":{\"extended\":false},\"display\":{\"paper_white\":false,\"raw_alternate\":false,\"width\":128,\"height\":64,\"color_depth\":[1]},\"switch\":{}},\"protocol\":{\"tcp\":{\"units\":{\"0\":{},\"1\":{},\"2\":{},\"3\":{},\"4\":{},\"5\":{},\"6\":{},\"7\":{}}}},\"network\":{\"wifi\":{}},\"extraInterface\":{}}");
+module.exports = JSON.parse("{\"rev\":\"2\",\"hw\":\"obnizb1\",\"peripherals\":{\"io\":{\"units\":{\"0\":{},\"1\":{},\"2\":{},\"3\":{},\"4\":{},\"5\":{},\"6\":{},\"7\":{},\"8\":{},\"9\":{},\"10\":{},\"11\":{}}},\"ad\":{\"units\":{\"0\":{},\"1\":{},\"2\":{},\"3\":{},\"4\":{},\"5\":{},\"6\":{},\"7\":{},\"8\":{},\"9\":{},\"10\":{},\"11\":{}}},\"pwm\":{\"units\":{\"0\":{},\"1\":{},\"2\":{},\"3\":{},\"4\":{},\"5\":{}}},\"uart\":{\"units\":{\"0\":{},\"1\":{}}},\"spi\":{\"units\":{\"0\":{},\"1\":{}}},\"i2c\":{\"units\":{\"0\":{}}}},\"embeds\":{\"ble\":{\"extended\":false},\"display\":{\"paper_white\":false,\"raw_alternate\":false,\"width\":128,\"height\":64,\"color_depth\":[1]},\"switch\":{},\"storage\":{\"min_firmware_major\":8}},\"protocol\":{\"tcp\":{\"units\":{\"0\":{},\"1\":{},\"2\":{},\"3\":{},\"4\":{},\"5\":{},\"6\":{},\"7\":{}}}},\"network\":{\"wifi\":{}},\"extraInterface\":{}}");
 
 /***/ }),
 
 /***/ "./dist/src/obniz/libs/hw/obnizb2.json":
 /***/ (function(module) {
 
-module.exports = JSON.parse("{\"rev\":\"2\",\"hw\":\"obnizb2\",\"peripherals\":{\"io\":{\"units\":{\"0\":{},\"1\":{},\"2\":{},\"3\":{},\"4\":{},\"5\":{},\"6\":{},\"7\":{},\"8\":{},\"9\":{},\"10\":{},\"11\":{}}},\"ad\":{\"units\":{\"0\":{},\"1\":{},\"2\":{},\"3\":{},\"4\":{},\"5\":{},\"6\":{},\"7\":{},\"8\":{},\"9\":{},\"10\":{},\"11\":{}}},\"pwm\":{\"units\":{\"0\":{},\"1\":{},\"2\":{},\"3\":{},\"4\":{},\"5\":{}}},\"uart\":{\"units\":{\"0\":{},\"1\":{}}},\"spi\":{\"units\":{\"0\":{},\"1\":{}}},\"i2c\":{\"units\":{\"0\":{}}}},\"embeds\":{\"ble\":{\"extended\":false},\"display\":{\"paper_white\":true,\"raw_alternate\":true,\"width\":128,\"height\":64,\"color_depth\":[1]},\"switch\":{}},\"protocol\":{\"tcp\":{\"units\":{\"0\":{},\"1\":{},\"2\":{},\"3\":{},\"4\":{},\"5\":{},\"6\":{},\"7\":{}}}},\"network\":{\"wifi\":{}},\"extraInterface\":{}}");
+module.exports = JSON.parse("{\"rev\":\"2\",\"hw\":\"obnizb2\",\"peripherals\":{\"io\":{\"units\":{\"0\":{},\"1\":{},\"2\":{},\"3\":{},\"4\":{},\"5\":{},\"6\":{},\"7\":{},\"8\":{},\"9\":{},\"10\":{},\"11\":{}}},\"ad\":{\"units\":{\"0\":{},\"1\":{},\"2\":{},\"3\":{},\"4\":{},\"5\":{},\"6\":{},\"7\":{},\"8\":{},\"9\":{},\"10\":{},\"11\":{}}},\"pwm\":{\"units\":{\"0\":{},\"1\":{},\"2\":{},\"3\":{},\"4\":{},\"5\":{}}},\"uart\":{\"units\":{\"0\":{},\"1\":{}}},\"spi\":{\"units\":{\"0\":{},\"1\":{}}},\"i2c\":{\"units\":{\"0\":{}}}},\"embeds\":{\"ble\":{\"extended\":false},\"display\":{\"paper_white\":true,\"raw_alternate\":true,\"width\":128,\"height\":64,\"color_depth\":[1]},\"switch\":{},\"storage\":{\"min_firmware_major\":8}},\"protocol\":{\"tcp\":{\"units\":{\"0\":{},\"1\":{},\"2\":{},\"3\":{},\"4\":{},\"5\":{},\"6\":{},\"7\":{}}}},\"network\":{\"wifi\":{}},\"extraInterface\":{}}");
 
 /***/ }),
 
@@ -23660,6 +25605,7 @@ exports.WSCommandBle = void 0;
  * @ignore
  */
 const jsonBinaryConverter_1 = __webpack_require__("./dist/src/obniz/libs/wscommand/jsonBinaryConverter.js");
+const bleHelper_1 = __webpack_require__("./dist/src/obniz/libs/embeds/bleHci/bleHelper.js");
 const WSCommandAbstract_1 = __webpack_require__("./dist/src/obniz/libs/wscommand/WSCommandAbstract.js");
 const WSCommandBleHci_1 = __webpack_require__("./dist/src/obniz/libs/wscommand/WSCommandBleHci.js");
 class WSCommandBle extends WSCommandAbstract_1.WSCommandAbstract {
@@ -23708,6 +25654,16 @@ class WSCommandBle extends WSCommandAbstract_1.WSCommandAbstract {
         this._CommandSecuritySetKeyMaxSize = 38;
         this._CommandSecuritySetIOCapability = 39;
         this._CommandSecurityClearBondingDevices = 40;
+        // obnizOS >= 8.0.0 (NimBLE) central security
+        this._CommandPairing = 46;
+        this._CommandPasskey = 47;
+        this._CommandBondGet = 48;
+        this._CommandBondSet = 49;
+        this._CommandBondDelete = 50;
+        /** An extended advertisement follows this many bytes. Its 10th byte tells it apart. */
+        this._ScanResultExtendedHeaderLength = 18;
+        /** Legacy scan results are always this long. Shorter ones are the compact form. */
+        this._ScanResultLegacyLength = 86;
         this._CommandScanResultsDevice = {
             breder: 0x01,
             ble: 0x02,
@@ -23735,6 +25691,7 @@ class WSCommandBle extends WSCommandAbstract_1.WSCommandAbstract {
             scannable_advertising: 0x02 /* !< Scannable undirected advertising (ADV_SCAN_IND) */,
             non_connectable_advertising: 0x03 /* !< Non connectable undirected advertising (ADV_NONCONN_IND) */,
             scan_response: 0x04 /* !< Scan Response (SCAN_RSP) */,
+            extended_advertising: 0x05 /* !< Extended advertisement or its scan response (obnizOS >= 8.0.0) */,
         };
         this._CommandCharacteristicsProperties = {
             broadcast: 0x01,
@@ -23779,6 +25736,17 @@ class WSCommandBle extends WSCommandAbstract_1.WSCommandAbstract {
         funcList[this._CommandDescriptors] = this.notifyFromBinaryDescriptors.bind(this);
         funcList[this._CommandWriteDescriptor] = this.notifyFromBinaryWriteDescriptor.bind(this);
         funcList[this._CommandReadDescriptor] = this.notifyFromBinaryReadDescriptor.bind(this);
+        for (const [command, event] of [
+            [this._CommandStartAdv, 'advertisement_start_result'],
+            [this._CommandStopAdv, 'advertisement_stop_result'],
+            [this._CommandServerStartPeripheral, 'set_services_result'],
+        ]) {
+            funcList[command] = (obj, payload) => {
+                if ((payload === null || payload === void 0 ? void 0 : payload.length) === 1) {
+                    this._addRowForPath(obj, 'ble.peripheral.' + event, payload[0]);
+                }
+            };
+        }
         funcList[this._CommandServerNotifyConnect] = this.notifyFromBinaryServerConnectionState.bind(this);
         funcList[this._CommandServerReadCharavteristicValue] = this.notifyFromBinaryServerReadCharavteristicValue.bind(this);
         funcList[this._CommandServerWriteCharavteristicValue] = this.notifyFromBinaryServerWriteCharavteristicValue.bind(this);
@@ -23788,17 +25756,51 @@ class WSCommandBle extends WSCommandAbstract_1.WSCommandAbstract {
         funcList[this._CommandServerWriteDescriptorValue] = this.notifyFromBinaryServerWriteDescriptorValue.bind(this);
         funcList[this._CommandServerNotifyReadDescriptorValue] = this.notifyFromBinaryServerNotifyReadDescriptorValue.bind(this);
         funcList[this._CommandServerNotifyWriteDescriptorValue] = this.notifyFromBinaryServerNotifyWriteDescriptorValue.bind(this);
+        funcList[this._CommandPairing] = this.notifyFromBinaryPairing.bind(this);
+        funcList[this._CommandPasskey] = this.notifyFromBinaryPasskey.bind(this);
+        funcList[this._CommandBondGet] = this.notifyFromBinaryBondGet.bind(this);
+        funcList[this._CommandBondSet] = (obj, payload) => this.notifyFromBinaryBondStatus(obj, payload, 'set_bond_result');
+        funcList[this._CommandBondDelete] = (obj, payload) => this.notifyFromBinaryBondStatus(obj, payload, 'delete_bond_result');
         funcList[this.COMMAND_FUNC_ID_ERROR] = this.notifyFromBinaryError.bind(this);
         Object.assign(funcList, this.hciCommand.notifyFunctionList());
         this._funcList = funcList;
     }
     /* CENTRAL   */
     centralScanStart(params) {
-        const schema = [
-            { path: 'scan.duration', length: 4, type: 'int', default: 30 },
-        ];
-        const buf = jsonBinaryConverter_1.JsonBinaryConverter.createSendBuffer(schema, params);
-        this.sendCommand(this._CommandStartScan, buf);
+        const scan = params.scan;
+        const duration = scan.duration === undefined ? 30 : scan.duration;
+        const packet = jsonBinaryConverter_1.JsonBinaryConverter.intToBinary(duration);
+        // obnizOS >= 8.0.0 (NimBLE): options and device filters follow the scan mode.
+        const withOptions = scan.duplicate !== undefined ||
+            scan.compact !== undefined ||
+            scan.extended !== undefined ||
+            scan.phy_1m !== undefined ||
+            scan.phy_coded !== undefined ||
+            scan.filters !== undefined;
+        if (scan.active !== undefined || withOptions) {
+            packet.push(scan.active === false ? 0 : 1);
+        }
+        if (withOptions) {
+            // bit2: extended advertisements too, received on LE 1M and LE Coded
+            // unless bit3 (not on LE 1M) or bit4 (not on LE Coded) is set.
+            packet.push((scan.duplicate ? 0x01 : 0) |
+                (scan.compact ? 0x02 : 0) |
+                (scan.extended ? 0x04 : 0) |
+                (scan.phy_1m === false ? 0x08 : 0) |
+                (scan.phy_coded === false ? 0x10 : 0));
+        }
+        if (scan.filters !== undefined) {
+            packet.push(scan.filters.length);
+            for (const filter of scan.filters) {
+                const bytes = filter.address !== undefined
+                    ? jsonBinaryConverter_1.JsonBinaryConverter.hexToBinary(filter.address, {
+                        endianness: 'little',
+                    })
+                    : filter.data;
+                packet.push(filter.address !== undefined ? 0 : 1, bytes.length, ...bytes);
+            }
+        }
+        this.sendCommand(this._CommandStartScan, Uint8Array.from(packet));
     }
     centralScanStop(params) {
         this.sendCommand(this._CommandStopScan, null);
@@ -23814,8 +25816,82 @@ class WSCommandBle extends WSCommandAbstract_1.WSCommandAbstract {
             },
             { path: null, length: 1, type: 'char', default: false }, // const val
         ];
-        const buf = jsonBinaryConverter_1.JsonBinaryConverter.createSendBuffer(schema, params);
+        const { address_type, mtu_exchange, passkey_input, phy_coded, phy_1m, } = params.connect;
+        const withOptions = mtu_exchange !== undefined ||
+            passkey_input !== undefined ||
+            phy_coded !== undefined ||
+            phy_1m !== undefined;
+        // Keep address-only requests at seven bytes. NimBLE always supplies
+        // address_type, even on firmware that does not support options.
+        if (address_type !== undefined || withOptions) {
+            schema.push({
+                path: 'connect.address_type',
+                length: 1,
+                type: 'enum',
+                enum: this._CommandScanResultsDeviceAddress,
+                default: 'public',
+            });
+        }
+        let buf = jsonBinaryConverter_1.JsonBinaryConverter.createSendBuffer(schema, params);
+        if (withOptions) {
+            // options: bit0 = do not exchange the ATT MTU,
+            //          bit1 = a passkey can be entered for this peer,
+            //          bit2 = the peer may advertise on LE Coded,
+            //          bit3 = the peer does not advertise on LE 1M
+            buf = Uint8Array.from([
+                ...buf,
+                (mtu_exchange === false ? 0x01 : 0) |
+                    (passkey_input ? 0x02 : 0) |
+                    (phy_coded ? 0x04 : 0) |
+                    (phy_1m === false ? 0x08 : 0),
+            ]);
+        }
         this.sendCommand(this._CommandConnect, buf);
+    }
+    /* CENTRAL SECURITY (obnizOS >= 8.0.0) */
+    _addressBytes(address) {
+        return jsonBinaryConverter_1.JsonBinaryConverter.hexToBinary(address, { endianness: 'little' });
+    }
+    _bondAddress(bond) {
+        return [
+            ...this._addressBytes(bond.address),
+            bond.address_type === 'random' ? 1 : 0,
+        ];
+    }
+    centralPairing(params) {
+        const pairing = params.pairing;
+        this.sendCommand(this._CommandPairing, Uint8Array.from([
+            ...this._addressBytes(pairing.address),
+            pairing.io_capability === 'keyboard' ? 1 : 0,
+        ]));
+    }
+    centralPasskey(params) {
+        const value = params.passkey.passkey;
+        this.sendCommand(this._CommandPasskey, Uint8Array.from([
+            ...this._addressBytes(params.passkey.address),
+            value & 0xff,
+            (value >> 8) & 0xff,
+            (value >> 16) & 0xff,
+            (value >> 24) & 0xff,
+        ]));
+    }
+    centralBondGet(params) {
+        this.sendCommand(this._CommandBondGet, Uint8Array.from(this._bondAddress(params.get_bond)));
+    }
+    centralBondSet(params) {
+        const bond = params.set_bond;
+        this.sendCommand(this._CommandBondSet, Uint8Array.from([
+            ...this._bondAddress(bond),
+            bond.key_size === undefined ? 16 : bond.key_size,
+            (bond.authenticated ? 0x01 : 0) | (bond.secure_connection ? 0x02 : 0),
+            (bond.ediv || 0) & 0xff,
+            ((bond.ediv || 0) >> 8) & 0xff,
+            ...(bond.rand || [0, 0, 0, 0, 0, 0, 0, 0]),
+            ...bond.ltk,
+        ]));
+    }
+    centralBondDelete(params) {
+        this.sendCommand(this._CommandBondDelete, Uint8Array.from(this._bondAddress(params.delete_bond)));
     }
     centralDisconnect(params) {
         const schema = [
@@ -24074,6 +26150,61 @@ class WSCommandBle extends WSCommandAbstract_1.WSCommandAbstract {
     }
     peripheralAdvertisementStop(params) {
         this.sendCommand(this._CommandStopAdv, null);
+    }
+    setServices(params) {
+        const services = params.set_services;
+        // Descriptors are sent only when there are any: obnizOS 8.0.0-beta.7 and
+        // earlier know the table without them.
+        const withDescriptors = services.some((service) => (service.characteristics || []).some((characteristic) => { var _a; return (_a = characteristic.descriptors) === null || _a === void 0 ? void 0 : _a.length; }));
+        const descriptorPermissions = {
+            read: 0x01,
+            read_encrypted: 0x02,
+            read_encrypted_mitm: 0x04,
+            write: 0x10,
+            write_encrypted: 0x20,
+            write_encrypted_mitm: 0x40,
+        };
+        let descriptorCount = 0;
+        const packet = [services.length | (withDescriptors ? 0x80 : 0)];
+        for (const service of services) {
+            const characteristics = service.characteristics || [];
+            packet.push(...jsonBinaryConverter_1.JsonBinaryConverter.uuidToBinary(service.uuid), characteristics.length);
+            for (const characteristic of characteristics) {
+                const properties = characteristic.properties || ['read', 'write'];
+                const permissions = (0, bleHelper_1.gattPermissionBits)(properties, characteristic.permissions);
+                const flags = properties.reduce((mask, name) => mask |
+                    (this._CommandCharacteristicsProperties[name] || 0), 0);
+                const value = characteristic.data || [];
+                packet.push(...jsonBinaryConverter_1.JsonBinaryConverter.uuidToBinary(characteristic.uuid), permissions, 0, flags, value.length & 0xff, value.length >> 8, ...value);
+                if (!withDescriptors) {
+                    continue;
+                }
+                const descriptors = characteristic.descriptors || [];
+                descriptorCount += descriptors.length;
+                if (descriptorCount > 16) {
+                    throw new Error('The GATT server supports up to 16 descriptors.');
+                }
+                packet.push(descriptors.length);
+                for (const descriptor of descriptors) {
+                    const short = String(descriptor.uuid)
+                        .toLowerCase()
+                        .replace(/[^0-9a-f]/g, '')
+                        .replace(/^0000([0-9a-f]{4})00001000800000805f9b34fb$/, '$1');
+                    if (short === '2902') {
+                        throw new Error('The 2902 descriptor is added by obnizOS for notify and indicate.');
+                    }
+                    const access = (descriptor.permissions || ['read', 'write']).reduce((mask, name) => {
+                        if (descriptorPermissions[name] === undefined) {
+                            throw new Error(`GATT descriptor permission ${name} is unsupported.`);
+                        }
+                        return mask | descriptorPermissions[name];
+                    }, 0);
+                    const data = descriptor.data || [];
+                    packet.push(...jsonBinaryConverter_1.JsonBinaryConverter.uuidToBinary(descriptor.uuid), access, data.length & 0xff, data.length >> 8, ...data);
+                }
+            }
+        }
+        this.sendCommand(this._CommandServerStartPeripheral, Uint8Array.from(packet));
     }
     peripheralServiceStart(params) {
         const val = params.peripheral;
@@ -24379,6 +26510,18 @@ class WSCommandBle extends WSCommandAbstract_1.WSCommandAbstract {
         }
         const schemaData = [
             {
+                uri: '/request/ble/peripheral/set_services',
+                onValid: this.setServices,
+            },
+            {
+                uri: '/request/ble/initialize',
+                onValid: () => this.sendCommand(41, null),
+            },
+            {
+                uri: '/request/ble/deinitialize',
+                onValid: () => this.sendCommand(42, null),
+            },
+            {
                 uri: '/request/ble/central/scan_start',
                 onValid: this.centralScanStart,
             },
@@ -24423,6 +26566,14 @@ class WSCommandBle extends WSCommandAbstract_1.WSCommandAbstract {
             {
                 uri: '/request/ble/central/descriptor_write',
                 onValid: this.centralDescriptorWrite,
+            },
+            { uri: '/request/ble/central/pairing', onValid: this.centralPairing },
+            { uri: '/request/ble/central/passkey', onValid: this.centralPasskey },
+            { uri: '/request/ble/central/bond_get', onValid: this.centralBondGet },
+            { uri: '/request/ble/central/bond_set', onValid: this.centralBondSet },
+            {
+                uri: '/request/ble/central/bond_delete',
+                onValid: this.centralBondDelete,
             },
             {
                 uri: '/request/ble/peripheral/advertisement_start',
@@ -24502,6 +26653,64 @@ class WSCommandBle extends WSCommandAbstract_1.WSCommandAbstract {
         }
     }
     notifyFromBinaryScanResponse(objToSend, payload) {
+        var _a, _b;
+        if (payload.byteLength >= this._ScanResultExtendedHeaderLength &&
+            payload[0] === this._CommandScanResultsEvet.discovery_result &&
+            payload[9] === this._CommandScanResultsBleEvent.extended_advertising) {
+            // extended advertisement (obnizOS >= 8.0.0, asked for with scan.extended)
+            const header = this._ScanResultExtendedHeaderLength;
+            const length = payload[16] | (payload[17] << 8);
+            const data = Array.from(payload.slice(header, header + length));
+            const properties = payload[11];
+            const isScanResponse = (properties & 0x08) !== 0;
+            const phys = ['none', '1m', '2m', 'coded'];
+            const txPower = (payload[15] << 24) >> 24;
+            this._addRowForPath(objToSend, 'ble.scan_result', {
+                address: jsonBinaryConverter_1.JsonBinaryConverter.hexFromBinary(payload.slice(1, 7), {
+                    endianness: 'little',
+                }),
+                device_type: jsonBinaryConverter_1.JsonBinaryConverter.keyForVal(this._CommandScanResultsDevice, payload[7]),
+                address_type: jsonBinaryConverter_1.JsonBinaryConverter.keyForVal(this._CommandScanResultsDeviceAddress, payload[8]),
+                ble_event_type: 'extended_advertising',
+                rssi: (payload[10] << 24) >> 24,
+                adv_data: isScanResponse ? [] : data,
+                flag: 0,
+                scan_resp: isScanResponse ? data : [],
+                extended: {
+                    connectable: (properties & 0x01) !== 0,
+                    scannable: (properties & 0x02) !== 0,
+                    directed: (properties & 0x04) !== 0,
+                    scan_response: isScanResponse,
+                    primary_phy: (_a = phys[payload[12]]) !== null && _a !== void 0 ? _a : 'none',
+                    secondary_phy: (_b = phys[payload[13]]) !== null && _b !== void 0 ? _b : 'none',
+                    sid: payload[14] === 0xff ? null : payload[14],
+                    tx_power: txPower === 127 ? null : txPower,
+                },
+            });
+            return;
+        }
+        if (payload.byteLength >= 12 &&
+            payload.byteLength < this._ScanResultLegacyLength) {
+            // compact form (obnizOS >= 8.0.0, asked for with scan.compact)
+            if (payload[0] !== this._CommandScanResultsEvet.discovery_result) {
+                return;
+            }
+            const data = Array.from(payload.slice(12, 12 + Math.min(payload[11], 31)));
+            const isScanResponse = payload[9] === this._CommandScanResultsBleEvent.scan_response;
+            this._addRowForPath(objToSend, 'ble.scan_result', {
+                address: jsonBinaryConverter_1.JsonBinaryConverter.hexFromBinary(payload.slice(1, 7), {
+                    endianness: 'little',
+                }),
+                device_type: jsonBinaryConverter_1.JsonBinaryConverter.keyForVal(this._CommandScanResultsDevice, payload[7]),
+                address_type: jsonBinaryConverter_1.JsonBinaryConverter.keyForVal(this._CommandScanResultsDeviceAddress, payload[8]),
+                ble_event_type: jsonBinaryConverter_1.JsonBinaryConverter.keyForVal(this._CommandScanResultsBleEvent, payload[9]),
+                rssi: (payload[10] << 24) >> 24,
+                adv_data: isScanResponse ? [] : data,
+                flag: 0,
+                scan_resp: isScanResponse ? data : [],
+            });
+            return;
+        }
         if (payload.byteLength > 1) {
             const schema = [
                 {
@@ -24537,23 +26746,32 @@ class WSCommandBle extends WSCommandAbstract_1.WSCommandAbstract {
                 { name: 'scan_response_length', type: 'number', length: 1 },
             ];
             const results = jsonBinaryConverter_1.JsonBinaryConverter.convertFromBinaryToJson(schema, payload);
+            if (results.rssi < -128 || results.rssi > 127) {
+                // obnizOS 8.0.0 beta sends rssi as little endian int32.
+                const raw = payload.slice(10, 14);
+                results.rssi =
+                    (raw[0] | (raw[1] << 8) | (raw[2] << 16) | (raw[3] << 24)) >> 0;
+            }
             results.scan_resp = results.adv_data.slice(results.advertise_length, results.advertise_length + results.scan_response_length);
             results.adv_data = results.adv_data.slice(0, results.advertise_length);
             delete results.num_response;
             delete results.advertise_length;
             delete results.scan_response_length;
             delete results.advertise_data;
-            if (results.event_type === 'inquiry_result') {
+            if (results.event_type === 'inquiry_result' ||
+                // obnizOS 8.0.0 beta (NimBLE) reports results as discovery_result
+                results.event_type === 'discovery_result') {
                 delete results.event_type;
                 this._addRowForPath(objToSend, 'ble.scan_result', results);
             }
-            else if (results.event_type === 'inquiry_complete') {
+            else if (results.event_type === 'inquiry_complete' ||
+                results.event_type === 'discovery_cmoplete') {
                 this._addRowForPath(objToSend, 'ble.scan_result_finish', true);
             }
         }
     }
     notifyFromBinaryConnect(objToSend, payload) {
-        if (payload.length === 7) {
+        if (payload.length === 7 || payload.length === 9) {
             const schema = [
                 { name: 'address', type: 'hex', length: 6, endianness: 'little' },
                 {
@@ -24563,9 +26781,74 @@ class WSCommandBle extends WSCommandAbstract_1.WSCommandAbstract {
                     enum: { connected: 0, disconnected: 1 },
                 },
             ];
-            const results = jsonBinaryConverter_1.JsonBinaryConverter.convertFromBinaryToJson(schema, payload);
+            const results = jsonBinaryConverter_1.JsonBinaryConverter.convertFromBinaryToJson(schema, payload.slice(0, 7));
+            if (payload.length === 9 && results.status === 'connected') {
+                // ATT MTU after the exchange (obnizOS >= 8.0.0)
+                results.mtu = payload[7] | (payload[8] << 8);
+            }
             this._addRowForPath(objToSend, 'ble.status_update', results);
         }
+    }
+    _addressFromBinary(payload) {
+        return jsonBinaryConverter_1.JsonBinaryConverter.hexFromBinary(payload.slice(0, 6), {
+            endianness: 'little',
+        });
+    }
+    notifyFromBinaryPairing(objToSend, payload) {
+        if (!payload || payload.length < 7) {
+            return;
+        }
+        const flags = payload.length > 7 ? payload[7] : 0;
+        this._addRowForPath(objToSend, 'ble.pairing_result', {
+            address: this._addressFromBinary(payload),
+            result: payload[6] === 0 ? 'success' : 'failed',
+            status: payload[6],
+            encrypted: !!(flags & 0x01),
+            authenticated: !!(flags & 0x02),
+            bonded: !!(flags & 0x04),
+            key_size: payload.length > 8 ? payload[8] : 0,
+        });
+    }
+    notifyFromBinaryPasskey(objToSend, payload) {
+        if (!payload || payload.length < 7) {
+            return;
+        }
+        this._addRowForPath(objToSend, 'ble.passkey_request', {
+            address: this._addressFromBinary(payload),
+            action: payload[6] === 1 ? 'input' : 'unknown',
+        });
+    }
+    notifyFromBinaryBondGet(objToSend, payload) {
+        if (!payload || payload.length < 7) {
+            return;
+        }
+        const results = {
+            address: this._addressFromBinary(payload),
+            result: payload[6] === 0 ? 'success' : 'failed',
+            status: payload[6],
+        };
+        if (payload[6] === 0 && payload.length >= 35) {
+            results.key_size = payload[7];
+            results.authenticated = !!(payload[8] & 0x01);
+            results.secure_connection = !!(payload[8] & 0x02);
+            results.ediv = payload[9] | (payload[10] << 8);
+            results.rand = Array.from(payload.slice(11, 19));
+            results.ltk = Array.from(payload.slice(19, 35));
+        }
+        else if (payload[6] === 0) {
+            results.result = 'failed';
+        }
+        this._addRowForPath(objToSend, 'ble.get_bond_result', results);
+    }
+    notifyFromBinaryBondStatus(objToSend, payload, event) {
+        if (!payload || payload.length < 7) {
+            return;
+        }
+        this._addRowForPath(objToSend, 'ble.' + event, {
+            address: this._addressFromBinary(payload),
+            result: payload[6] === 0 ? 'success' : 'failed',
+            status: payload[6],
+        });
     }
     notifyFromBinaryServices(objToSend, payload) {
         const schema = [
@@ -24806,6 +27089,45 @@ class WSCommandBle extends WSCommandAbstract_1.WSCommandAbstract {
         this._addRowForPath(objToSend, 'ble.peripheral.notify_write_descriptor', results);
     }
     notifyFromBinaryError(objToSend, payload) {
+        if (payload && payload.length === 3) {
+            // generic wscommand error. obnizOS >= 8.0.0 (NimBLE) reports command rejection with this.
+            const funcNames = {
+                4: 'scan start',
+                5: 'scan stop',
+                7: 'connect/disconnect',
+                8: 'get services',
+                9: 'get characteristics',
+                10: 'write characteristic',
+                11: 'read characteristic',
+                12: 'register notify',
+                13: 'unregister notify',
+                14: 'get descriptors',
+                15: 'write descriptor',
+                16: 'read descriptor',
+                20: 'set services',
+                25: 'write local characteristic',
+                26: 'read local characteristic',
+                29: 'write local descriptor',
+                30: 'read local descriptor',
+                41: 'BLE initialize',
+                42: 'BLE deinitialize',
+                43: 'hci write',
+                45: 'hci advertisement filter',
+                46: 'pairing',
+                47: 'passkey',
+                48: 'get bond',
+                49: 'set bond',
+                50: 'delete bond',
+            };
+            const functionCode = payload[2];
+            this.envelopError(objToSend, 'ble', {
+                module_error_code: payload[0],
+                error_code: payload[1],
+                function_code: functionCode,
+                message: `obnizOS rejected ble command(${funcNames[functionCode] || `func=${functionCode}`}) error=${payload[1]}`,
+            });
+            return;
+        }
         const schema = [
             { name: 'module_error_code', type: 'char', length: 1 },
             { name: 'error_code', type: 'char', length: 1 },
@@ -26120,11 +28442,15 @@ class WSCommandManager {
             }
         };
         this.events.on('binaryGenerated', append);
-        for (const [name, wscommand] of Object.entries(this.commands)) {
-            wscommand.parseFromJson(json);
+        try {
+            for (const wscommand of Object.values(this.commands)) {
+                wscommand.parseFromJson(json);
+            }
+            return ret;
         }
-        this.events.off('binaryGenerated', append);
-        return ret;
+        finally {
+            this.events.off('binaryGenerated', append);
+        }
     }
     binary2frame(data) {
         const payloads = [];
@@ -27784,11 +30110,18 @@ class JsonBinaryConverter {
         return str;
     }
     static uuidFromBinary(data) {
-        const len = data[0] * 16 + data[1];
+        let len = data[0] * 256 + data[1];
+        if (len > 16 &&
+            data[1] === 0 &&
+            (data[0] === 2 || data[0] === 4 || data[0] === 16)) {
+            // length was written as little endian (obnizOS 8.0.0 beta).
+            len = data[0];
+        }
         if (len === 0) {
             return null;
         }
         const uuidData = data.slice(2);
+        len = Math.min(len, uuidData.length);
         let str = '';
         for (let i = 0; i < len; i++) {
             str = ('00' + uuidData[i].toString(16)).slice(-2) + str;
@@ -28062,7 +30395,12 @@ var map = {
 	"./Ble/iBS02M2/index.js": "./dist/src/parts/Ble/iBS02M2/index.js",
 	"./Ble/iBS02PIR/index.js": "./dist/src/parts/Ble/iBS02PIR/index.js",
 	"./Ble/iBS03/index.js": "./dist/src/parts/Ble/iBS03/index.js",
+	"./Ble/iBS03ADA/index.js": "./dist/src/parts/Ble/iBS03ADA/index.js",
+	"./Ble/iBS03ADD/index.js": "./dist/src/parts/Ble/iBS03ADD/index.js",
+	"./Ble/iBS03ADV/index.js": "./dist/src/parts/Ble/iBS03ADV/index.js",
+	"./Ble/iBS03F/index.js": "./dist/src/parts/Ble/iBS03F/index.js",
 	"./Ble/iBS03G/index.js": "./dist/src/parts/Ble/iBS03G/index.js",
+	"./Ble/iBS03H/index.js": "./dist/src/parts/Ble/iBS03H/index.js",
 	"./Ble/iBS03R/index.js": "./dist/src/parts/Ble/iBS03R/index.js",
 	"./Ble/iBS03T/index.js": "./dist/src/parts/Ble/iBS03T/index.js",
 	"./Ble/iBS03TP/index.js": "./dist/src/parts/Ble/iBS03TP/index.js",
@@ -28071,6 +30409,19 @@ var map = {
 	"./Ble/iBS04i/index.js": "./dist/src/parts/Ble/iBS04i/index.js",
 	"./Ble/iBS05G/index.js": "./dist/src/parts/Ble/iBS05G/index.js",
 	"./Ble/iBS05H/index.js": "./dist/src/parts/Ble/iBS05H/index.js",
+	"./Ble/iBS05T/index.js": "./dist/src/parts/Ble/iBS05T/index.js",
+	"./Ble/iBS08ADA/index.js": "./dist/src/parts/Ble/iBS08ADA/index.js",
+	"./Ble/iBS08ADD/index.js": "./dist/src/parts/Ble/iBS08ADD/index.js",
+	"./Ble/iBS08ADV/index.js": "./dist/src/parts/Ble/iBS08ADV/index.js",
+	"./Ble/iBS08F/index.js": "./dist/src/parts/Ble/iBS08F/index.js",
+	"./Ble/iBS08P/index.js": "./dist/src/parts/Ble/iBS08P/index.js",
+	"./Ble/iBS08Q/index.js": "./dist/src/parts/Ble/iBS08Q/index.js",
+	"./Ble/iBS08T/index.js": "./dist/src/parts/Ble/iBS08T/index.js",
+	"./Ble/iBS08TP/index.js": "./dist/src/parts/Ble/iBS08TP/index.js",
+	"./Ble/iBS09/index.js": "./dist/src/parts/Ble/iBS09/index.js",
+	"./Ble/iBS09IR/index.js": "./dist/src/parts/Ble/iBS09IR/index.js",
+	"./Ble/iBS09PIR/index.js": "./dist/src/parts/Ble/iBS09PIR/index.js",
+	"./Ble/iBS09R/index.js": "./dist/src/parts/Ble/iBS09R/index.js",
 	"./Ble/iBeacon/index.js": "./dist/src/parts/Ble/iBeacon/index.js",
 	"./Ble/linking/index.js": "./dist/src/parts/Ble/linking/index.js",
 	"./Ble/linking/modules/advertising.js": "./dist/src/parts/Ble/linking/modules/advertising.js",
@@ -38646,6 +40997,110 @@ iBS03.BeaconDataStruct = Object.assign({ battery: iBS_1.BaseiBS.Config.battery, 
 
 /***/ }),
 
+/***/ "./dist/src/parts/Ble/iBS03ADA/index.js":
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+/**
+ * @packageDocumentation
+ * @module Parts.ZDV
+ */
+/* eslint rulesdir/non-ascii: 0 */
+Object.defineProperty(exports, "__esModule", { value: true });
+const iBS_1 = __webpack_require__("./dist/src/parts/Ble/utils/abstracts/iBS.js");
+/** iBS03ADA management class iBS03ADAを管理するクラス */
+class iBS03ADA extends iBS_1.BaseiBS {
+    constructor() {
+        super(...arguments);
+        this.staticClass = iBS03ADA;
+    }
+}
+exports.default = iBS03ADA;
+iBS03ADA.PartsName = 'iBS03ADA';
+iBS03ADA.BeaconDataStruct = Object.assign({ battery: iBS_1.BaseiBS.Config.battery, current: iBS_1.BaseiBS01.Config.current }, iBS_1.BaseiBS.getUniqueData(3, 0x26));
+
+
+/***/ }),
+
+/***/ "./dist/src/parts/Ble/iBS03ADD/index.js":
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+/**
+ * @packageDocumentation
+ * @module Parts.ZDV
+ */
+/* eslint rulesdir/non-ascii: 0 */
+Object.defineProperty(exports, "__esModule", { value: true });
+const iBS_1 = __webpack_require__("./dist/src/parts/Ble/utils/abstracts/iBS.js");
+/** iBS03ADD management class iBS03ADDを管理するクラス */
+class iBS03ADD extends iBS_1.BaseiBS {
+    constructor() {
+        super(...arguments);
+        this.staticClass = iBS03ADD;
+    }
+}
+exports.default = iBS03ADD;
+iBS03ADD.PartsName = 'iBS03ADD';
+iBS03ADD.BeaconDataStruct = Object.assign({ battery: iBS_1.BaseiBS.Config.battery, event: iBS_1.BaseiBS01.Config.triggered, event_count: iBS_1.BaseiBS01.Config.triggered_count }, iBS_1.BaseiBS.getUniqueData(3, 0x25));
+
+
+/***/ }),
+
+/***/ "./dist/src/parts/Ble/iBS03ADV/index.js":
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+/**
+ * @packageDocumentation
+ * @module Parts.ZDV
+ */
+/* eslint rulesdir/non-ascii: 0 */
+Object.defineProperty(exports, "__esModule", { value: true });
+const iBS_1 = __webpack_require__("./dist/src/parts/Ble/utils/abstracts/iBS.js");
+/** iBS03ADV management class iBS03ADVを管理するクラス */
+class iBS03ADV extends iBS_1.BaseiBS {
+    constructor() {
+        super(...arguments);
+        this.staticClass = iBS03ADV;
+    }
+}
+exports.default = iBS03ADV;
+iBS03ADV.PartsName = 'iBS03ADV';
+iBS03ADV.BeaconDataStruct = Object.assign({ battery: iBS_1.BaseiBS.Config.battery, voltage: iBS_1.BaseiBS01.Config.voltage }, iBS_1.BaseiBS.getUniqueData(3, 0x24));
+
+
+/***/ }),
+
+/***/ "./dist/src/parts/Ble/iBS03F/index.js":
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+/**
+ * @packageDocumentation
+ * @module Parts.iBS03F
+ */
+/* eslint rulesdir/non-ascii: 0 */
+Object.defineProperty(exports, "__esModule", { value: true });
+const iBS_1 = __webpack_require__("./dist/src/parts/Ble/utils/abstracts/iBS.js");
+/** iBS03F management class iBS03Fを管理するクラス */
+class iBS03F extends iBS_1.BaseiBS {
+    constructor() {
+        super(...arguments);
+        this.staticClass = iBS03F;
+    }
+}
+exports.default = iBS03F;
+iBS03F.PartsName = 'iBS03F';
+iBS03F.BeaconDataStruct = Object.assign({ battery: iBS_1.BaseiBS.Config.battery, flood: iBS_1.BaseiBS.Config.flood, triggered_count: iBS_1.BaseiBS.Config.triggered_count }, iBS_1.BaseiBS.getUniqueData(3, 0x1b));
+
+
+/***/ }),
+
 /***/ "./dist/src/parts/Ble/iBS03G/index.js":
 /***/ (function(module, exports, __webpack_require__) {
 
@@ -38668,6 +41123,35 @@ class iBS03G extends iBS_1.BaseiBS {
 exports.default = iBS03G;
 iBS03G.PartsName = 'iBS03G';
 iBS03G.BeaconDataStruct = Object.assign({ battery: iBS_1.BaseiBS.Config.battery, button: iBS_1.BaseiBS.Config.button, moving: iBS_1.BaseiBS.Config.moving, fall: iBS_1.BaseiBS.Config.fall }, iBS_1.BaseiBS.getUniqueData(3, 0x16));
+
+
+/***/ }),
+
+/***/ "./dist/src/parts/Ble/iBS03H/index.js":
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+/**
+ * @packageDocumentation
+ * @module Parts.iBS03H
+ */
+/* eslint rulesdir/non-ascii: 0 */
+Object.defineProperty(exports, "__esModule", { value: true });
+const iBS_1 = __webpack_require__("./dist/src/parts/Ble/utils/abstracts/iBS.js");
+/** iBS03H management class iBS03Hを管理するクラス */
+class iBS03H extends iBS_1.BaseiBS {
+    constructor() {
+        super(...arguments);
+        this.staticClass = iBS03H;
+    }
+}
+exports.default = iBS03H;
+iBS03H.PartsName = 'iBS03H';
+// The same advertisement also matches iBS03, which exposes the motion bit.
+// Keep iBS03 for automatic detection and allow explicit use of iBS03H.
+iBS03H.AutoDetect = false;
+iBS03H.BeaconDataStruct = Object.assign({ battery: iBS_1.BaseiBS.Config.battery, button: iBS_1.BaseiBS01.Config.button, hall_sensor: iBS_1.BaseiBS.Config.event }, iBS_1.BaseiBS.getUniqueData(3, 0x10));
 
 
 /***/ }),
@@ -38964,6 +41448,349 @@ exports.default = iBS05H;
 iBS05H.PartsName = 'iBS05H';
 iBS05H.CompanyID = [0x2c, 0x08];
 iBS05H.BeaconDataStruct = Object.assign({ battery: iBS_1.BaseiBS.Config.battery, hall_sensor: iBS_1.BaseiBS.Config.event, count: iBS_1.BaseiBS.Config.count }, iBS_1.BaseiBS.getUniqueData(5, 0x31));
+
+
+/***/ }),
+
+/***/ "./dist/src/parts/Ble/iBS05T/index.js":
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+/**
+ * @packageDocumentation
+ * @module Parts.iBS05T
+ */
+/* eslint rulesdir/non-ascii: 0 */
+Object.defineProperty(exports, "__esModule", { value: true });
+const iBS_1 = __webpack_require__("./dist/src/parts/Ble/utils/abstracts/iBS.js");
+/** iBS05T management class iBS05Tを管理するクラス */
+class iBS05T extends iBS_1.BaseiBS {
+    constructor() {
+        super(...arguments);
+        this.staticClass = iBS05T;
+    }
+}
+exports.default = iBS05T;
+iBS05T.PartsName = 'iBS05T';
+iBS05T.CompanyID = [0x2c, 0x08];
+iBS05T.BeaconDataStruct = Object.assign({ battery: iBS_1.BaseiBS.Config.battery, button: iBS_1.BaseiBS.Config.button, temperature: iBS_1.BaseiBS.Config.temperature }, iBS_1.BaseiBS.getUniqueData(5, 0x32));
+
+
+/***/ }),
+
+/***/ "./dist/src/parts/Ble/iBS08ADA/index.js":
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+/**
+ * @packageDocumentation
+ * @module Parts.iBS08ADA
+ */
+/* eslint rulesdir/non-ascii: 0 */
+Object.defineProperty(exports, "__esModule", { value: true });
+const iBS_1 = __webpack_require__("./dist/src/parts/Ble/utils/abstracts/iBS.js");
+/** iBS08ADA management class iBS08ADAを管理するクラス */
+class iBS08ADA extends iBS_1.BaseiBS08 {
+    constructor() {
+        super(...arguments);
+        this.staticClass = iBS08ADA;
+    }
+}
+exports.default = iBS08ADA;
+iBS08ADA.PartsName = 'iBS08ADA';
+iBS08ADA.BeaconDataStruct = Object.assign({ battery: iBS_1.BaseiBS.Config.battery, button: iBS_1.BaseiBS.Config.button, current: Object.assign(Object.assign({}, iBS_1.BaseiBS.Config.current), { type: 'unsignedNumLE' }) }, iBS_1.BaseiBS08.getUniqueData(8, 0x53));
+
+
+/***/ }),
+
+/***/ "./dist/src/parts/Ble/iBS08ADD/index.js":
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+/**
+ * @packageDocumentation
+ * @module Parts.iBS08ADD
+ */
+/* eslint rulesdir/non-ascii: 0 */
+Object.defineProperty(exports, "__esModule", { value: true });
+const iBS_1 = __webpack_require__("./dist/src/parts/Ble/utils/abstracts/iBS.js");
+/** iBS08ADD management class iBS08ADDを管理するクラス */
+class iBS08ADD extends iBS_1.BaseiBS08 {
+    constructor() {
+        super(...arguments);
+        this.staticClass = iBS08ADD;
+    }
+}
+exports.default = iBS08ADD;
+iBS08ADD.PartsName = 'iBS08ADD';
+iBS08ADD.BeaconDataStruct = Object.assign({ battery: iBS_1.BaseiBS.Config.battery, button: iBS_1.BaseiBS.Config.button, event: iBS_1.BaseiBS.Config.triggered, event_count: iBS_1.BaseiBS.Config.triggered_count }, iBS_1.BaseiBS08.getUniqueData(8, 0x52));
+
+
+/***/ }),
+
+/***/ "./dist/src/parts/Ble/iBS08ADV/index.js":
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+/**
+ * @packageDocumentation
+ * @module Parts.iBS08ADV
+ */
+/* eslint rulesdir/non-ascii: 0 */
+Object.defineProperty(exports, "__esModule", { value: true });
+const iBS_1 = __webpack_require__("./dist/src/parts/Ble/utils/abstracts/iBS.js");
+/** iBS08ADV management class iBS08ADVを管理するクラス */
+class iBS08ADV extends iBS_1.BaseiBS08 {
+    constructor() {
+        super(...arguments);
+        this.staticClass = iBS08ADV;
+    }
+}
+exports.default = iBS08ADV;
+iBS08ADV.PartsName = 'iBS08ADV';
+iBS08ADV.BeaconDataStruct = Object.assign({ battery: iBS_1.BaseiBS.Config.battery, button: iBS_1.BaseiBS.Config.button, voltage: Object.assign(Object.assign({}, iBS_1.BaseiBS.Config.voltage), { type: 'unsignedNumLE' }) }, iBS_1.BaseiBS08.getUniqueData(8, 0x51));
+
+
+/***/ }),
+
+/***/ "./dist/src/parts/Ble/iBS08F/index.js":
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+/**
+ * @packageDocumentation
+ * @module Parts.iBS08F
+ */
+/* eslint rulesdir/non-ascii: 0 */
+Object.defineProperty(exports, "__esModule", { value: true });
+const iBS_1 = __webpack_require__("./dist/src/parts/Ble/utils/abstracts/iBS.js");
+/** iBS08F management class iBS08Fを管理するクラス */
+class iBS08F extends iBS_1.BaseiBS08 {
+    constructor() {
+        super(...arguments);
+        this.staticClass = iBS08F;
+    }
+}
+exports.default = iBS08F;
+iBS08F.PartsName = 'iBS08F';
+iBS08F.BeaconDataStruct = Object.assign({ battery: iBS_1.BaseiBS.Config.battery, button: iBS_1.BaseiBS.Config.button, flood: iBS_1.BaseiBS.Config.flood, triggered_count: iBS_1.BaseiBS.Config.triggered_count }, iBS_1.BaseiBS08.getUniqueData(8, 0x4d));
+
+
+/***/ }),
+
+/***/ "./dist/src/parts/Ble/iBS08P/index.js":
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+/**
+ * @packageDocumentation
+ * @module Parts.iBS08P
+ */
+/* eslint rulesdir/non-ascii: 0 */
+Object.defineProperty(exports, "__esModule", { value: true });
+const iBS_1 = __webpack_require__("./dist/src/parts/Ble/utils/abstracts/iBS.js");
+/** iBS08P management class iBS08Pを管理するクラス */
+class iBS08P extends iBS_1.BaseiBS08 {
+    constructor() {
+        super(...arguments);
+        this.staticClass = iBS08P;
+    }
+}
+exports.default = iBS08P;
+iBS08P.PartsName = 'iBS08P';
+iBS08P.BeaconDataStruct = Object.assign({ battery: iBS_1.BaseiBS.Config.battery, button: iBS_1.BaseiBS.Config.button, temperature: iBS_1.BaseiBS.Config.temperature, probe_temperature: Object.assign(Object.assign({}, iBS_1.BaseiBS.Config.temperature), { index: 7 }) }, iBS_1.BaseiBS08.getUniqueData(8, 0x4b));
+
+
+/***/ }),
+
+/***/ "./dist/src/parts/Ble/iBS08Q/index.js":
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+/**
+ * @packageDocumentation
+ * @module Parts.iBS08Q
+ */
+/* eslint rulesdir/non-ascii: 0 */
+Object.defineProperty(exports, "__esModule", { value: true });
+const iBS_1 = __webpack_require__("./dist/src/parts/Ble/utils/abstracts/iBS.js");
+/** iBS08Q management class iBS08Qを管理するクラス */
+class iBS08Q extends iBS_1.BaseiBS08 {
+    constructor() {
+        super(...arguments);
+        this.staticClass = iBS08Q;
+    }
+}
+exports.default = iBS08Q;
+iBS08Q.PartsName = 'iBS08Q';
+iBS08Q.BeaconDataStruct = Object.assign({ battery: iBS_1.BaseiBS.Config.battery, button: iBS_1.BaseiBS.Config.button, event: iBS_1.BaseiBS.Config.triggered, event_count: iBS_1.BaseiBS.Config.triggered_count }, iBS_1.BaseiBS08.getUniqueData(8, 0x4e));
+
+
+/***/ }),
+
+/***/ "./dist/src/parts/Ble/iBS08T/index.js":
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+/**
+ * @packageDocumentation
+ * @module Parts.iBS08T
+ */
+/* eslint rulesdir/non-ascii: 0 */
+Object.defineProperty(exports, "__esModule", { value: true });
+const iBS_1 = __webpack_require__("./dist/src/parts/Ble/utils/abstracts/iBS.js");
+/** iBS08T management class iBS08Tを管理するクラス */
+class iBS08T extends iBS_1.BaseiBS08 {
+    constructor() {
+        super(...arguments);
+        this.staticClass = iBS08T;
+    }
+}
+exports.default = iBS08T;
+iBS08T.PartsName = 'iBS08T';
+iBS08T.BeaconDataStruct = Object.assign({ battery: iBS_1.BaseiBS.Config.battery, button: iBS_1.BaseiBS.Config.button, temperature: iBS_1.BaseiBS.Config.temperature, humidity: Object.assign(Object.assign({}, iBS_1.BaseiBS.Config.humidity), { type: 'unsignedNumLE', multiple: 0.1, round: 1 }), illuminance: iBS_1.BaseiBS.Config.illuminance }, iBS_1.BaseiBS08.getUniqueData(8, 0x45));
+
+
+/***/ }),
+
+/***/ "./dist/src/parts/Ble/iBS08TP/index.js":
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+/**
+ * @packageDocumentation
+ * @module Parts.iBS08TP
+ */
+/* eslint rulesdir/non-ascii: 0 */
+Object.defineProperty(exports, "__esModule", { value: true });
+const iBS_1 = __webpack_require__("./dist/src/parts/Ble/utils/abstracts/iBS.js");
+/** iBS08TP management class iBS08TPを管理するクラス */
+class iBS08TP extends iBS_1.BaseiBS08 {
+    constructor() {
+        super(...arguments);
+        this.staticClass = iBS08TP;
+    }
+}
+exports.default = iBS08TP;
+iBS08TP.PartsName = 'iBS08TP';
+iBS08TP.BeaconDataStruct = Object.assign({ battery: iBS_1.BaseiBS.Config.battery, button: iBS_1.BaseiBS.Config.button, temperature: iBS_1.BaseiBS.Config.temperature, probe_temperature: Object.assign(Object.assign({}, iBS_1.BaseiBS.Config.temperature), { index: 7 }) }, iBS_1.BaseiBS08.getUniqueData(8, 0x49));
+
+
+/***/ }),
+
+/***/ "./dist/src/parts/Ble/iBS09/index.js":
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+/**
+ * @packageDocumentation
+ * @module Parts.iBS09
+ */
+/* eslint rulesdir/non-ascii: 0 */
+Object.defineProperty(exports, "__esModule", { value: true });
+const iBS_1 = __webpack_require__("./dist/src/parts/Ble/utils/abstracts/iBS.js");
+/** iBS09 management class iBS09を管理するクラス */
+class iBS09 extends iBS_1.BaseiBS08 {
+    constructor() {
+        super(...arguments);
+        this.staticClass = iBS09;
+    }
+}
+exports.default = iBS09;
+iBS09.PartsName = 'iBS09';
+iBS09.BeaconDataStruct = Object.assign({ battery: iBS_1.BaseiBS.Config.battery, button: iBS_1.BaseiBS.Config.button }, iBS_1.BaseiBS08.getUniqueData(9, 0x54));
+
+
+/***/ }),
+
+/***/ "./dist/src/parts/Ble/iBS09IR/index.js":
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+/**
+ * @packageDocumentation
+ * @module Parts.iBS09IR
+ */
+/* eslint rulesdir/non-ascii: 0 */
+Object.defineProperty(exports, "__esModule", { value: true });
+const iBS_1 = __webpack_require__("./dist/src/parts/Ble/utils/abstracts/iBS.js");
+/** iBS09IR management class iBS09IRを管理するクラス */
+class iBS09IR extends iBS_1.BaseiBS08 {
+    constructor() {
+        super(...arguments);
+        this.staticClass = iBS09IR;
+    }
+}
+exports.default = iBS09IR;
+iBS09IR.PartsName = 'iBS09IR';
+iBS09IR.BeaconDataStruct = Object.assign({ battery: iBS_1.BaseiBS.Config.battery, button: iBS_1.BaseiBS.Config.button, event: iBS_1.BaseiBS.Config.proximity, event_count: iBS_1.BaseiBS.Config.triggered_count }, iBS_1.BaseiBS08.getUniqueData(9, 0x47));
+
+
+/***/ }),
+
+/***/ "./dist/src/parts/Ble/iBS09PIR/index.js":
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+/**
+ * @packageDocumentation
+ * @module Parts.iBS09PIR
+ */
+/* eslint rulesdir/non-ascii: 0 */
+Object.defineProperty(exports, "__esModule", { value: true });
+const iBS_1 = __webpack_require__("./dist/src/parts/Ble/utils/abstracts/iBS.js");
+/** iBS09PIR management class iBS09PIRを管理するクラス */
+class iBS09PIR extends iBS_1.BaseiBS08 {
+    constructor() {
+        super(...arguments);
+        this.staticClass = iBS09PIR;
+    }
+}
+exports.default = iBS09PIR;
+iBS09PIR.PartsName = 'iBS09PIR';
+iBS09PIR.BeaconDataStruct = Object.assign({ battery: iBS_1.BaseiBS.Config.battery, event: iBS_1.BaseiBS.Config.pir, event_count: iBS_1.BaseiBS.Config.triggered_count }, iBS_1.BaseiBS08.getUniqueData(9, 0x44));
+
+
+/***/ }),
+
+/***/ "./dist/src/parts/Ble/iBS09R/index.js":
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+/**
+ * @packageDocumentation
+ * @module Parts.iBS09R
+ */
+/* eslint rulesdir/non-ascii: 0 */
+Object.defineProperty(exports, "__esModule", { value: true });
+const iBS_1 = __webpack_require__("./dist/src/parts/Ble/utils/abstracts/iBS.js");
+/** iBS09R management class iBS09Rを管理するクラス */
+class iBS09R extends iBS_1.BaseiBS08 {
+    constructor() {
+        super(...arguments);
+        this.staticClass = iBS09R;
+    }
+}
+exports.default = iBS09R;
+iBS09R.PartsName = 'iBS09R';
+iBS09R.BeaconDataStruct = Object.assign({ battery: iBS_1.BaseiBS.Config.battery, button: iBS_1.BaseiBS.Config.button, distance: {
+        index: 7,
+        length: 2,
+        type: 'unsignedNumLE',
+    } }, iBS_1.BaseiBS08.getUniqueData(9, 0x42));
 
 
 /***/ }),
@@ -45902,7 +48729,7 @@ exports.Switchbot = Switchbot;
  */
 /* eslint rulesdir/non-ascii: 0 */
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.BaseiBS01 = exports.BaseiBS = void 0;
+exports.BaseiBS08 = exports.BaseiBS01 = exports.BaseiBS = void 0;
 const ObnizPartsBleAbstract_1 = __webpack_require__("./dist/src/obniz/ObnizPartsBleAbstract.js");
 const magic = {
     1: [0x80, 0xbc],
@@ -45911,6 +48738,8 @@ const magic = {
     3: [0x83, 0xbc],
     4: [0x83, 0xbc],
     5: [0x83, 0xbc],
+    8: [0x88, 0xbc],
+    9: [0x88, 0xbc],
 };
 /** abstract class common to the iBS series iBSシリーズ共通の抽象クラス */
 class BaseiBS extends ObnizPartsBleAbstract_1.ObnizPartsBle {
@@ -46025,12 +48854,31 @@ BaseiBS.Config = {
         length: 2,
         type: 'unsignedNumLE',
     },
+    /** only for iBS08 / iBS09 (long payload) */
+    illuminance: {
+        index: 9,
+        length: 2,
+        type: 'unsignedNumLE',
+    },
 };
 /** abstract class for iBS iBS01のための抽象クラス */
 class BaseiBS01 extends BaseiBS {
 }
 exports.BaseiBS01 = BaseiBS01;
 BaseiBS01.CompanyID = [0x59, 0x00];
+/**
+ * abstract class for iBS08 / iBS09 (long payload, beacon code 0xBC88)
+ *
+ * iBS08 / iBS09 (長いペイロード、ビーコンコード 0xBC88) のための抽象クラス
+ */
+class BaseiBS08 extends BaseiBS {
+    static getUniqueData(series, subtype, addLength = 8, scanResponse) {
+        return super.getUniqueData(series, subtype, addLength, scanResponse);
+    }
+}
+exports.BaseiBS08 = BaseiBS08;
+BaseiBS08.BeaconDataLength = 0x1a;
+BaseiBS08.CompanyID = [0x2c, 0x08];
 exports.default = BaseiBS;
 
 
@@ -68180,521 +71028,6 @@ PEMEncoder.prototype.encode = function encode(data, options) {
   return out.join('\n');
 };
 
-
-/***/ }),
-
-/***/ "./node_modules/assert/assert.js":
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-/* WEBPACK VAR INJECTION */(function(global) {
-
-var objectAssign = __webpack_require__("./node_modules/object-assign/index.js");
-
-// compare and isBuffer taken from https://github.com/feross/buffer/blob/680e9e5e488f22aac27599a57dc844a6315928dd/index.js
-// original notice:
-
-/*!
- * The buffer module from node.js, for the browser.
- *
- * @author   Feross Aboukhadijeh <feross@feross.org> <http://feross.org>
- * @license  MIT
- */
-function compare(a, b) {
-  if (a === b) {
-    return 0;
-  }
-
-  var x = a.length;
-  var y = b.length;
-
-  for (var i = 0, len = Math.min(x, y); i < len; ++i) {
-    if (a[i] !== b[i]) {
-      x = a[i];
-      y = b[i];
-      break;
-    }
-  }
-
-  if (x < y) {
-    return -1;
-  }
-  if (y < x) {
-    return 1;
-  }
-  return 0;
-}
-function isBuffer(b) {
-  if (global.Buffer && typeof global.Buffer.isBuffer === 'function') {
-    return global.Buffer.isBuffer(b);
-  }
-  return !!(b != null && b._isBuffer);
-}
-
-// based on node assert, original notice:
-// NB: The URL to the CommonJS spec is kept just for tradition.
-//     node-assert has evolved a lot since then, both in API and behavior.
-
-// http://wiki.commonjs.org/wiki/Unit_Testing/1.0
-//
-// THIS IS NOT TESTED NOR LIKELY TO WORK OUTSIDE V8!
-//
-// Originally from narwhal.js (http://narwhaljs.org)
-// Copyright (c) 2009 Thomas Robinson <280north.com>
-//
-// Permission is hereby granted, free of charge, to any person obtaining a copy
-// of this software and associated documentation files (the 'Software'), to
-// deal in the Software without restriction, including without limitation the
-// rights to use, copy, modify, merge, publish, distribute, sublicense, and/or
-// sell copies of the Software, and to permit persons to whom the Software is
-// furnished to do so, subject to the following conditions:
-//
-// The above copyright notice and this permission notice shall be included in
-// all copies or substantial portions of the Software.
-//
-// THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-// AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN
-// ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
-// WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
-var util = __webpack_require__("./node_modules/node-libs-browser/node_modules/util/util.js");
-var hasOwn = Object.prototype.hasOwnProperty;
-var pSlice = Array.prototype.slice;
-var functionsHaveNames = (function () {
-  return function foo() {}.name === 'foo';
-}());
-function pToString (obj) {
-  return Object.prototype.toString.call(obj);
-}
-function isView(arrbuf) {
-  if (isBuffer(arrbuf)) {
-    return false;
-  }
-  if (typeof global.ArrayBuffer !== 'function') {
-    return false;
-  }
-  if (typeof ArrayBuffer.isView === 'function') {
-    return ArrayBuffer.isView(arrbuf);
-  }
-  if (!arrbuf) {
-    return false;
-  }
-  if (arrbuf instanceof DataView) {
-    return true;
-  }
-  if (arrbuf.buffer && arrbuf.buffer instanceof ArrayBuffer) {
-    return true;
-  }
-  return false;
-}
-// 1. The assert module provides functions that throw
-// AssertionError's when particular conditions are not met. The
-// assert module must conform to the following interface.
-
-var assert = module.exports = ok;
-
-// 2. The AssertionError is defined in assert.
-// new assert.AssertionError({ message: message,
-//                             actual: actual,
-//                             expected: expected })
-
-var regex = /\s*function\s+([^\(\s]*)\s*/;
-// based on https://github.com/ljharb/function.prototype.name/blob/adeeeec8bfcc6068b187d7d9fb3d5bb1d3a30899/implementation.js
-function getName(func) {
-  if (!util.isFunction(func)) {
-    return;
-  }
-  if (functionsHaveNames) {
-    return func.name;
-  }
-  var str = func.toString();
-  var match = str.match(regex);
-  return match && match[1];
-}
-assert.AssertionError = function AssertionError(options) {
-  this.name = 'AssertionError';
-  this.actual = options.actual;
-  this.expected = options.expected;
-  this.operator = options.operator;
-  if (options.message) {
-    this.message = options.message;
-    this.generatedMessage = false;
-  } else {
-    this.message = getMessage(this);
-    this.generatedMessage = true;
-  }
-  var stackStartFunction = options.stackStartFunction || fail;
-  if (Error.captureStackTrace) {
-    Error.captureStackTrace(this, stackStartFunction);
-  } else {
-    // non v8 browsers so we can have a stacktrace
-    var err = new Error();
-    if (err.stack) {
-      var out = err.stack;
-
-      // try to strip useless frames
-      var fn_name = getName(stackStartFunction);
-      var idx = out.indexOf('\n' + fn_name);
-      if (idx >= 0) {
-        // once we have located the function frame
-        // we need to strip out everything before it (and its line)
-        var next_line = out.indexOf('\n', idx + 1);
-        out = out.substring(next_line + 1);
-      }
-
-      this.stack = out;
-    }
-  }
-};
-
-// assert.AssertionError instanceof Error
-util.inherits(assert.AssertionError, Error);
-
-function truncate(s, n) {
-  if (typeof s === 'string') {
-    return s.length < n ? s : s.slice(0, n);
-  } else {
-    return s;
-  }
-}
-function inspect(something) {
-  if (functionsHaveNames || !util.isFunction(something)) {
-    return util.inspect(something);
-  }
-  var rawname = getName(something);
-  var name = rawname ? ': ' + rawname : '';
-  return '[Function' +  name + ']';
-}
-function getMessage(self) {
-  return truncate(inspect(self.actual), 128) + ' ' +
-         self.operator + ' ' +
-         truncate(inspect(self.expected), 128);
-}
-
-// At present only the three keys mentioned above are used and
-// understood by the spec. Implementations or sub modules can pass
-// other keys to the AssertionError's constructor - they will be
-// ignored.
-
-// 3. All of the following functions must throw an AssertionError
-// when a corresponding condition is not met, with a message that
-// may be undefined if not provided.  All assertion methods provide
-// both the actual and expected values to the assertion error for
-// display purposes.
-
-function fail(actual, expected, message, operator, stackStartFunction) {
-  throw new assert.AssertionError({
-    message: message,
-    actual: actual,
-    expected: expected,
-    operator: operator,
-    stackStartFunction: stackStartFunction
-  });
-}
-
-// EXTENSION! allows for well behaved errors defined elsewhere.
-assert.fail = fail;
-
-// 4. Pure assertion tests whether a value is truthy, as determined
-// by !!guard.
-// assert.ok(guard, message_opt);
-// This statement is equivalent to assert.equal(true, !!guard,
-// message_opt);. To test strictly for the value true, use
-// assert.strictEqual(true, guard, message_opt);.
-
-function ok(value, message) {
-  if (!value) fail(value, true, message, '==', assert.ok);
-}
-assert.ok = ok;
-
-// 5. The equality assertion tests shallow, coercive equality with
-// ==.
-// assert.equal(actual, expected, message_opt);
-
-assert.equal = function equal(actual, expected, message) {
-  if (actual != expected) fail(actual, expected, message, '==', assert.equal);
-};
-
-// 6. The non-equality assertion tests for whether two objects are not equal
-// with != assert.notEqual(actual, expected, message_opt);
-
-assert.notEqual = function notEqual(actual, expected, message) {
-  if (actual == expected) {
-    fail(actual, expected, message, '!=', assert.notEqual);
-  }
-};
-
-// 7. The equivalence assertion tests a deep equality relation.
-// assert.deepEqual(actual, expected, message_opt);
-
-assert.deepEqual = function deepEqual(actual, expected, message) {
-  if (!_deepEqual(actual, expected, false)) {
-    fail(actual, expected, message, 'deepEqual', assert.deepEqual);
-  }
-};
-
-assert.deepStrictEqual = function deepStrictEqual(actual, expected, message) {
-  if (!_deepEqual(actual, expected, true)) {
-    fail(actual, expected, message, 'deepStrictEqual', assert.deepStrictEqual);
-  }
-};
-
-function _deepEqual(actual, expected, strict, memos) {
-  // 7.1. All identical values are equivalent, as determined by ===.
-  if (actual === expected) {
-    return true;
-  } else if (isBuffer(actual) && isBuffer(expected)) {
-    return compare(actual, expected) === 0;
-
-  // 7.2. If the expected value is a Date object, the actual value is
-  // equivalent if it is also a Date object that refers to the same time.
-  } else if (util.isDate(actual) && util.isDate(expected)) {
-    return actual.getTime() === expected.getTime();
-
-  // 7.3 If the expected value is a RegExp object, the actual value is
-  // equivalent if it is also a RegExp object with the same source and
-  // properties (`global`, `multiline`, `lastIndex`, `ignoreCase`).
-  } else if (util.isRegExp(actual) && util.isRegExp(expected)) {
-    return actual.source === expected.source &&
-           actual.global === expected.global &&
-           actual.multiline === expected.multiline &&
-           actual.lastIndex === expected.lastIndex &&
-           actual.ignoreCase === expected.ignoreCase;
-
-  // 7.4. Other pairs that do not both pass typeof value == 'object',
-  // equivalence is determined by ==.
-  } else if ((actual === null || typeof actual !== 'object') &&
-             (expected === null || typeof expected !== 'object')) {
-    return strict ? actual === expected : actual == expected;
-
-  // If both values are instances of typed arrays, wrap their underlying
-  // ArrayBuffers in a Buffer each to increase performance
-  // This optimization requires the arrays to have the same type as checked by
-  // Object.prototype.toString (aka pToString). Never perform binary
-  // comparisons for Float*Arrays, though, since e.g. +0 === -0 but their
-  // bit patterns are not identical.
-  } else if (isView(actual) && isView(expected) &&
-             pToString(actual) === pToString(expected) &&
-             !(actual instanceof Float32Array ||
-               actual instanceof Float64Array)) {
-    return compare(new Uint8Array(actual.buffer),
-                   new Uint8Array(expected.buffer)) === 0;
-
-  // 7.5 For all other Object pairs, including Array objects, equivalence is
-  // determined by having the same number of owned properties (as verified
-  // with Object.prototype.hasOwnProperty.call), the same set of keys
-  // (although not necessarily the same order), equivalent values for every
-  // corresponding key, and an identical 'prototype' property. Note: this
-  // accounts for both named and indexed properties on Arrays.
-  } else if (isBuffer(actual) !== isBuffer(expected)) {
-    return false;
-  } else {
-    memos = memos || {actual: [], expected: []};
-
-    var actualIndex = memos.actual.indexOf(actual);
-    if (actualIndex !== -1) {
-      if (actualIndex === memos.expected.indexOf(expected)) {
-        return true;
-      }
-    }
-
-    memos.actual.push(actual);
-    memos.expected.push(expected);
-
-    return objEquiv(actual, expected, strict, memos);
-  }
-}
-
-function isArguments(object) {
-  return Object.prototype.toString.call(object) == '[object Arguments]';
-}
-
-function objEquiv(a, b, strict, actualVisitedObjects) {
-  if (a === null || a === undefined || b === null || b === undefined)
-    return false;
-  // if one is a primitive, the other must be same
-  if (util.isPrimitive(a) || util.isPrimitive(b))
-    return a === b;
-  if (strict && Object.getPrototypeOf(a) !== Object.getPrototypeOf(b))
-    return false;
-  var aIsArgs = isArguments(a);
-  var bIsArgs = isArguments(b);
-  if ((aIsArgs && !bIsArgs) || (!aIsArgs && bIsArgs))
-    return false;
-  if (aIsArgs) {
-    a = pSlice.call(a);
-    b = pSlice.call(b);
-    return _deepEqual(a, b, strict);
-  }
-  var ka = objectKeys(a);
-  var kb = objectKeys(b);
-  var key, i;
-  // having the same number of owned properties (keys incorporates
-  // hasOwnProperty)
-  if (ka.length !== kb.length)
-    return false;
-  //the same set of keys (although not necessarily the same order),
-  ka.sort();
-  kb.sort();
-  //~~~cheap key test
-  for (i = ka.length - 1; i >= 0; i--) {
-    if (ka[i] !== kb[i])
-      return false;
-  }
-  //equivalent values for every corresponding key, and
-  //~~~possibly expensive deep test
-  for (i = ka.length - 1; i >= 0; i--) {
-    key = ka[i];
-    if (!_deepEqual(a[key], b[key], strict, actualVisitedObjects))
-      return false;
-  }
-  return true;
-}
-
-// 8. The non-equivalence assertion tests for any deep inequality.
-// assert.notDeepEqual(actual, expected, message_opt);
-
-assert.notDeepEqual = function notDeepEqual(actual, expected, message) {
-  if (_deepEqual(actual, expected, false)) {
-    fail(actual, expected, message, 'notDeepEqual', assert.notDeepEqual);
-  }
-};
-
-assert.notDeepStrictEqual = notDeepStrictEqual;
-function notDeepStrictEqual(actual, expected, message) {
-  if (_deepEqual(actual, expected, true)) {
-    fail(actual, expected, message, 'notDeepStrictEqual', notDeepStrictEqual);
-  }
-}
-
-
-// 9. The strict equality assertion tests strict equality, as determined by ===.
-// assert.strictEqual(actual, expected, message_opt);
-
-assert.strictEqual = function strictEqual(actual, expected, message) {
-  if (actual !== expected) {
-    fail(actual, expected, message, '===', assert.strictEqual);
-  }
-};
-
-// 10. The strict non-equality assertion tests for strict inequality, as
-// determined by !==.  assert.notStrictEqual(actual, expected, message_opt);
-
-assert.notStrictEqual = function notStrictEqual(actual, expected, message) {
-  if (actual === expected) {
-    fail(actual, expected, message, '!==', assert.notStrictEqual);
-  }
-};
-
-function expectedException(actual, expected) {
-  if (!actual || !expected) {
-    return false;
-  }
-
-  if (Object.prototype.toString.call(expected) == '[object RegExp]') {
-    return expected.test(actual);
-  }
-
-  try {
-    if (actual instanceof expected) {
-      return true;
-    }
-  } catch (e) {
-    // Ignore.  The instanceof check doesn't work for arrow functions.
-  }
-
-  if (Error.isPrototypeOf(expected)) {
-    return false;
-  }
-
-  return expected.call({}, actual) === true;
-}
-
-function _tryBlock(block) {
-  var error;
-  try {
-    block();
-  } catch (e) {
-    error = e;
-  }
-  return error;
-}
-
-function _throws(shouldThrow, block, expected, message) {
-  var actual;
-
-  if (typeof block !== 'function') {
-    throw new TypeError('"block" argument must be a function');
-  }
-
-  if (typeof expected === 'string') {
-    message = expected;
-    expected = null;
-  }
-
-  actual = _tryBlock(block);
-
-  message = (expected && expected.name ? ' (' + expected.name + ').' : '.') +
-            (message ? ' ' + message : '.');
-
-  if (shouldThrow && !actual) {
-    fail(actual, expected, 'Missing expected exception' + message);
-  }
-
-  var userProvidedMessage = typeof message === 'string';
-  var isUnwantedException = !shouldThrow && util.isError(actual);
-  var isUnexpectedException = !shouldThrow && actual && !expected;
-
-  if ((isUnwantedException &&
-      userProvidedMessage &&
-      expectedException(actual, expected)) ||
-      isUnexpectedException) {
-    fail(actual, expected, 'Got unwanted exception' + message);
-  }
-
-  if ((shouldThrow && actual && expected &&
-      !expectedException(actual, expected)) || (!shouldThrow && actual)) {
-    throw actual;
-  }
-}
-
-// 11. Expected to throw an error:
-// assert.throws(block, Error_opt, message_opt);
-
-assert.throws = function(block, /*optional*/error, /*optional*/message) {
-  _throws(true, block, error, message);
-};
-
-// EXTENSION! This is annoying to write outside this module.
-assert.doesNotThrow = function(block, /*optional*/error, /*optional*/message) {
-  _throws(false, block, error, message);
-};
-
-assert.ifError = function(err) { if (err) throw err; };
-
-// Expose a strict only variant of assert
-function strict(value, message) {
-  if (!value) fail(value, true, message, '==', strict);
-}
-assert.strict = objectAssign(strict, assert, {
-  equal: assert.strictEqual,
-  deepEqual: assert.deepStrictEqual,
-  notEqual: assert.notStrictEqual,
-  notDeepEqual: assert.notDeepStrictEqual
-});
-assert.strict.strict = assert.strict;
-
-var objectKeys = Object.keys || function (obj) {
-  var keys = [];
-  for (var key in obj) {
-    if (hasOwn.call(obj, key)) keys.push(key);
-  }
-  return keys;
-};
-
-/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__("./node_modules/webpack/buildin/global.js")))
 
 /***/ }),
 
@@ -109936,857 +112269,6 @@ if (global.fetch) {
 exports.Headers = global.Headers;
 exports.Request = global.Request;
 exports.Response = global.Response;
-
-/***/ }),
-
-/***/ "./node_modules/node-libs-browser/node_modules/inherits/inherits_browser.js":
-/***/ (function(module, exports) {
-
-if (typeof Object.create === 'function') {
-  // implementation from standard node.js 'util' module
-  module.exports = function inherits(ctor, superCtor) {
-    ctor.super_ = superCtor
-    ctor.prototype = Object.create(superCtor.prototype, {
-      constructor: {
-        value: ctor,
-        enumerable: false,
-        writable: true,
-        configurable: true
-      }
-    });
-  };
-} else {
-  // old school shim for old browsers
-  module.exports = function inherits(ctor, superCtor) {
-    ctor.super_ = superCtor
-    var TempCtor = function () {}
-    TempCtor.prototype = superCtor.prototype
-    ctor.prototype = new TempCtor()
-    ctor.prototype.constructor = ctor
-  }
-}
-
-
-/***/ }),
-
-/***/ "./node_modules/node-libs-browser/node_modules/util/support/isBufferBrowser.js":
-/***/ (function(module, exports) {
-
-module.exports = function isBuffer(arg) {
-  return arg && typeof arg === 'object'
-    && typeof arg.copy === 'function'
-    && typeof arg.fill === 'function'
-    && typeof arg.readUInt8 === 'function';
-}
-
-/***/ }),
-
-/***/ "./node_modules/node-libs-browser/node_modules/util/util.js":
-/***/ (function(module, exports, __webpack_require__) {
-
-/* WEBPACK VAR INJECTION */(function(process) {// Copyright Joyent, Inc. and other Node contributors.
-//
-// Permission is hereby granted, free of charge, to any person obtaining a
-// copy of this software and associated documentation files (the
-// "Software"), to deal in the Software without restriction, including
-// without limitation the rights to use, copy, modify, merge, publish,
-// distribute, sublicense, and/or sell copies of the Software, and to permit
-// persons to whom the Software is furnished to do so, subject to the
-// following conditions:
-//
-// The above copyright notice and this permission notice shall be included
-// in all copies or substantial portions of the Software.
-//
-// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
-// OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
-// MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN
-// NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
-// DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
-// OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
-// USE OR OTHER DEALINGS IN THE SOFTWARE.
-
-var getOwnPropertyDescriptors = Object.getOwnPropertyDescriptors ||
-  function getOwnPropertyDescriptors(obj) {
-    var keys = Object.keys(obj);
-    var descriptors = {};
-    for (var i = 0; i < keys.length; i++) {
-      descriptors[keys[i]] = Object.getOwnPropertyDescriptor(obj, keys[i]);
-    }
-    return descriptors;
-  };
-
-var formatRegExp = /%[sdj%]/g;
-exports.format = function(f) {
-  if (!isString(f)) {
-    var objects = [];
-    for (var i = 0; i < arguments.length; i++) {
-      objects.push(inspect(arguments[i]));
-    }
-    return objects.join(' ');
-  }
-
-  var i = 1;
-  var args = arguments;
-  var len = args.length;
-  var str = String(f).replace(formatRegExp, function(x) {
-    if (x === '%%') return '%';
-    if (i >= len) return x;
-    switch (x) {
-      case '%s': return String(args[i++]);
-      case '%d': return Number(args[i++]);
-      case '%j':
-        try {
-          return JSON.stringify(args[i++]);
-        } catch (_) {
-          return '[Circular]';
-        }
-      default:
-        return x;
-    }
-  });
-  for (var x = args[i]; i < len; x = args[++i]) {
-    if (isNull(x) || !isObject(x)) {
-      str += ' ' + x;
-    } else {
-      str += ' ' + inspect(x);
-    }
-  }
-  return str;
-};
-
-
-// Mark that a method should not be used.
-// Returns a modified function which warns once by default.
-// If --no-deprecation is set, then it is a no-op.
-exports.deprecate = function(fn, msg) {
-  if (typeof process !== 'undefined' && process.noDeprecation === true) {
-    return fn;
-  }
-
-  // Allow for deprecating things in the process of starting up.
-  if (typeof process === 'undefined') {
-    return function() {
-      return exports.deprecate(fn, msg).apply(this, arguments);
-    };
-  }
-
-  var warned = false;
-  function deprecated() {
-    if (!warned) {
-      if (process.throwDeprecation) {
-        throw new Error(msg);
-      } else if (process.traceDeprecation) {
-        console.trace(msg);
-      } else {
-        console.error(msg);
-      }
-      warned = true;
-    }
-    return fn.apply(this, arguments);
-  }
-
-  return deprecated;
-};
-
-
-var debugs = {};
-var debugEnviron;
-exports.debuglog = function(set) {
-  if (isUndefined(debugEnviron))
-    debugEnviron = process.env.NODE_DEBUG || '';
-  set = set.toUpperCase();
-  if (!debugs[set]) {
-    if (new RegExp('\\b' + set + '\\b', 'i').test(debugEnviron)) {
-      var pid = process.pid;
-      debugs[set] = function() {
-        var msg = exports.format.apply(exports, arguments);
-        console.error('%s %d: %s', set, pid, msg);
-      };
-    } else {
-      debugs[set] = function() {};
-    }
-  }
-  return debugs[set];
-};
-
-
-/**
- * Echos the value of a value. Trys to print the value out
- * in the best way possible given the different types.
- *
- * @param {Object} obj The object to print out.
- * @param {Object} opts Optional options object that alters the output.
- */
-/* legacy: obj, showHidden, depth, colors*/
-function inspect(obj, opts) {
-  // default options
-  var ctx = {
-    seen: [],
-    stylize: stylizeNoColor
-  };
-  // legacy...
-  if (arguments.length >= 3) ctx.depth = arguments[2];
-  if (arguments.length >= 4) ctx.colors = arguments[3];
-  if (isBoolean(opts)) {
-    // legacy...
-    ctx.showHidden = opts;
-  } else if (opts) {
-    // got an "options" object
-    exports._extend(ctx, opts);
-  }
-  // set default options
-  if (isUndefined(ctx.showHidden)) ctx.showHidden = false;
-  if (isUndefined(ctx.depth)) ctx.depth = 2;
-  if (isUndefined(ctx.colors)) ctx.colors = false;
-  if (isUndefined(ctx.customInspect)) ctx.customInspect = true;
-  if (ctx.colors) ctx.stylize = stylizeWithColor;
-  return formatValue(ctx, obj, ctx.depth);
-}
-exports.inspect = inspect;
-
-
-// http://en.wikipedia.org/wiki/ANSI_escape_code#graphics
-inspect.colors = {
-  'bold' : [1, 22],
-  'italic' : [3, 23],
-  'underline' : [4, 24],
-  'inverse' : [7, 27],
-  'white' : [37, 39],
-  'grey' : [90, 39],
-  'black' : [30, 39],
-  'blue' : [34, 39],
-  'cyan' : [36, 39],
-  'green' : [32, 39],
-  'magenta' : [35, 39],
-  'red' : [31, 39],
-  'yellow' : [33, 39]
-};
-
-// Don't use 'blue' not visible on cmd.exe
-inspect.styles = {
-  'special': 'cyan',
-  'number': 'yellow',
-  'boolean': 'yellow',
-  'undefined': 'grey',
-  'null': 'bold',
-  'string': 'green',
-  'date': 'magenta',
-  // "name": intentionally not styling
-  'regexp': 'red'
-};
-
-
-function stylizeWithColor(str, styleType) {
-  var style = inspect.styles[styleType];
-
-  if (style) {
-    return '\u001b[' + inspect.colors[style][0] + 'm' + str +
-           '\u001b[' + inspect.colors[style][1] + 'm';
-  } else {
-    return str;
-  }
-}
-
-
-function stylizeNoColor(str, styleType) {
-  return str;
-}
-
-
-function arrayToHash(array) {
-  var hash = {};
-
-  array.forEach(function(val, idx) {
-    hash[val] = true;
-  });
-
-  return hash;
-}
-
-
-function formatValue(ctx, value, recurseTimes) {
-  // Provide a hook for user-specified inspect functions.
-  // Check that value is an object with an inspect function on it
-  if (ctx.customInspect &&
-      value &&
-      isFunction(value.inspect) &&
-      // Filter out the util module, it's inspect function is special
-      value.inspect !== exports.inspect &&
-      // Also filter out any prototype objects using the circular check.
-      !(value.constructor && value.constructor.prototype === value)) {
-    var ret = value.inspect(recurseTimes, ctx);
-    if (!isString(ret)) {
-      ret = formatValue(ctx, ret, recurseTimes);
-    }
-    return ret;
-  }
-
-  // Primitive types cannot have properties
-  var primitive = formatPrimitive(ctx, value);
-  if (primitive) {
-    return primitive;
-  }
-
-  // Look up the keys of the object.
-  var keys = Object.keys(value);
-  var visibleKeys = arrayToHash(keys);
-
-  if (ctx.showHidden) {
-    keys = Object.getOwnPropertyNames(value);
-  }
-
-  // IE doesn't make error fields non-enumerable
-  // http://msdn.microsoft.com/en-us/library/ie/dww52sbt(v=vs.94).aspx
-  if (isError(value)
-      && (keys.indexOf('message') >= 0 || keys.indexOf('description') >= 0)) {
-    return formatError(value);
-  }
-
-  // Some type of object without properties can be shortcutted.
-  if (keys.length === 0) {
-    if (isFunction(value)) {
-      var name = value.name ? ': ' + value.name : '';
-      return ctx.stylize('[Function' + name + ']', 'special');
-    }
-    if (isRegExp(value)) {
-      return ctx.stylize(RegExp.prototype.toString.call(value), 'regexp');
-    }
-    if (isDate(value)) {
-      return ctx.stylize(Date.prototype.toString.call(value), 'date');
-    }
-    if (isError(value)) {
-      return formatError(value);
-    }
-  }
-
-  var base = '', array = false, braces = ['{', '}'];
-
-  // Make Array say that they are Array
-  if (isArray(value)) {
-    array = true;
-    braces = ['[', ']'];
-  }
-
-  // Make functions say that they are functions
-  if (isFunction(value)) {
-    var n = value.name ? ': ' + value.name : '';
-    base = ' [Function' + n + ']';
-  }
-
-  // Make RegExps say that they are RegExps
-  if (isRegExp(value)) {
-    base = ' ' + RegExp.prototype.toString.call(value);
-  }
-
-  // Make dates with properties first say the date
-  if (isDate(value)) {
-    base = ' ' + Date.prototype.toUTCString.call(value);
-  }
-
-  // Make error with message first say the error
-  if (isError(value)) {
-    base = ' ' + formatError(value);
-  }
-
-  if (keys.length === 0 && (!array || value.length == 0)) {
-    return braces[0] + base + braces[1];
-  }
-
-  if (recurseTimes < 0) {
-    if (isRegExp(value)) {
-      return ctx.stylize(RegExp.prototype.toString.call(value), 'regexp');
-    } else {
-      return ctx.stylize('[Object]', 'special');
-    }
-  }
-
-  ctx.seen.push(value);
-
-  var output;
-  if (array) {
-    output = formatArray(ctx, value, recurseTimes, visibleKeys, keys);
-  } else {
-    output = keys.map(function(key) {
-      return formatProperty(ctx, value, recurseTimes, visibleKeys, key, array);
-    });
-  }
-
-  ctx.seen.pop();
-
-  return reduceToSingleString(output, base, braces);
-}
-
-
-function formatPrimitive(ctx, value) {
-  if (isUndefined(value))
-    return ctx.stylize('undefined', 'undefined');
-  if (isString(value)) {
-    var simple = '\'' + JSON.stringify(value).replace(/^"|"$/g, '')
-                                             .replace(/'/g, "\\'")
-                                             .replace(/\\"/g, '"') + '\'';
-    return ctx.stylize(simple, 'string');
-  }
-  if (isNumber(value))
-    return ctx.stylize('' + value, 'number');
-  if (isBoolean(value))
-    return ctx.stylize('' + value, 'boolean');
-  // For some reason typeof null is "object", so special case here.
-  if (isNull(value))
-    return ctx.stylize('null', 'null');
-}
-
-
-function formatError(value) {
-  return '[' + Error.prototype.toString.call(value) + ']';
-}
-
-
-function formatArray(ctx, value, recurseTimes, visibleKeys, keys) {
-  var output = [];
-  for (var i = 0, l = value.length; i < l; ++i) {
-    if (hasOwnProperty(value, String(i))) {
-      output.push(formatProperty(ctx, value, recurseTimes, visibleKeys,
-          String(i), true));
-    } else {
-      output.push('');
-    }
-  }
-  keys.forEach(function(key) {
-    if (!key.match(/^\d+$/)) {
-      output.push(formatProperty(ctx, value, recurseTimes, visibleKeys,
-          key, true));
-    }
-  });
-  return output;
-}
-
-
-function formatProperty(ctx, value, recurseTimes, visibleKeys, key, array) {
-  var name, str, desc;
-  desc = Object.getOwnPropertyDescriptor(value, key) || { value: value[key] };
-  if (desc.get) {
-    if (desc.set) {
-      str = ctx.stylize('[Getter/Setter]', 'special');
-    } else {
-      str = ctx.stylize('[Getter]', 'special');
-    }
-  } else {
-    if (desc.set) {
-      str = ctx.stylize('[Setter]', 'special');
-    }
-  }
-  if (!hasOwnProperty(visibleKeys, key)) {
-    name = '[' + key + ']';
-  }
-  if (!str) {
-    if (ctx.seen.indexOf(desc.value) < 0) {
-      if (isNull(recurseTimes)) {
-        str = formatValue(ctx, desc.value, null);
-      } else {
-        str = formatValue(ctx, desc.value, recurseTimes - 1);
-      }
-      if (str.indexOf('\n') > -1) {
-        if (array) {
-          str = str.split('\n').map(function(line) {
-            return '  ' + line;
-          }).join('\n').substr(2);
-        } else {
-          str = '\n' + str.split('\n').map(function(line) {
-            return '   ' + line;
-          }).join('\n');
-        }
-      }
-    } else {
-      str = ctx.stylize('[Circular]', 'special');
-    }
-  }
-  if (isUndefined(name)) {
-    if (array && key.match(/^\d+$/)) {
-      return str;
-    }
-    name = JSON.stringify('' + key);
-    if (name.match(/^"([a-zA-Z_][a-zA-Z_0-9]*)"$/)) {
-      name = name.substr(1, name.length - 2);
-      name = ctx.stylize(name, 'name');
-    } else {
-      name = name.replace(/'/g, "\\'")
-                 .replace(/\\"/g, '"')
-                 .replace(/(^"|"$)/g, "'");
-      name = ctx.stylize(name, 'string');
-    }
-  }
-
-  return name + ': ' + str;
-}
-
-
-function reduceToSingleString(output, base, braces) {
-  var numLinesEst = 0;
-  var length = output.reduce(function(prev, cur) {
-    numLinesEst++;
-    if (cur.indexOf('\n') >= 0) numLinesEst++;
-    return prev + cur.replace(/\u001b\[\d\d?m/g, '').length + 1;
-  }, 0);
-
-  if (length > 60) {
-    return braces[0] +
-           (base === '' ? '' : base + '\n ') +
-           ' ' +
-           output.join(',\n  ') +
-           ' ' +
-           braces[1];
-  }
-
-  return braces[0] + base + ' ' + output.join(', ') + ' ' + braces[1];
-}
-
-
-// NOTE: These type checking functions intentionally don't use `instanceof`
-// because it is fragile and can be easily faked with `Object.create()`.
-function isArray(ar) {
-  return Array.isArray(ar);
-}
-exports.isArray = isArray;
-
-function isBoolean(arg) {
-  return typeof arg === 'boolean';
-}
-exports.isBoolean = isBoolean;
-
-function isNull(arg) {
-  return arg === null;
-}
-exports.isNull = isNull;
-
-function isNullOrUndefined(arg) {
-  return arg == null;
-}
-exports.isNullOrUndefined = isNullOrUndefined;
-
-function isNumber(arg) {
-  return typeof arg === 'number';
-}
-exports.isNumber = isNumber;
-
-function isString(arg) {
-  return typeof arg === 'string';
-}
-exports.isString = isString;
-
-function isSymbol(arg) {
-  return typeof arg === 'symbol';
-}
-exports.isSymbol = isSymbol;
-
-function isUndefined(arg) {
-  return arg === void 0;
-}
-exports.isUndefined = isUndefined;
-
-function isRegExp(re) {
-  return isObject(re) && objectToString(re) === '[object RegExp]';
-}
-exports.isRegExp = isRegExp;
-
-function isObject(arg) {
-  return typeof arg === 'object' && arg !== null;
-}
-exports.isObject = isObject;
-
-function isDate(d) {
-  return isObject(d) && objectToString(d) === '[object Date]';
-}
-exports.isDate = isDate;
-
-function isError(e) {
-  return isObject(e) &&
-      (objectToString(e) === '[object Error]' || e instanceof Error);
-}
-exports.isError = isError;
-
-function isFunction(arg) {
-  return typeof arg === 'function';
-}
-exports.isFunction = isFunction;
-
-function isPrimitive(arg) {
-  return arg === null ||
-         typeof arg === 'boolean' ||
-         typeof arg === 'number' ||
-         typeof arg === 'string' ||
-         typeof arg === 'symbol' ||  // ES6 symbol
-         typeof arg === 'undefined';
-}
-exports.isPrimitive = isPrimitive;
-
-exports.isBuffer = __webpack_require__("./node_modules/node-libs-browser/node_modules/util/support/isBufferBrowser.js");
-
-function objectToString(o) {
-  return Object.prototype.toString.call(o);
-}
-
-
-function pad(n) {
-  return n < 10 ? '0' + n.toString(10) : n.toString(10);
-}
-
-
-var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
-              'Oct', 'Nov', 'Dec'];
-
-// 26 Feb 16:19:34
-function timestamp() {
-  var d = new Date();
-  var time = [pad(d.getHours()),
-              pad(d.getMinutes()),
-              pad(d.getSeconds())].join(':');
-  return [d.getDate(), months[d.getMonth()], time].join(' ');
-}
-
-
-// log is just a thin wrapper to console.log that prepends a timestamp
-exports.log = function() {
-  console.log('%s - %s', timestamp(), exports.format.apply(exports, arguments));
-};
-
-
-/**
- * Inherit the prototype methods from one constructor into another.
- *
- * The Function.prototype.inherits from lang.js rewritten as a standalone
- * function (not on Function.prototype). NOTE: If this file is to be loaded
- * during bootstrapping this function needs to be rewritten using some native
- * functions as prototype setup using normal JavaScript does not work as
- * expected during bootstrapping (see mirror.js in r114903).
- *
- * @param {function} ctor Constructor function which needs to inherit the
- *     prototype.
- * @param {function} superCtor Constructor function to inherit prototype from.
- */
-exports.inherits = __webpack_require__("./node_modules/node-libs-browser/node_modules/inherits/inherits_browser.js");
-
-exports._extend = function(origin, add) {
-  // Don't do anything if add isn't an object
-  if (!add || !isObject(add)) return origin;
-
-  var keys = Object.keys(add);
-  var i = keys.length;
-  while (i--) {
-    origin[keys[i]] = add[keys[i]];
-  }
-  return origin;
-};
-
-function hasOwnProperty(obj, prop) {
-  return Object.prototype.hasOwnProperty.call(obj, prop);
-}
-
-var kCustomPromisifiedSymbol = typeof Symbol !== 'undefined' ? Symbol('util.promisify.custom') : undefined;
-
-exports.promisify = function promisify(original) {
-  if (typeof original !== 'function')
-    throw new TypeError('The "original" argument must be of type Function');
-
-  if (kCustomPromisifiedSymbol && original[kCustomPromisifiedSymbol]) {
-    var fn = original[kCustomPromisifiedSymbol];
-    if (typeof fn !== 'function') {
-      throw new TypeError('The "util.promisify.custom" argument must be of type Function');
-    }
-    Object.defineProperty(fn, kCustomPromisifiedSymbol, {
-      value: fn, enumerable: false, writable: false, configurable: true
-    });
-    return fn;
-  }
-
-  function fn() {
-    var promiseResolve, promiseReject;
-    var promise = new Promise(function (resolve, reject) {
-      promiseResolve = resolve;
-      promiseReject = reject;
-    });
-
-    var args = [];
-    for (var i = 0; i < arguments.length; i++) {
-      args.push(arguments[i]);
-    }
-    args.push(function (err, value) {
-      if (err) {
-        promiseReject(err);
-      } else {
-        promiseResolve(value);
-      }
-    });
-
-    try {
-      original.apply(this, args);
-    } catch (err) {
-      promiseReject(err);
-    }
-
-    return promise;
-  }
-
-  Object.setPrototypeOf(fn, Object.getPrototypeOf(original));
-
-  if (kCustomPromisifiedSymbol) Object.defineProperty(fn, kCustomPromisifiedSymbol, {
-    value: fn, enumerable: false, writable: false, configurable: true
-  });
-  return Object.defineProperties(
-    fn,
-    getOwnPropertyDescriptors(original)
-  );
-}
-
-exports.promisify.custom = kCustomPromisifiedSymbol
-
-function callbackifyOnRejected(reason, cb) {
-  // `!reason` guard inspired by bluebird (Ref: https://goo.gl/t5IS6M).
-  // Because `null` is a special error value in callbacks which means "no error
-  // occurred", we error-wrap so the callback consumer can distinguish between
-  // "the promise rejected with null" or "the promise fulfilled with undefined".
-  if (!reason) {
-    var newReason = new Error('Promise was rejected with a falsy value');
-    newReason.reason = reason;
-    reason = newReason;
-  }
-  return cb(reason);
-}
-
-function callbackify(original) {
-  if (typeof original !== 'function') {
-    throw new TypeError('The "original" argument must be of type Function');
-  }
-
-  // We DO NOT return the promise as it gives the user a false sense that
-  // the promise is actually somehow related to the callback's execution
-  // and that the callback throwing will reject the promise.
-  function callbackified() {
-    var args = [];
-    for (var i = 0; i < arguments.length; i++) {
-      args.push(arguments[i]);
-    }
-
-    var maybeCb = args.pop();
-    if (typeof maybeCb !== 'function') {
-      throw new TypeError('The last argument must be of type Function');
-    }
-    var self = this;
-    var cb = function() {
-      return maybeCb.apply(self, arguments);
-    };
-    // In true node style we process the callback on `nextTick` with all the
-    // implications (stack, `uncaughtException`, `async_hooks`)
-    original.apply(this, args)
-      .then(function(ret) { process.nextTick(cb, null, ret) },
-            function(rej) { process.nextTick(callbackifyOnRejected, rej, cb) });
-  }
-
-  Object.setPrototypeOf(callbackified, Object.getPrototypeOf(original));
-  Object.defineProperties(callbackified,
-                          getOwnPropertyDescriptors(original));
-  return callbackified;
-}
-exports.callbackify = callbackify;
-
-/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__("./node_modules/process/browser.js")))
-
-/***/ }),
-
-/***/ "./node_modules/object-assign/index.js":
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-/*
-object-assign
-(c) Sindre Sorhus
-@license MIT
-*/
-
-
-/* eslint-disable no-unused-vars */
-var getOwnPropertySymbols = Object.getOwnPropertySymbols;
-var hasOwnProperty = Object.prototype.hasOwnProperty;
-var propIsEnumerable = Object.prototype.propertyIsEnumerable;
-
-function toObject(val) {
-	if (val === null || val === undefined) {
-		throw new TypeError('Object.assign cannot be called with null or undefined');
-	}
-
-	return Object(val);
-}
-
-function shouldUseNative() {
-	try {
-		if (!Object.assign) {
-			return false;
-		}
-
-		// Detect buggy property enumeration order in older V8 versions.
-
-		// https://bugs.chromium.org/p/v8/issues/detail?id=4118
-		var test1 = new String('abc');  // eslint-disable-line no-new-wrappers
-		test1[5] = 'de';
-		if (Object.getOwnPropertyNames(test1)[0] === '5') {
-			return false;
-		}
-
-		// https://bugs.chromium.org/p/v8/issues/detail?id=3056
-		var test2 = {};
-		for (var i = 0; i < 10; i++) {
-			test2['_' + String.fromCharCode(i)] = i;
-		}
-		var order2 = Object.getOwnPropertyNames(test2).map(function (n) {
-			return test2[n];
-		});
-		if (order2.join('') !== '0123456789') {
-			return false;
-		}
-
-		// https://bugs.chromium.org/p/v8/issues/detail?id=3056
-		var test3 = {};
-		'abcdefghijklmnopqrst'.split('').forEach(function (letter) {
-			test3[letter] = letter;
-		});
-		if (Object.keys(Object.assign({}, test3)).join('') !==
-				'abcdefghijklmnopqrst') {
-			return false;
-		}
-
-		return true;
-	} catch (err) {
-		// We don't expect any of the above to throw, but better to be safe.
-		return false;
-	}
-}
-
-module.exports = shouldUseNative() ? Object.assign : function (target, source) {
-	var from;
-	var to = toObject(target);
-	var symbols;
-
-	for (var s = 1; s < arguments.length; s++) {
-		from = Object(arguments[s]);
-
-		for (var key in from) {
-			if (hasOwnProperty.call(from, key)) {
-				to[key] = from[key];
-			}
-		}
-
-		if (getOwnPropertySymbols) {
-			symbols = getOwnPropertySymbols(from);
-			for (var i = 0; i < symbols.length; i++) {
-				if (propIsEnumerable.call(from, symbols[i])) {
-					to[symbols[i]] = from[symbols[i]];
-				}
-			}
-		}
-	}
-
-	return to;
-};
-
 
 /***/ }),
 

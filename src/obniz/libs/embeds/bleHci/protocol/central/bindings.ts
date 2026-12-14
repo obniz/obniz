@@ -121,7 +121,8 @@ export class NobleBindings extends EventEmitter<NobleBindingsEventType> {
     allowDuplicates: boolean,
     activeScan: boolean,
     usePhy1m: boolean,
-    usePhyCoded: boolean
+    usePhyCoded: boolean,
+    duration?: number | null // used only by obnizOS >= 8.0.0
   ) {
     if (!usePhy1m && !usePhyCoded) {
       throw new ObnizBleInvalidParameterError(
@@ -142,7 +143,8 @@ export class NobleBindings extends EventEmitter<NobleBindingsEventType> {
   public async startScanningWait(
     serviceUuids: UUID[],
     allowDuplicates: boolean,
-    activeScan: boolean
+    activeScan: boolean,
+    duration?: number | null // used only by obnizOS >= 8.0.0
   ) {
     this._scanServiceUuids = serviceUuids ?? null;
 

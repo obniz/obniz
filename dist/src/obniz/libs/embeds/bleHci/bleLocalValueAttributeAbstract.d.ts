@@ -2,12 +2,19 @@
  * @packageDocumentation
  * @module ObnizCore.Components.Ble.Hci
  */
+import { BleDeviceAddress } from './bleTypes';
 import { BleLocalAttributeAbstract } from './bleLocalAttributeAbstract';
 /**
  * @category Use as Peripheral
  */
 export declare class BleLocalValueAttributeAbstract<ParentClass, ChildrenClass> extends BleLocalAttributeAbstract<ParentClass, ChildrenClass> {
     constructor(params: any);
+    /** @ignore */
+    protected _nativeBindings(): import("./protocol/nimble/peripheralBindings").NimblePeripheralBindings | undefined;
+    /** @ignore */
+    writeFromRemoteWait(): Promise<number[]>;
+    /** @ignore */
+    _writtenByPeer(address: BleDeviceAddress, data: number[]): void;
     /**
      * This writes dataArray.
      * It throws an error when failed.

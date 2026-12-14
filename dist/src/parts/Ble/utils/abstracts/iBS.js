@@ -5,7 +5,7 @@
  */
 /* eslint rulesdir/non-ascii: 0 */
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.BaseiBS01 = exports.BaseiBS = void 0;
+exports.BaseiBS08 = exports.BaseiBS01 = exports.BaseiBS = void 0;
 const ObnizPartsBleAbstract_1 = require("../../../../obniz/ObnizPartsBleAbstract");
 const magic = {
     1: [0x80, 0xbc],
@@ -14,6 +14,8 @@ const magic = {
     3: [0x83, 0xbc],
     4: [0x83, 0xbc],
     5: [0x83, 0xbc],
+    8: [0x88, 0xbc],
+    9: [0x88, 0xbc],
 };
 /** abstract class common to the iBS series iBSシリーズ共通の抽象クラス */
 class BaseiBS extends ObnizPartsBleAbstract_1.ObnizPartsBle {
@@ -128,10 +130,29 @@ BaseiBS.Config = {
         length: 2,
         type: 'unsignedNumLE',
     },
+    /** only for iBS08 / iBS09 (long payload) */
+    illuminance: {
+        index: 9,
+        length: 2,
+        type: 'unsignedNumLE',
+    },
 };
 /** abstract class for iBS iBS01のための抽象クラス */
 class BaseiBS01 extends BaseiBS {
 }
 exports.BaseiBS01 = BaseiBS01;
 BaseiBS01.CompanyID = [0x59, 0x00];
+/**
+ * abstract class for iBS08 / iBS09 (long payload, beacon code 0xBC88)
+ *
+ * iBS08 / iBS09 (長いペイロード、ビーコンコード 0xBC88) のための抽象クラス
+ */
+class BaseiBS08 extends BaseiBS {
+    static getUniqueData(series, subtype, addLength = 8, scanResponse) {
+        return super.getUniqueData(series, subtype, addLength, scanResponse);
+    }
+}
+exports.BaseiBS08 = BaseiBS08;
+BaseiBS08.BeaconDataLength = 0x1a;
+BaseiBS08.CompanyID = [0x2c, 0x08];
 exports.default = BaseiBS;

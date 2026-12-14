@@ -9,6 +9,7 @@ exports.Hci = void 0;
  * @ignore
  */
 const eventemitter3_1 = __importDefault(require("eventemitter3"));
+const hci_1 = require("../hci");
 const ObnizError_1 = require("../../../../ObnizError");
 const bleHelper_1 = __importDefault(require("../bleHelper"));
 /* eslint rulesdir/non-ascii: 0 */
@@ -202,6 +203,7 @@ class Hci extends eventemitter3_1.default {
         this._state = 'poweredOff';
         this._aclStreamObservers = {};
         this._extendedAdvertiseJoinData = {};
+        this._onClose = () => this.stateChange('poweredOff');
         /**
          * @ignore
          * @private
@@ -210,9 +212,7 @@ class Hci extends eventemitter3_1.default {
             // do nothing.
         };
         this._obnizHci = obnizHci;
-        this._obnizHci.Obniz.on('_close', () => {
-            this.stateChange('poweredOff');
-        });
+        this._obnizHci.Obniz.on('_close', this._onClose);
         this._socket = {
             write: (data) => {
                 const arr = Array.from(data);
@@ -237,6 +237,15 @@ class Hci extends eventemitter3_1.default {
     _reset() {
         this.stateChange('poweredOff');
         this.resetBuffers();
+    }
+    dispose() {
+        this._reset();
+        this._obnizHci.Obniz.removeListener('_close', this._onClose);
+        if (this._obnizHci.onread === this._obnizHci.hciProtocolOnSocketData) {
+            this._obnizHci.onread = hci_1.ObnizBLEHci.prototype.onread;
+        }
+        delete this._obnizHci.hciProtocolOnSocketData;
+        this.removeAllListeners();
     }
     async initWait() {
         await this.resetWait();

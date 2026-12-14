@@ -55,6 +55,12 @@ export interface BleDescriptorDefine {
      * Only one can be specifiedIf [[data]]  or [[text]]
      */
     text?: string;
+    /**
+     * What the connected central may do with the descriptor. Default: read only.
+     *
+     * Used on obnizOS 8.0.0 and later. On earlier versions a central can only read.
+     */
+    permissions?: ('read' | 'write')[];
 }
 export interface BleCharacteristicDefine {
     /**
@@ -74,6 +80,8 @@ export interface BleCharacteristicDefine {
      */
     text?: string;
     properties?: BleAttributePropery[];
+    /** On obnizOS 8 and later these must match the read/write properties. Earlier versions ignore them. */
+    permissions?: ('read' | 'write')[];
     descriptors?: (BleDescriptorDefine | BleDescriptor)[];
 }
 export interface BleServiceDefine {

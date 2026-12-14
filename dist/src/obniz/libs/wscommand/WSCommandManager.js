@@ -139,11 +139,15 @@ class WSCommandManager {
             }
         };
         this.events.on('binaryGenerated', append);
-        for (const [name, wscommand] of Object.entries(this.commands)) {
-            wscommand.parseFromJson(json);
+        try {
+            for (const wscommand of Object.values(this.commands)) {
+                wscommand.parseFromJson(json);
+            }
+            return ret;
         }
-        this.events.off('binaryGenerated', append);
-        return ret;
+        finally {
+            this.events.off('binaryGenerated', append);
+        }
     }
     binary2frame(data) {
         const payloads = [];
