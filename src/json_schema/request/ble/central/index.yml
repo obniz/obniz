@@ -19,3 +19,8 @@ description: "use obniz Board as central"
   - {$ref: "/request/ble/central/descriptor_get"}
   - {$ref: "/request/ble/central/descriptor_read"}
   - {$ref: "/request/ble/central/descriptor_write"}
+  - {$ref: "/request/ble/central/pairing"}
+  - {$ref: "/request/ble/central/passkey"}
+  - {$ref: "/request/ble/central/bond_get"}
+  - {$ref: "/request/ble/central/bond_set"}
+  - {$ref: "/request/ble/central/bond_delete"}

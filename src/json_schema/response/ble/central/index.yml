@@ -21,3 +21,8 @@ basePath: "ble"
   - {$ref: "/response/ble/central/descriptor_get_finish"}
   - {$ref: "/response/ble/central/descriptor_write"}
   - {$ref: "/response/ble/central/descriptor_read"}
+  - {$ref: "/response/ble/central/pairing"}
+  - {$ref: "/response/ble/central/passkey_request"}
+  - {$ref: "/response/ble/central/bond_get"}
+  - {$ref: "/response/ble/central/bond_set"}
+  - {$ref: "/response/ble/central/bond_delete"}

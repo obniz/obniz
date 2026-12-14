@@ -1,0 +1,10 @@
+$schema: http://json-schema.org/draft-04/schema#
+id: "/request/ble/peripheral/set_services"
+type: object
+required: [set_services]
+properties:
+  set_services:
+    type: array
+    maxItems: 4
+    items:
+      $ref: "/request/ble/peripheral/service_start#/properties/peripheral/properties/services/items"

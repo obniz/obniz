@@ -45,11 +45,20 @@ export class JsonBinaryConverter {
   }
 
   public static uuidFromBinary(data: any) {
-    const len: any = data[0] * 16 + data[1];
+    let len: number = data[0] * 256 + data[1];
+    if (
+      len > 16 &&
+      data[1] === 0 &&
+      (data[0] === 2 || data[0] === 4 || data[0] === 16)
+    ) {
+      // length was written as little endian (obnizOS 8.0.0 beta).
+      len = data[0];
+    }
     if (len === 0) {
       return null;
     }
     const uuidData: any = data.slice(2);
+    len = Math.min(len, uuidData.length);
     let str: any = '';
     for (let i = 0; i < len; i++) {
       str = ('00' + uuidData[i].toString(16)).slice(-2) + str;

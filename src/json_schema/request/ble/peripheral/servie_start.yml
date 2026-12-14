@@ -54,7 +54,6 @@ properties:
 
                   permissions:
                     type: array
-                    default: [read,write]
                     items:
                       default: [read,write]
                       type: string

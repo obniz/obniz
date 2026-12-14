@@ -18,5 +18,6 @@ properties:
       service_uuid: {$ref: "/uuid"}
       characteristic_uuid: {$ref: "/uuid"}
       result:
-        type: boolean
+        type: string
+        enum: [success, failed]
 
