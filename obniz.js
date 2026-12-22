@@ -2796,6 +2796,7 @@ class ObnizConnection extends eventemitter3_1.default {
         this._isLoopProcessing = false;
         this._nextLoopTimeout = null;
         this._nextPingTimeout = null;
+        this._cloudPingInterval = null;
         this._nextAutoConnectLoopTimeout = null;
         this._lastDataReceivedAt = 0;
         this._localConnectIp = null;
@@ -3305,7 +3306,12 @@ class ObnizConnection extends eventemitter3_1.default {
         }
         this._print_debug('connecting to ' + url);
         return new Promise((resolve, reject) => {
+            let timeout = null;
             const release = () => {
+                if (timeout) {
+                    clearTimeout(timeout);
+                    timeout = null;
+                }
                 if (redirect) {
                     this.off('_cloudConnectRedirect', redirect);
                     redirect = null;
@@ -3335,6 +3341,10 @@ class ObnizConnection extends eventemitter3_1.default {
             };
             this.once('_cloudConnectClose', closed);
             this.socket = this._createCloudSocket(url);
+            // The server may accept TCP but never answer. Do not wait forever.
+            timeout = setTimeout(() => {
+                this.wsOnClose('connection timeout');
+            }, 30 * 1000);
         });
     }
     _createCloudSocket(url) {
@@ -3427,6 +3437,7 @@ class ObnizConnection extends eventemitter3_1.default {
         }
     }
     _disconnectCloud(notify = true) {
+        this._stopCloudPingLoopInBackground();
         this._disconnectLocal();
         if (this.socket) {
             if (this.socket.readyState <= 1) {
@@ -3479,6 +3490,7 @@ class ObnizConnection extends eventemitter3_1.default {
             promise = this._runUserCreatedFunction(this.onconnect, this);
         }
         this._startPingLoopInBackground();
+        this._startCloudPingLoopInBackground();
         if (promise instanceof Promise) {
             promise.finally(() => {
                 this._startLoopInBackgroundWait();
@@ -3736,6 +3748,52 @@ class ObnizConnection extends eventemitter3_1.default {
         if (this._nextPingTimeout) {
             clearTimeout(this._nextPingTimeout);
             this._nextPingTimeout = null;
+        }
+    }
+    /**
+     * Disconnect when obniz Cloud does not answer for 40-60 seconds. Then auto_connect reconnects.
+     *
+     * If the server goes down without closing TCP, the close event never comes and we would stay "connected" forever.
+     * obniz Cloud answers these WebSocket pings by itself. They never reach the device.
+     */
+    _startCloudPingLoopInBackground() {
+        this._stopCloudPingLoopInBackground();
+        const socket = this.socket;
+        if (!socket ||
+            !this.isNode ||
+            typeof socket.ping !== 'function' || // browsers cannot send pings
+            this.constructor.isIpAddress(this.id) // not obniz Cloud but a device
+        ) {
+            return;
+        }
+        let unanswered = 0;
+        let queuedBytes = 0;
+        const onReceive = () => {
+            unanswered = 0;
+        };
+        socket.on('pong', onReceive);
+        socket.on('message', onReceive);
+        this._cloudPingInterval = setInterval(() => {
+            if (socket.readyState !== 1) {
+                return; // already closing
+            }
+            // The answer is late while a lot of data is being sent. As long as the queue gets shorter, it is alive.
+            if (socket.bufferedAmount < queuedBytes) {
+                unanswered = 0;
+            }
+            queuedBytes = socket.bufferedAmount;
+            if (unanswered >= 2) {
+                this.wsOnClose('no response from obniz Cloud');
+                return;
+            }
+            unanswered++;
+            socket.ping();
+        }, 20 * 1000);
+    }
+    _stopCloudPingLoopInBackground() {
+        if (this._cloudPingInterval) {
+            clearInterval(this._cloudPingInterval);
+            this._cloudPingInterval = null;
         }
     }
     throwErrorIfOffline() {

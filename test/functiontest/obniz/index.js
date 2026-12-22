@@ -712,6 +712,128 @@ describe('obniz.index', function () {
     expect(obniz.connectionState).to.equal('closed');
   });
 
+  describe('when the server does not answer', () => {
+    const readyMessage = JSON.stringify([
+      { ws: { ready: true, obniz: { firmware: '1.0.3' } } },
+    ]);
+    const realSetTimeout = setTimeout;
+    let port;
+    let server;
+    let obniz;
+    let clock;
+
+    // Advance the fake clock second by second and let network events happen.
+    async function tickWait(seconds) {
+      for (let i = 0; i < seconds; i++) {
+        clock.tick(1000);
+        await new Promise((resolve) => realSetTimeout(resolve, 1));
+      }
+    }
+
+    beforeEach(async () => {
+      port = await getPort();
+    });
+
+    afterEach(async () => {
+      if (clock) {
+        clock.restore();
+        clock = null;
+      }
+      if (server) {
+        for (const c of server.clients) {
+          c.terminate();
+        }
+        server.close();
+        server = null;
+      }
+      await obniz.closeWait();
+    });
+
+    async function connectToServerWait(connections) {
+      server = testUtil.createServer(port);
+      server.on('connection', (c) => {
+        connections.push(c);
+        c.send(readyMessage);
+      });
+      clock = sinon.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] });
+      obniz = testUtil.createObniz(port, '11111111');
+      obniz.onclose = sinon.stub();
+      await obniz.connectWait();
+    }
+
+    it('reconnect if it stops answering after connected', async () => {
+      const connections = [];
+      await connectToServerWait(connections);
+      connections[0]._socket.pause(); // TCP is still open
+
+      await tickWait(39);
+      sinon.assert.notCalled(obniz.onclose);
+      await tickWait(21);
+      sinon.assert.calledOnce(obniz.onclose);
+      await obniz.connectWait();
+      expect(connections.length).to.equal(2);
+    });
+
+    it('keep the connection while it answers', async () => {
+      const connections = [];
+      await connectToServerWait(connections);
+
+      await tickWait(5 * 60);
+      sinon.assert.notCalled(obniz.onclose);
+      expect(connections.length).to.equal(1);
+    });
+
+    it('stop checking after closeWait', async () => {
+      await connectToServerWait([]);
+      expect(clock.countTimers()).to.equal(1);
+
+      await obniz.closeWait();
+      expect(clock.countTimers()).to.equal(0);
+    });
+
+    it('keep the connection while a lot of data is being sent', async () => {
+      const connections = [];
+      await connectToServerWait(connections);
+      connections[0]._socket.pause(); // the answer comes after the data
+      let queuedBytes = 1000 * 1000;
+      Object.defineProperty(obniz.socket, 'bufferedAmount', {
+        get: () => queuedBytes,
+      });
+
+      for (let i = 0; i < 10; i++) {
+        await tickWait(20);
+        queuedBytes -= 1000;
+      }
+      sinon.assert.notCalled(obniz.onclose);
+      await tickWait(80); // the data does not go out any more
+      sinon.assert.calledOnce(obniz.onclose);
+    });
+
+    it('reconnect if it does not answer the connection request', async () => {
+      let requests = 0;
+      server = new testUtil.WSServer({
+        host: 'localhost',
+        port,
+        verifyClient: (info, accept) => {
+          requests++;
+          if (requests > 1) {
+            accept(true);
+          }
+        },
+      });
+      server.on('connection', (c) => c.send(readyMessage));
+      clock = sinon.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+      obniz = testUtil.createObniz(port, '11111111');
+
+      await tickWait(29);
+      expect(requests).to.equal(1);
+      expect(obniz.connectionState).to.equal('connecting');
+      await tickWait(5);
+      expect(requests).to.equal(2);
+      expect(obniz.connectionState).to.equal('connected');
+    });
+  });
+
   function wait(ms) {
     return new Promise((resolve) => {
       setTimeout(resolve, ms);
