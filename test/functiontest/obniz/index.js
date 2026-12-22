@@ -701,6 +701,17 @@ describe('obniz.index', function () {
     server.close();
   }).timeout(30 * 1000);
 
+  it('closeWait finishes while waiting for the next retry', async () => {
+    const port = await getPort(); // no server
+    const obniz = testUtil.createObniz(port, '11111111');
+    await new Promise((resolve) => obniz.once('_close', resolve));
+    await wait(10);
+    expect(obniz.connectionState).to.equal('connecting');
+
+    await obniz.closeWait();
+    expect(obniz.connectionState).to.equal('closed');
+  });
+
   function wait(ms) {
     return new Promise((resolve) => {
       setTimeout(resolve, ms);

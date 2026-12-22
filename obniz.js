@@ -3004,6 +3004,11 @@ class ObnizConnection extends eventemitter3_1.default {
      */
     async closeWait() {
         this.autoConnect = false;
+        if (!this.socket) {
+            // Waiting for the next retry. There is nothing to close, so no close event comes.
+            this.connectionState = 'closed';
+            return;
+        }
         if (this.connectionState === 'connecting' ||
             this.connectionState === 'connected' ||
             this.connectionState === 'closing') {
