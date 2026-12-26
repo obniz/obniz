@@ -15,6 +15,7 @@ temp
 log
 
 /test*.js
+/test*.ts
 /test*.html
 /test/test*.html
 /test/test*.js
