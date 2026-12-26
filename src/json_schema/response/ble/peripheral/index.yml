@@ -5,6 +5,7 @@ id: "/response/ble/peripheral"
 basePath: "ble"
 
 "anyOf":
+  - {$ref: "/response/ble/peripheral/operation_result"}
   - {$ref: "/response/ble/peripheral/status"}
   - {$ref: "/response/ble/peripheral/characteristic_read"}
   - {$ref: "/response/ble/peripheral/characteristic_write"}

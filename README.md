@@ -31,6 +31,19 @@
 - ☁️ **Cloud Connected** — Control devices remotely via WebSocket
 - ⚡ **Real-time** — Low latency hardware control over the internet
 
+## BLE compatibility in v5.0.0-beta.1
+
+Call `await obniz.ble.initWait()` as usual. The SDK selects the BLE implementation for the connected firmware.
+
+| obnizOS | BLE host | `obniz.ble.isNimble` |
+| --- | --- | --- |
+| 3 through 7 | SDK via HCI | `false` |
+| 8 and later, including 8.0.0 betas | NimBLE on the device | `true` |
+
+On OS 8, use the existing high-level APIs for scanning, connections, GATT reads, writes, notifications and regular advertising. Receiving extended advertisements, pairing and custom GATT descriptors require firmware support. Register services before calling `await obniz.ble.advertisement.startWait()`.
+
+OS 8 does not support direct HCI access, transmitting extended advertisements, reading the connected RSSI, reading or changing the PHY, or accessing attributes by ATT handle. TypeScript callers that access `hciProtocol` directly should check for `undefined` because it is absent on OS 8.
+
 ## 🚀 Quick Start
 
 ### Installation

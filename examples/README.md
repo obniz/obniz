@@ -12,7 +12,6 @@ obniz SDKのサンプル集。
 | サーバ (Node.js / TypeScript) から obniz を触る | [`nodejs/peripherals/`](./nodejs/peripherals) |
 | obniz の上で動くLuaプラグイン | [`nodejs/plugin/`](./nodejs/plugin) |
 | ハードウェア固有 (iekilo1, iemicro1 など) | [`nodejs/hardwares/`](./nodejs/hardwares) |
-| obnizクラウド・ホステッドアプリ | [`nodejs/app/`](./nodejs/app) |
 | `setQueueMode` 等のシステム機能 | [`nodejs/system/`](./nodejs/system) |
 
 ## Node.js (TypeScript)
@@ -52,7 +51,6 @@ npx ts-node examples/nodejs/peripherals/io/blink.ts
 - [system](./nodejs/system) — boot reason, queue mode, タイムスタンプ
 - [plugin](./nodejs/plugin) — obniz本体上で動くLuaプラグインをアップロード/操作する例
 - [hardwares](./nodejs/hardwares) — iekilo1 / iemicro1 等のハードウェア固有サンプル
-- [app](./nodejs/app) — ホステッドアプリAPIの利用例
 
 ## HTML
 

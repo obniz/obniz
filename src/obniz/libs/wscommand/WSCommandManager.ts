@@ -197,11 +197,14 @@ export class WSCommandManager<C extends Record<string, WSCommandAbstract>> {
       }
     };
     this.events.on('binaryGenerated', append);
-    for (const [name, wscommand] of Object.entries(this.commands)) {
-      wscommand.parseFromJson(json);
+    try {
+      for (const wscommand of Object.values(this.commands)) {
+        wscommand.parseFromJson(json);
+      }
+      return ret;
+    } finally {
+      this.events.off('binaryGenerated', append);
     }
-    this.events.off('binaryGenerated', append);
-    return ret;
   }
 
   public binary2frame(data: Uint8Array): Payload[] {

@@ -75,7 +75,10 @@
         1
       ]
     },
-    "switch": {}
+    "switch": {},
+    "storage": {
+      "min_firmware_major": 8
+    }
   },
   "protocol": {
     "tcp": {

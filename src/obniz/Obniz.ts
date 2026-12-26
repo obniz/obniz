@@ -92,6 +92,8 @@ import { ObnizBleUnknownPeripheralError as _ObnizBleUnknownPeripheralError } fro
 import { ObnizBleUnknownServiceError as _ObnizBleUnknownServiceError } from './ObnizError';
 import { ObnizBleUnsupportedHciError as _ObnizBleUnsupportedHciError } from './ObnizError';
 import { ObnizBleUnSupportedOSVersionError as _ObnizBleUnSupportedOSVersionError } from './ObnizError';
+import { ObnizBleUnsupportedOperationError as _ObnizBleUnsupportedOperationError } from './ObnizError';
+import { ObnizBleOperationFailedError as _ObnizBleOperationFailedError } from './ObnizError';
 import { ObnizDeprecatedFunctionError as _ObnizDeprecatedFunctionError } from './ObnizError';
 import { ObnizError as _ObnizError } from './ObnizError';
 import { ObnizI2cError as _ObnizI2cError } from './ObnizError';
@@ -216,6 +218,8 @@ export namespace Obniz {
   export type ObnizBleUnknownServiceError = _ObnizBleUnknownServiceError;
   export type ObnizBleUnsupportedHciError = _ObnizBleUnsupportedHciError;
   export type ObnizBleUnSupportedOSVersionError = _ObnizBleUnSupportedOSVersionError;
+  export type ObnizBleUnsupportedOperationError = _ObnizBleUnsupportedOperationError;
+  export type ObnizBleOperationFailedError = _ObnizBleOperationFailedError;
   export type ObnizBoard = _ObnizBoard;
   export type ObnizDeprecatedFunctionError = _ObnizDeprecatedFunctionError;
   export type ObnizError = _ObnizError;

@@ -1,7 +1,8 @@
 const path = require('path');
+const webpack = require('webpack');
 
-const nodeExternals = require('webpack-node-externals');
 module.exports = {
+  target: 'web',
   mode: 'development',
   entry: path.join(__dirname, '../dist/src/obniz/index.js'),
   output: {
@@ -11,7 +12,16 @@ module.exports = {
     library: 'Obniz',
     hashFunction: 'sha256',
   },
-  devtool: 'none',
+  devtool: false,
+  resolve: {
+    // Browser versions of Node.js modules. webpack 5 no longer adds them by itself.
+    // Our own replacements (ws, canvas and so on) are in "browser" of package.json.
+    fallback: {
+      crypto: require.resolve('crypto-browserify'),
+      stream: require.resolve('stream-browserify'),
+      vm: require.resolve('vm-browserify'),
+    },
+  },
   module: {
     rules: [
       {
@@ -44,20 +54,12 @@ module.exports = {
       },
     ],
   },
-  externals: [
-    nodeExternals({
-      modulesFromFile: {
-        include: ['devDependencies'],
-      },
-      whitelist: [
-        'dialog-polyfill',
-        'dialog-polyfill/dist/dialog-polyfill.css',
-      ],
+  plugins: [
+    new webpack.ProvidePlugin({
+      Buffer: ['buffer', 'Buffer'],
+      process: 'process/browser',
     }),
   ],
-  stats: {
-    warningsFilter: [
-      /(?!require function is used in a way in which dependencies cannot be statically extracted)/,
-    ],
-  },
+  // The code that calls require() like this runs only on Node.js.
+  ignoreWarnings: [/require function is used in a way/],
 };

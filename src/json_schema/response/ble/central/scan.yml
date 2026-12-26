@@ -21,6 +21,7 @@ properties:
           - scannable_advertising
           - non_connectable_advertising
           - scan_response
+          - extended_advertising
       device_type:
         type: string
         enum: [ble, dumo, breder]
@@ -33,5 +34,48 @@ properties:
       rssi:
         type: integer
         maximum: 0
-      adv_data: {$ref: "/bleAdvertiseData"}
-      scan_resp: {$ref: "/bleAdvertiseData"}
+      adv_data:
+        description: "At most 31 bytes, or 1650 bytes of an extended advertisement."
+        type: array
+        maxItems: 1650
+        items:
+          type: integer
+          minimum: 0
+          maximum: 255
+      scan_resp:
+        description: "At most 31 bytes, or 1650 bytes of the scan response to an extended advertisement."
+        type: array
+        maxItems: 1650
+        items:
+          type: integer
+          minimum: 0
+          maximum: 255
+      extended:
+        description: "Only with ble_event_type extended_advertising, which obnizOS >= 8.0.0 reports to a scan started with extended. A long advertisement is reported whole."
+        type: object
+        required: [connectable, scannable, directed, scan_response, primary_phy, secondary_phy, sid, tx_power]
+        additionalProperties: false
+        properties:
+          connectable:
+            type: boolean
+          scannable:
+            type: boolean
+          directed:
+            type: boolean
+          scan_response:
+            type: boolean
+            description: "true: the data is in scan_resp. false: it is in adv_data."
+          primary_phy:
+            type: string
+            enum: ["1m", "coded"]
+          secondary_phy:
+            type: string
+            enum: ["none", "1m", "2m", "coded"]
+          sid:
+            description: "Advertising set id, null if the advertisement has none."
+            type: [integer, "null"]
+            minimum: 0
+            maximum: 15
+          tx_power:
+            description: "dBm, null if the advertisement does not tell."
+            type: [integer, "null"]

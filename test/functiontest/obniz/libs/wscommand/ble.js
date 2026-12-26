@@ -35,6 +35,33 @@ describe('ble.log', function () {
     expect(compress).to.be.deep.equal(binary);
   });
 
+  it('encodes native BLE lifecycle commands and the optional scan mode', function () {
+    const encode = (ble) =>
+      Array.from(this.obniz.wsCommandManager.compress({ ble }));
+    expect(encode({ initialize: true })).to.deep.equal([11, 41, 0]);
+    expect(encode({ deinitialize: true })).to.deep.equal([11, 42, 0]);
+    expect(encode({ scan: { duration: 10, active: false } })).to.deep.equal([
+      11,
+      4,
+      5,
+      0,
+      0,
+      0,
+      10,
+      0,
+    ]);
+    expect(encode({ scan: { duration: 10, active: true } })).to.deep.equal([
+      11,
+      4,
+      5,
+      0,
+      0,
+      0,
+      10,
+      1,
+    ]);
+  });
+
   it('response test no.1', function () {
     const responseBinaryString =
       'b 6 40 56 0 3d 97 3c b8 e0 50 2 1 3 ff ff ff cd 1e ff 6 0 1 9 20 0 bc 5 3f b0 df 8a 88 30 c 4e 83 f3 ea 3a 18 74 74 5b 52 df 11 97 8a 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1f 0';
@@ -818,6 +845,97 @@ describe('ble.log', function () {
     const binary = new Uint8Array(binaryArray);
 
     expect(compress).to.be.deep.equal(binary);
+  });
+
+  it('connect random address (obnizOS >= 8.0.0)', function () {
+    const requestJson = [
+      { ble: { connect: { address: 'e5f678800700', address_type: 'random' } } },
+    ];
+    const isValidCommand = testUtil.isValidCommandRequestJson(requestJson);
+    expect(isValidCommand.valid).to.be.true;
+    const compress = this.obniz.wsCommandManager.compress(requestJson[0]);
+    expect(compress).to.be.deep.equal(
+      new Uint8Array([0x0b, 0x07, 0x08, 0, 0x07, 0x80, 0x78, 0xf6, 0xe5, 0, 1])
+    );
+  });
+
+  it('generic command error (obnizOS >= 8.0.0)', function () {
+    // module 11, func 0xff, payload: 0, err, func
+    const binary = new Uint8Array([0x0b, 0xff, 0x03, 0x00, 0x01, 0x0a]);
+    const json = this.obniz.wsCommandManager.binary2Json(binary);
+    const isValidCommand = testUtil.isValidCommandResponseJson(json);
+    expect(isValidCommand.valid).to.be.true;
+    expect(json).to.be.deep.equal([
+      {
+        ble: {
+          error: {
+            module_error_code: 0,
+            error_code: 1,
+            function_code: 10,
+            message:
+              'obnizOS rejected ble command(write characteristic) error=1',
+          },
+        },
+      },
+    ]);
+  });
+
+  it('uuid length written as little endian (obnizOS 8.0.0 beta)', function () {
+    // get_service_result: address + uuid(len LE)
+    const payload = [
+      0x00,
+      0x07,
+      0x80,
+      0x78,
+      0xf6,
+      0xe5,
+      0x02,
+      0x00,
+      0xf0,
+      0xff,
+    ];
+    for (let i = 0; i < 14; i++) payload.push(0);
+    const binary = new Uint8Array([0x0b, 0x08, payload.length, ...payload]);
+    const json = this.obniz.wsCommandManager.binary2Json(binary);
+    expect(json).to.be.deep.equal([
+      {
+        ble: {
+          get_service_result: {
+            address: 'e5f678800700',
+            service_uuid: 'fff0',
+          },
+        },
+      },
+    ]);
+  });
+
+  it('scan result of obnizOS 8.0.0 beta (discovery_result, rssi LE)', function () {
+    const payload = new Array(86).fill(0);
+    payload[0] = 2; // discovery_result
+    [0x00, 0x07, 0x80, 0x78, 0xf6, 0xe5].forEach(
+      (v, i) => (payload[1 + i] = v)
+    );
+    payload[7] = 2; // ble
+    payload[8] = 1; // random
+    payload[9] = 0; // ADV_IND
+    // rssi -60 little endian int32
+    payload[10] = 0xc4;
+    payload[11] = 0xff;
+    payload[12] = 0xff;
+    payload[13] = 0xff;
+    payload[14] = 0x02;
+    payload[15] = 0x01;
+    payload[16] = 0x06;
+    payload[84] = 3; // adv length
+    const binary = new Uint8Array([0x0b, 0x06, 0x40, 0x56, ...payload]);
+    const json = this.obniz.wsCommandManager.binary2Json(binary);
+    const isValidCommand = testUtil.isValidCommandResponseJson(json);
+    expect(isValidCommand.valid).to.be.true;
+    expect(json[0].ble.scan_result.address).to.be.equal('e5f678800700');
+    expect(json[0].ble.scan_result.rssi).to.be.equal(-60);
+    expect(json[0].ble.scan_result.address_type).to.be.equal('random');
+    expect(json[0].ble.scan_result.adv_data).to.be.deep.equal([2, 1, 6]);
+    expect(json[0].ble.scan_result.scan_resp).to.be.deep.equal([]);
   });
 
   it('disconnect', function () {
@@ -4303,5 +4421,819 @@ describe('ble.log', function () {
     const binary = new Uint8Array(binaryArray);
 
     expect(compress).to.be.deep.equal(binary);
+  });
+
+  describe('obnizOS >= 8.0.0 additions', function () {
+    const ADDRESS = 'e5f678800700';
+    const ADDRESS_BYTES = [0x00, 0x07, 0x80, 0x78, 0xf6, 0xe5];
+    const LTK = [...new Array(16).keys()].map((i) => 0xa0 + i);
+    // The 18 byte uuid of requests: length (2 bytes, big endian), then the
+    // uuid in little endian, padded to 16 bytes.
+    const uuid16 = (value) => [
+      0,
+      2,
+      value & 0xff,
+      value >> 8,
+      ...new Array(14).fill(0),
+    ];
+
+    const encode = (ctx, ble) => {
+      const request = [{ ble }];
+      expect(testUtil.isValidCommandRequestJson(request).valid).to.be.true;
+      return Array.from(ctx.obniz.wsCommandManager.compress(request[0]));
+    };
+    const decode = (ctx, func, payload) => {
+      const json = ctx.obniz.wsCommandManager.binary2Json(
+        new Uint8Array([11, func, payload.length, ...payload])
+      );
+      expect(testUtil.isValidCommandResponseJson(json).valid).to.be.true;
+      expect(json.length).to.equal(1);
+      return json[0].ble;
+    };
+    // JSON that matches no request schema is not sent.
+    const isInvalid = (ctx, ble) => {
+      try {
+        ctx.obniz.wsCommandManager.compress({ ble });
+      } catch (e) {
+        return true;
+      }
+      return false;
+    };
+
+    it('scan start with options and device filters', function () {
+      // duration is big endian. options: bit0 duplicates, bit1 compact results
+      expect(
+        encode(this, {
+          scan: {
+            duration: 10,
+            active: false,
+            duplicate: false,
+            compact: true,
+          },
+        })
+      ).to.deep.equal([11, 4, 6, 0, 0, 0, 10, 0, 2]);
+      expect(
+        encode(this, { scan: { duration: 0x01020304, duplicate: true } })
+      ).to.deep.equal([11, 4, 6, 1, 2, 3, 4, 1, 1]);
+      expect(
+        encode(this, {
+          scan: { duration: 10, active: true, duplicate: true, compact: true },
+        })
+      ).to.deep.equal([11, 4, 6, 0, 0, 0, 10, 1, 3]);
+      expect(
+        encode(this, {
+          scan: {
+            duration: 10,
+            active: true,
+            duplicate: false,
+            compact: true,
+            filters: [
+              { address: ADDRESS },
+              { data: [0x09, 0x6f, 0x62] },
+              { data: [0xf0, 0xff] },
+            ],
+          },
+        })
+      ).to.deep.equal([
+        11,
+        4,
+        24,
+        0,
+        0,
+        0,
+        10,
+        1,
+        2,
+        3,
+        // address filter
+        0,
+        6,
+        ...ADDRESS_BYTES,
+        // data patterns
+        1,
+        3,
+        0x09,
+        0x6f,
+        0x62,
+        1,
+        2,
+        0xf0,
+        0xff,
+      ]);
+      // An empty list is sent as no filter.
+      expect(
+        encode(this, { scan: { duration: 10, compact: true, filters: [] } })
+      ).to.deep.equal([11, 4, 7, 0, 0, 0, 10, 1, 2, 0]);
+      // The forms obnizOS 8.0.0-beta.7 knows stay as they are.
+      expect(encode(this, { scan: { duration: 10 } })).to.deep.equal([
+        11,
+        4,
+        4,
+        0,
+        0,
+        0,
+        10,
+      ]);
+      expect(
+        encode(this, { scan: { duration: 10, active: true } })
+      ).to.deep.equal([11, 4, 5, 0, 0, 0, 10, 1]);
+    });
+
+    it('scan start refuses filters that obnizOS cannot hold', function () {
+      const scan = (filters) => ({ scan: { duration: 10, filters } });
+      const pattern = (length) => ({ data: new Array(length).fill(1) });
+      expect(isInvalid(this, scan(new Array(16).fill(pattern(2))))).to.be.false;
+      expect(isInvalid(this, scan(new Array(17).fill(pattern(2))))).to.be.true;
+      expect(isInvalid(this, scan([pattern(31)]))).to.be.false;
+      expect(isInvalid(this, scan([pattern(32)]))).to.be.true;
+      expect(isInvalid(this, scan([pattern(0)]))).to.be.true;
+      expect(isInvalid(this, scan([{ data: [256] }]))).to.be.true;
+      expect(isInvalid(this, scan([{ address: ADDRESS, data: [1] }]))).to.be
+        .true;
+      expect(isInvalid(this, scan([{ address: '0011' }]))).to.be.true;
+    });
+
+    it('compact scan result', function () {
+      // event, address, device type, address type, event type, rssi, length, data
+      const advertisement = decode(this, 6, [
+        2,
+        ...ADDRESS_BYTES,
+        2,
+        1,
+        0,
+        0xc4,
+        3,
+        0x02,
+        0x01,
+        0x06,
+      ]);
+      expect(advertisement).to.deep.equal({
+        scan_result: {
+          address: ADDRESS,
+          device_type: 'ble',
+          address_type: 'random',
+          ble_event_type: 'connectable_advertisemnt',
+          rssi: -60,
+          adv_data: [2, 1, 6],
+          flag: 0,
+          scan_resp: [],
+        },
+      });
+      const response = decode(this, 6, [
+        2,
+        ...ADDRESS_BYTES,
+        2,
+        0,
+        4,
+        0xff,
+        7,
+        0x06,
+        0x09,
+        0x6f,
+        0x62,
+        0x6e,
+        0x69,
+        0x7a,
+      ]);
+      expect(response.scan_result).to.deep.equal({
+        address: ADDRESS,
+        device_type: 'ble',
+        address_type: 'public',
+        ble_event_type: 'scan_response',
+        rssi: -1,
+        adv_data: [],
+        flag: 0,
+        scan_resp: [6, 9, 0x6f, 0x62, 0x6e, 0x69, 0x7a],
+      });
+      // No data, the other address and event types, the longest data.
+      const types = [
+        [2, 3, 'rpa_public', 'non_connectable_advertising'],
+        [3, 1, 'rpa_random', 'connectable_directed_advertisemnt'],
+        [0, 2, 'public', 'scannable_advertising'],
+      ];
+      for (const [addressType, eventType, addressName, eventName] of types) {
+        const empty = decode(this, 6, [
+          2,
+          ...ADDRESS_BYTES,
+          2,
+          addressType,
+          eventType,
+          0x80,
+          0,
+        ]).scan_result;
+        expect(empty.address_type).to.equal(addressName);
+        expect(empty.ble_event_type).to.equal(eventName);
+        expect(empty.rssi).to.equal(-128);
+        expect(empty.adv_data).to.deep.equal([]);
+        expect(empty.scan_resp).to.deep.equal([]);
+      }
+      const longest = [...new Array(31).keys()];
+      expect(
+        decode(this, 6, [2, ...ADDRESS_BYTES, 2, 1, 3, 0, 31, ...longest])
+          .scan_result.adv_data
+      ).to.deep.equal(longest);
+      // Bytes after the announced length are not data.
+      expect(
+        decode(this, 6, [2, ...ADDRESS_BYTES, 2, 1, 0, 0, 1, 7, 8, 9])
+          .scan_result.adv_data
+      ).to.deep.equal([7]);
+    });
+
+    it('scan start for extended advertisements', function () {
+      // options bit2: extended advertisements too, bit3: not on LE 1M,
+      // bit4: not on LE Coded
+      expect(
+        encode(this, {
+          scan: {
+            duration: 10,
+            active: true,
+            duplicate: false,
+            compact: true,
+            extended: true,
+          },
+        })
+      ).to.deep.equal([11, 4, 6, 0, 0, 0, 10, 1, 0x06]);
+      expect(
+        encode(this, { scan: { duration: 0, extended: true, phy_1m: false } })
+      ).to.deep.equal([11, 4, 6, 0, 0, 0, 0, 1, 0x0c]);
+      expect(
+        encode(this, {
+          scan: {
+            duration: 0,
+            active: false,
+            duplicate: true,
+            extended: true,
+            phy_1m: true,
+            phy_coded: false,
+          },
+        })
+      ).to.deep.equal([11, 4, 6, 0, 0, 0, 0, 0, 0x15]);
+      expect(
+        encode(this, {
+          scan: { duration: 10, compact: true, extended: false },
+        })
+      ).to.deep.equal([11, 4, 6, 0, 0, 0, 10, 1, 0x02]);
+      expect(isInvalid(this, { scan: { duration: 10, extended: 1 } })).to.be
+        .true;
+      expect(isInvalid(this, { scan: { duration: 10, phy_coded: 'no' } })).to.be
+        .true;
+    });
+
+    it('extended advertisement', function () {
+      // event, address, device type, address type, event type 5, rssi,
+      // properties, primary PHY, secondary PHY, set id, tx power, length (2), data
+      const frame = (properties, phys, sid, txPower, data) => [
+        2,
+        ...ADDRESS_BYTES,
+        2,
+        1,
+        5,
+        0xb0,
+        properties,
+        ...phys,
+        sid,
+        txPower,
+        data.length & 0xff,
+        data.length >> 8,
+        ...data,
+      ];
+      // Payloads of 64 bytes and more have a two byte length.
+      const decodeLong = (ctx, payload) => {
+        const json = ctx.obniz.wsCommandManager.binary2Json(
+          new Uint8Array([
+            11,
+            6,
+            0x40 | (payload.length >> 8),
+            payload.length & 0xff,
+            ...payload,
+          ])
+        );
+        expect(testUtil.isValidCommandResponseJson(json).valid).to.be.true;
+        expect(json.length).to.equal(1);
+        return json[0].ble;
+      };
+      expect(
+        decode(this, 6, frame(0x01, [3, 3], 2, 0xf4, [2, 1, 6]))
+      ).to.deep.equal({
+        scan_result: {
+          address: ADDRESS,
+          device_type: 'ble',
+          address_type: 'random',
+          ble_event_type: 'extended_advertising',
+          rssi: -80,
+          adv_data: [2, 1, 6],
+          flag: 0,
+          scan_resp: [],
+          extended: {
+            connectable: true,
+            scannable: false,
+            directed: false,
+            scan_response: false,
+            primary_phy: 'coded',
+            secondary_phy: 'coded',
+            sid: 2,
+            tx_power: -12,
+          },
+        },
+      });
+      // A scan response, without a set id and without its power, on LE 2M.
+      const response = decode(
+        this,
+        6,
+        frame(0x0e, [1, 2], 0xff, 127, [3, 9, 0x6f, 0x62])
+      ).scan_result;
+      expect(response.adv_data).to.deep.equal([]);
+      expect(response.scan_resp).to.deep.equal([3, 9, 0x6f, 0x62]);
+      expect(response.extended).to.deep.equal({
+        connectable: false,
+        scannable: true,
+        directed: true,
+        scan_response: true,
+        primary_phy: '1m',
+        secondary_phy: '2m',
+        sid: null,
+        tx_power: null,
+      });
+      // No data, as long as a result in the fixed form (86 bytes), the longest.
+      for (const size of [0, 68, 1650]) {
+        const data = [...new Array(size).keys()].map((i) => (i * 3) & 0xff);
+        const result = decodeLong(this, frame(0, [1, 0], 0, 0, data))
+          .scan_result;
+        expect(result.ble_event_type).to.equal('extended_advertising');
+        expect(result.adv_data).to.deep.equal(data);
+        expect(result.extended.secondary_phy).to.equal('none');
+        expect(result.extended.sid).to.equal(0);
+        expect(result.extended.tx_power).to.equal(0);
+      }
+      // Bytes after the announced length are not data.
+      const cut = frame(0, [1, 1], 0, 0, [7, 8, 9]);
+      cut[16] = 1;
+      expect(decode(this, 6, cut).scan_result.adv_data).to.deep.equal([7]);
+    });
+
+    it('connect to a peripheral that may advertise on LE Coded', function () {
+      // options bit2: on LE Coded as well, bit3: not on LE 1M
+      expect(
+        encode(this, {
+          connect: {
+            address: ADDRESS,
+            address_type: 'random',
+            phy_coded: true,
+          },
+        })
+      ).to.deep.equal([11, 7, 9, ...ADDRESS_BYTES, 0, 1, 4]);
+      expect(
+        encode(this, {
+          connect: { address: ADDRESS, phy_coded: true, phy_1m: false },
+        })
+      ).to.deep.equal([11, 7, 9, ...ADDRESS_BYTES, 0, 0, 0x0c]);
+      expect(
+        encode(this, {
+          connect: {
+            address: ADDRESS,
+            mtu_exchange: false,
+            passkey_input: true,
+            phy_coded: true,
+            phy_1m: true,
+          },
+        })
+      ).to.deep.equal([11, 7, 9, ...ADDRESS_BYTES, 0, 0, 7]);
+      expect(
+        encode(this, { connect: { address: ADDRESS, phy_coded: false } })
+      ).to.deep.equal([11, 7, 9, ...ADDRESS_BYTES, 0, 0, 0]);
+    });
+
+    it('connect with options', function () {
+      // address, 0: connect, address type, options bit0: no MTU exchange
+      expect(
+        encode(this, {
+          connect: {
+            address: ADDRESS,
+            address_type: 'random',
+            mtu_exchange: false,
+          },
+        })
+      ).to.deep.equal([11, 7, 9, ...ADDRESS_BYTES, 0, 1, 1]);
+      expect(
+        encode(this, { connect: { address: ADDRESS, mtu_exchange: true } })
+      ).to.deep.equal([11, 7, 9, ...ADDRESS_BYTES, 0, 0, 0]);
+      expect(
+        encode(this, { connect: { address: ADDRESS, address_type: 'random' } })
+      ).to.deep.equal([11, 7, 8, ...ADDRESS_BYTES, 0, 1]);
+      // options bit1: a passkey can be entered for this peer
+      expect(
+        encode(this, {
+          connect: {
+            address: ADDRESS,
+            address_type: 'random',
+            passkey_input: true,
+          },
+        })
+      ).to.deep.equal([11, 7, 9, ...ADDRESS_BYTES, 0, 1, 2]);
+      expect(
+        encode(this, {
+          connect: {
+            address: ADDRESS,
+            mtu_exchange: false,
+            passkey_input: true,
+          },
+        })
+      ).to.deep.equal([11, 7, 9, ...ADDRESS_BYTES, 0, 0, 3]);
+      expect(
+        encode(this, {
+          connect: {
+            address: ADDRESS,
+            mtu_exchange: true,
+            passkey_input: false,
+          },
+        })
+      ).to.deep.equal([11, 7, 9, ...ADDRESS_BYTES, 0, 0, 0]);
+    });
+
+    it('connection status with the MTU', function () {
+      expect(decode(this, 7, [...ADDRESS_BYTES, 0, 0x00, 0x01])).to.deep.equal({
+        status_update: { address: ADDRESS, status: 'connected', mtu: 256 },
+      });
+      expect(decode(this, 7, [...ADDRESS_BYTES, 0, 23, 0])).to.deep.equal({
+        status_update: { address: ADDRESS, status: 'connected', mtu: 23 },
+      });
+      // obnizOS 8.0.0-beta.7 and disconnections carry no MTU.
+      expect(decode(this, 7, [...ADDRESS_BYTES, 0])).to.deep.equal({
+        status_update: { address: ADDRESS, status: 'connected' },
+      });
+      expect(decode(this, 7, [...ADDRESS_BYTES, 1])).to.deep.equal({
+        status_update: { address: ADDRESS, status: 'disconnected' },
+      });
+      expect(decode(this, 7, [...ADDRESS_BYTES, 1, 0, 0])).to.deep.equal({
+        status_update: { address: ADDRESS, status: 'disconnected' },
+      });
+    });
+
+    it('pairing and passkey', function () {
+      expect(encode(this, { pairing: { address: ADDRESS } })).to.deep.equal([
+        11,
+        46,
+        7,
+        ...ADDRESS_BYTES,
+        0,
+      ]);
+      expect(
+        encode(this, {
+          pairing: { address: ADDRESS, io_capability: 'keyboard' },
+        })
+      ).to.deep.equal([11, 46, 7, ...ADDRESS_BYTES, 1]);
+      // 999999 = 0x000f423f, little endian
+      expect(
+        encode(this, { passkey: { address: ADDRESS, passkey: 999999 } })
+      ).to.deep.equal([11, 47, 10, ...ADDRESS_BYTES, 0x3f, 0x42, 0x0f, 0x00]);
+      expect(
+        encode(this, { passkey: { address: ADDRESS, passkey: 0 } })
+      ).to.deep.equal([11, 47, 10, ...ADDRESS_BYTES, 0, 0, 0, 0]);
+      expect(
+        isInvalid(this, { passkey: { address: ADDRESS, passkey: 1000000 } })
+      ).to.be.true;
+      expect(
+        isInvalid(this, { pairing: { address: ADDRESS, io_capability: 'x' } })
+      ).to.be.true;
+
+      // address, status, flags(encrypted, authenticated, bonded), key size
+      expect(decode(this, 46, [...ADDRESS_BYTES, 0, 0x07, 16])).to.deep.equal({
+        pairing_result: {
+          address: ADDRESS,
+          result: 'success',
+          status: 0,
+          encrypted: true,
+          authenticated: true,
+          bonded: true,
+          key_size: 16,
+        },
+      });
+      expect(decode(this, 46, [...ADDRESS_BYTES, 0, 0x01, 7])).to.deep.equal({
+        pairing_result: {
+          address: ADDRESS,
+          result: 'success',
+          status: 0,
+          encrypted: true,
+          authenticated: false,
+          bonded: false,
+          key_size: 7,
+        },
+      });
+      expect(decode(this, 46, [...ADDRESS_BYTES, 13, 0, 0])).to.deep.equal({
+        pairing_result: {
+          address: ADDRESS,
+          result: 'failed',
+          status: 13,
+          encrypted: false,
+          authenticated: false,
+          bonded: false,
+          key_size: 0,
+        },
+      });
+      expect(decode(this, 47, [...ADDRESS_BYTES, 1])).to.deep.equal({
+        passkey_request: { address: ADDRESS, action: 'input' },
+      });
+      expect(decode(this, 47, [...ADDRESS_BYTES, 2])).to.deep.equal({
+        passkey_request: { address: ADDRESS, action: 'unknown' },
+      });
+    });
+
+    it('bond get, set and delete', function () {
+      expect(
+        encode(this, { get_bond: { address: ADDRESS, address_type: 'random' } })
+      ).to.deep.equal([11, 48, 7, ...ADDRESS_BYTES, 1]);
+      expect(encode(this, { get_bond: { address: ADDRESS } })).to.deep.equal([
+        11,
+        48,
+        7,
+        ...ADDRESS_BYTES,
+        0,
+      ]);
+      expect(
+        encode(this, {
+          delete_bond: { address: ADDRESS, address_type: 'random' },
+        })
+      ).to.deep.equal([11, 50, 7, ...ADDRESS_BYTES, 1]);
+      // address, address type, key size, flags(authenticated, sc), ediv, rand, ltk
+      expect(
+        encode(this, {
+          set_bond: {
+            address: ADDRESS,
+            address_type: 'random',
+            key_size: 7,
+            authenticated: true,
+            secure_connection: false,
+            ediv: 0x1234,
+            rand: [1, 2, 3, 4, 5, 6, 7, 8],
+            ltk: LTK,
+          },
+        })
+      ).to.deep.equal([
+        11,
+        49,
+        35,
+        ...ADDRESS_BYTES,
+        1,
+        7,
+        0x01,
+        0x34,
+        0x12,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        ...LTK,
+      ]);
+      // secure connections: neither ediv nor rand
+      expect(
+        encode(this, {
+          set_bond: { address: ADDRESS, secure_connection: true, ltk: LTK },
+        })
+      ).to.deep.equal([
+        11,
+        49,
+        35,
+        ...ADDRESS_BYTES,
+        0,
+        16,
+        0x02,
+        0,
+        0,
+        ...new Array(8).fill(0),
+        ...LTK,
+      ]);
+      expect(
+        isInvalid(this, { set_bond: { address: ADDRESS, ltk: LTK.slice(1) } })
+      ).to.be.true;
+      expect(isInvalid(this, { set_bond: { address: ADDRESS } })).to.be.true;
+      expect(
+        isInvalid(this, {
+          set_bond: { address: ADDRESS, ltk: LTK, key_size: 6 },
+        })
+      ).to.be.true;
+      expect(
+        isInvalid(this, { set_bond: { address: ADDRESS, ltk: LTK, rand: [1] } })
+      ).to.be.true;
+
+      // address, status, key size, flags, ediv, rand, ltk
+      expect(
+        decode(this, 48, [
+          ...ADDRESS_BYTES,
+          0,
+          16,
+          0x03,
+          0x34,
+          0x12,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          ...LTK,
+        ])
+      ).to.deep.equal({
+        get_bond_result: {
+          address: ADDRESS,
+          result: 'success',
+          status: 0,
+          key_size: 16,
+          authenticated: true,
+          secure_connection: true,
+          ediv: 0x1234,
+          rand: [1, 2, 3, 4, 5, 6, 7, 8],
+          ltk: LTK,
+        },
+      });
+      expect(decode(this, 48, [...ADDRESS_BYTES, 1])).to.deep.equal({
+        get_bond_result: { address: ADDRESS, result: 'failed', status: 1 },
+      });
+      // A bond without all of its fields is no bond.
+      expect(decode(this, 48, [...ADDRESS_BYTES, 0, 16, 0])).to.deep.equal({
+        get_bond_result: { address: ADDRESS, result: 'failed', status: 0 },
+      });
+      expect(decode(this, 49, [...ADDRESS_BYTES, 0])).to.deep.equal({
+        set_bond_result: { address: ADDRESS, result: 'success', status: 0 },
+      });
+      expect(decode(this, 49, [...ADDRESS_BYTES, 3])).to.deep.equal({
+        set_bond_result: { address: ADDRESS, result: 'failed', status: 3 },
+      });
+      expect(decode(this, 50, [...ADDRESS_BYTES, 0])).to.deep.equal({
+        delete_bond_result: { address: ADDRESS, result: 'success', status: 0 },
+      });
+    });
+
+    // The request validator of the tests does not follow the $ref of this
+    // schema. compress() validates it with the schemas of the SDK.
+    const servicesPayload = (ctx, services) => {
+      const manager = ctx.obniz.wsCommandManager;
+      const frames = manager.binary2frame(
+        manager.compress({ ble: { set_services: services } })
+      );
+      expect(frames.length).to.equal(1);
+      expect(frames[0].module).to.equal(11);
+      expect(frames[0].func).to.equal(20);
+      return Array.from(frames[0].payload);
+    };
+
+    it('set services with descriptors', function () {
+      const services = [
+        {
+          uuid: 'fff0',
+          characteristics: [
+            {
+              uuid: 'fff1',
+              properties: ['read', 'notify'],
+              data: [7],
+              descriptors: [
+                { uuid: '2901', permissions: ['read'], data: [0x48, 0x69] },
+                {
+                  uuid: '2904',
+                  permissions: [
+                    'read',
+                    'read_encrypted',
+                    'read_encrypted_mitm',
+                    'write',
+                    'write_encrypted',
+                    'write_encrypted_mitm',
+                  ],
+                },
+              ],
+            },
+            { uuid: 'fff2', properties: ['write'] },
+          ],
+        },
+        { uuid: 'fff3' },
+      ];
+      expect(servicesPayload(this, services)).to.deep.equal([
+        // 2 services, bit7: descriptors follow every characteristic
+        0x82,
+        ...uuid16(0xfff0),
+        2,
+        // uuid, permissions(2), properties, length(2), value
+        ...uuid16(0xfff1),
+        0x01,
+        0,
+        0x12,
+        1,
+        0,
+        7,
+        // descriptor count, then uuid, permissions, length(2), value
+        2,
+        ...uuid16(0x2901),
+        0x01,
+        2,
+        0,
+        0x48,
+        0x69,
+        ...uuid16(0x2904),
+        0x77,
+        0,
+        0,
+        ...uuid16(0xfff2),
+        0x10,
+        0,
+        0x08,
+        0,
+        0,
+        0,
+        ...uuid16(0xfff3),
+        0,
+      ]);
+      // A descriptor is readable and writable unless told otherwise.
+      const single = servicesPayload(this, [
+        {
+          uuid: 'fff0',
+          characteristics: [{ uuid: 'fff1', descriptors: [{ uuid: '2901' }] }],
+        },
+      ]);
+      expect(single[0]).to.equal(0x81);
+      expect(single.slice(-3)).to.deep.equal([0x11, 0, 0]);
+      // A long value keeps its 16 bit little endian length.
+      const long = servicesPayload(this, [
+        {
+          uuid: 'fff0',
+          characteristics: [
+            {
+              uuid: 'fff1',
+              descriptors: [{ uuid: '2901', data: new Array(300).fill(5) }],
+            },
+          ],
+        },
+      ]);
+      expect(long.slice(-302, -300)).to.deep.equal([0x2c, 0x01]);
+
+      // Without descriptors the table is the one obnizOS 8.0.0-beta.7 knows.
+      const plain = servicesPayload(this, [
+        {
+          uuid: 'fff0',
+          characteristics: [{ uuid: 'fff1', data: [7], descriptors: [] }],
+        },
+      ]);
+      expect(plain).to.deep.equal([
+        1,
+        ...uuid16(0xfff0),
+        1,
+        ...uuid16(0xfff1),
+        0x11,
+        0,
+        0x0a,
+        1,
+        0,
+        7,
+      ]);
+    });
+
+    it('set services refuses descriptors that obnizOS cannot serve', function () {
+      const compress = (descriptors, count = 1) =>
+        servicesPayload(this, [
+          {
+            uuid: 'fff0',
+            characteristics: [...new Array(count).keys()].map((i) => ({
+              uuid: 'ff1' + i.toString(16),
+              properties: ['read', 'notify'],
+              descriptors,
+            })),
+          },
+        ]);
+      expect(() => compress([{ uuid: '2902' }])).to.throw(/2902/);
+      expect(() =>
+        compress([{ uuid: '00002902-0000-1000-8000-00805F9B34FB' }])
+      ).to.throw(/2902/);
+      expect(() =>
+        compress([{ uuid: '2901', permissions: ['write_signed'] }])
+      ).to.throw(/write_signed/);
+      const four = ['2901', '2903', '2904', '2905'].map((uuid) => ({ uuid }));
+      expect(compress(four, 4)[0]).to.equal(0x81);
+      expect(() => compress(four.concat([{ uuid: '2906' }]), 4)).to.throw(
+        /16 descriptors/
+      );
+    });
+
+    it('names the new commands in a generic command error', function () {
+      const names = {
+        20: 'set services',
+        29: 'write local descriptor',
+        30: 'read local descriptor',
+        46: 'pairing',
+        47: 'passkey',
+        48: 'get bond',
+        49: 'set bond',
+        50: 'delete bond',
+      };
+      for (const func of Object.keys(names)) {
+        const error = decode(this, 0xff, [0, 2, Number(func)]).error;
+        expect(error.function_code).to.equal(Number(func));
+        expect(error.message).to.equal(
+          `obnizOS rejected ble command(${names[func]}) error=2`
+        );
+      }
+    });
   });
 });

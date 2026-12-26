@@ -1,0 +1,48 @@
+## YAML Template.
+##---
+$schema: http://json-schema.org/draft-04/schema#
+id: "/request/ble/central/bond_set"
+related: "/response/ble/central/bond_set"
+description: "Store a bond for a peer. obnizOS >= 8.0.0"
+
+type: object
+required: [set_bond]
+properties:
+  set_bond:
+    type: object
+    required: [address, ltk]
+    additionalProperties: false
+    properties:
+      address: {$ref: "/deviceAddress" }
+      address_type:
+        type: string
+        enum: [public, random]
+        default: public
+      key_size:
+        type: integer
+        minimum: 7
+        maximum: 16
+        default: 16
+      authenticated:
+        type: boolean
+        default: false
+      secure_connection:
+        type: boolean
+        default: false
+      ediv:
+        type: integer
+        minimum: 0
+        maximum: 65535
+        default: 0
+      rand:
+        description: "8 bytes in the order they are sent over the air"
+        type: array
+        minItems: 8
+        maxItems: 8
+        items: {type: integer, minimum: 0, maximum: 255}
+      ltk:
+        description: "16 bytes in the order they are sent over the air"
+        type: array
+        minItems: 16
+        maxItems: 16
+        items: {type: integer, minimum: 0, maximum: 255}

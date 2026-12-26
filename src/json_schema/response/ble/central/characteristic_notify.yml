@@ -15,5 +15,8 @@ properties:
       address: {$ref: "/deviceAddress"}
       service_uuid: {$ref: "/uuid"}
       characteristic_uuid: {$ref: "/uuid"}
+      is_notify:
+        type: boolean
+        description: "true for notification, false for indication"
       data: {$ref: "/dataArray" }
 

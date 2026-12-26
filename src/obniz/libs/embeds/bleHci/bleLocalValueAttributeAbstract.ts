@@ -2,6 +2,7 @@
  * @packageDocumentation
  * @module ObnizCore.Components.Ble.Hci
  */
+import { BleDeviceAddress } from './bleTypes';
 import { BleLocalAttributeAbstract } from './bleLocalAttributeAbstract';
 
 /**
@@ -13,6 +14,31 @@ export class BleLocalValueAttributeAbstract<
 > extends BleLocalAttributeAbstract<ParentClass, ChildrenClass> {
   constructor(params: any) {
     super(params);
+  }
+
+  /** @ignore */
+  protected _nativeBindings() {
+    const service =
+      this.parentName === 'characteristic'
+        ? this.characteristic?.service
+        : this.service;
+    return service?.peripheral?._getNimbleBindings();
+  }
+
+  /** @ignore */
+  public writeFromRemoteWait(): Promise<number[]> {
+    if (!this._nativeBindings()) {
+      return super.writeFromRemoteWait();
+    }
+    return new Promise((resolve) => {
+      this.emitter.once('onwritefromremote', (params) => resolve(params.data));
+    });
+  }
+
+  /** @ignore */
+  public _writtenByPeer(address: BleDeviceAddress, data: number[]) {
+    this.data = data;
+    this.notifyFromServer('onwritefromremote', { address, data });
   }
 
   /**
@@ -28,6 +54,23 @@ export class BleLocalValueAttributeAbstract<
    * @param data
    */
   public async writeWait(data: any): Promise<boolean> {
+    const native = this._nativeBindings();
+    if (native) {
+      if (this.parentName === 'characteristic') {
+        await native.writeDescriptorWait(
+          this.characteristic.service.uuid,
+          this.characteristic.uuid,
+          this.uuid,
+          data
+        );
+      } else {
+        await native.writeCharacteristicWait(
+          this.service.uuid,
+          this.uuid,
+          data
+        );
+      }
+    }
     this.data = data;
     this.notifyFromServer('onwrite', { result: 'success' });
     return true;
@@ -46,6 +89,14 @@ export class BleLocalValueAttributeAbstract<
    * ```
    */
   public async readWait(): Promise<number[]> {
+    const native = this._nativeBindings();
+    if (native && this.parentName === 'characteristic') {
+      this.data = await native.readDescriptorWait(
+        this.characteristic.service.uuid,
+        this.characteristic.uuid,
+        this.uuid
+      );
+    }
     this.notifyFromServer('onread', { data: this.data });
     return this.data;
   }

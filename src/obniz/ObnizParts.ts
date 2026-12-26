@@ -160,6 +160,7 @@ export abstract class ObnizParts extends ObnizConnection {
       .filter(
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         ([, p]: [string, any]) =>
+          p.AutoDetect !== false &&
           p.AvailableBleMode !== undefined &&
           typeof p.getDeviceMode === 'function'
       )

@@ -17,6 +17,7 @@ import {
   UUID,
 } from './bleTypes';
 import { SmpEncryptOptions } from './protocol/central/smp';
+import { NimbleBindings } from './protocol/nimble/bindings';
 import { retry } from '../../utils/retry';
 import { HciPhy } from './protocol/hci';
 
@@ -618,7 +619,16 @@ export class BleRemotePeripheral {
       this._connectSetting.retry ?? 1,
       async () => {
         try {
-          if (this._extended) {
+          if (this.obnizBle.isNimble) {
+            // obnizOS >= 8.0.0 pairs by itself when the peripheral asks for it,
+            // so it gets the keys and the passkey ability before connecting.
+            ((this.obnizBle
+              .centralBindings as unknown) as NimbleBindings).setConnectPairingOption(
+              this.address,
+              this._connectSetting.pairingOption
+            );
+          }
+          if (this._extended || this.obnizBle.isNimble) {
             await this.obnizBle.centralBindings.connectExtendedWait(
               this.address,
               mtuRequest,
