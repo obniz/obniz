@@ -337,6 +337,7 @@ export abstract class ObnizConnection extends EventEmitter<
   private _isLoopProcessing = false;
   private _nextLoopTimeout: ReturnType<typeof setTimeout> | null = null;
   private _nextPingTimeout: ReturnType<typeof setTimeout> | null = null;
+  private _cloudPingInterval: ReturnType<typeof setInterval> | null = null;
   private _nextAutoConnectLoopTimeout: ReturnType<
     typeof setTimeout
   > | null = null;
@@ -555,6 +556,11 @@ export abstract class ObnizConnection extends EventEmitter<
    */
   public async closeWait() {
     this.autoConnect = false;
+    if (!this.socket) {
+      // Waiting for the next retry. There is nothing to close, so no close event comes.
+      this.connectionState = 'closed';
+      return;
+    }
     if (
       this.connectionState === 'connecting' ||
       this.connectionState === 'connected' ||
@@ -897,7 +903,12 @@ export abstract class ObnizConnection extends EventEmitter<
     this._print_debug('connecting to ' + url);
 
     return new Promise<void>((resolve, reject) => {
+      let timeout: ReturnType<typeof setTimeout> | null = null;
       const release = () => {
+        if (timeout) {
+          clearTimeout(timeout);
+          timeout = null;
+        }
         if (redirect) {
           this.off('_cloudConnectRedirect', redirect);
           redirect = null;
@@ -930,6 +941,11 @@ export abstract class ObnizConnection extends EventEmitter<
       this.once('_cloudConnectClose', closed);
 
       this.socket = this._createCloudSocket(url);
+
+      // The server may accept TCP but never answer. Do not wait forever.
+      timeout = setTimeout(() => {
+        this.wsOnClose('connection timeout');
+      }, 30 * 1000);
     });
   }
 
@@ -1035,6 +1051,7 @@ export abstract class ObnizConnection extends EventEmitter<
   }
 
   protected _disconnectCloud(notify = true) {
+    this._stopCloudPingLoopInBackground();
     this._disconnectLocal();
     if (this.socket) {
       if (this.socket.readyState <= 1) {
@@ -1092,6 +1109,7 @@ export abstract class ObnizConnection extends EventEmitter<
       promise = this._runUserCreatedFunction(this.onconnect, this);
     }
     this._startPingLoopInBackground();
+    this._startCloudPingLoopInBackground();
     if (promise instanceof Promise) {
       promise.finally(() => {
         this._startLoopInBackgroundWait();
@@ -1383,6 +1401,56 @@ export abstract class ObnizConnection extends EventEmitter<
     if (this._nextPingTimeout) {
       clearTimeout(this._nextPingTimeout);
       this._nextPingTimeout = null;
+    }
+  }
+
+  /**
+   * Disconnect when obniz Cloud does not answer for 40-60 seconds. Then auto_connect reconnects.
+   *
+   * If the server goes down without closing TCP, the close event never comes and we would stay "connected" forever.
+   * obniz Cloud answers these WebSocket pings by itself. They never reach the device.
+   */
+  private _startCloudPingLoopInBackground() {
+    this._stopCloudPingLoopInBackground();
+    const socket = this.socket;
+    if (
+      !socket ||
+      !this.isNode ||
+      typeof socket.ping !== 'function' || // browsers cannot send pings
+      (this.constructor as typeof ObnizConnection).isIpAddress(this.id) // not obniz Cloud but a device
+    ) {
+      return;
+    }
+
+    let unanswered = 0;
+    let queuedBytes = 0;
+    const onReceive = () => {
+      unanswered = 0;
+    };
+    socket.on('pong', onReceive);
+    socket.on('message', onReceive);
+    this._cloudPingInterval = setInterval(() => {
+      if (socket.readyState !== 1) {
+        return; // already closing
+      }
+      // The answer is late while a lot of data is being sent. As long as the queue gets shorter, it is alive.
+      if (socket.bufferedAmount < queuedBytes) {
+        unanswered = 0;
+      }
+      queuedBytes = socket.bufferedAmount;
+      if (unanswered >= 2) {
+        this.wsOnClose('no response from obniz Cloud');
+        return;
+      }
+      unanswered++;
+      socket.ping();
+    }, 20 * 1000);
+  }
+
+  private _stopCloudPingLoopInBackground() {
+    if (this._cloudPingInterval) {
+      clearInterval(this._cloudPingInterval);
+      this._cloudPingInterval = null;
     }
   }
 

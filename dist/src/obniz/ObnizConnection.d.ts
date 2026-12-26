@@ -280,6 +280,7 @@ export declare abstract class ObnizConnection extends EventEmitter<ObnizConnecti
     private _isLoopProcessing;
     private _nextLoopTimeout;
     private _nextPingTimeout;
+    private _cloudPingInterval;
     private _nextAutoConnectLoopTimeout;
     private _lastDataReceivedAt;
     private _autoConnectTimeout?;
@@ -467,6 +468,14 @@ export declare abstract class ObnizConnection extends EventEmitter<ObnizConnecti
     private _stopAutoConnectLoopInBackground;
     private _startPingLoopInBackground;
     _stopPingLoopInBackground(): void;
+    /**
+     * Disconnect when obniz Cloud does not answer for 40-60 seconds. Then auto_connect reconnects.
+     *
+     * If the server goes down without closing TCP, the close event never comes and we would stay "connected" forever.
+     * obniz Cloud answers these WebSocket pings by itself. They never reach the device.
+     */
+    private _startCloudPingLoopInBackground;
+    private _stopCloudPingLoopInBackground;
     protected throwErrorIfOffline(): void;
     startTrafficMeasurement(ceil?: number): void;
     getTrafficData(): {
