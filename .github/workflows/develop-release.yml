@@ -22,8 +22,8 @@ jobs:
       - name: Switch release brunch
         run: git switch develop-release
 
-      - name: Merge from develop
-        run: git merge develop --no-commit
+      - name: Sync tree from develop
+        run: git restore --source=origin/develop --staged --worktree .
 
       - uses: actions/setup-node@v3
         with:
@@ -36,9 +36,6 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Edit .gitignore
-        run: sed -i -z 's/\ndist\n//' .gitignore
-
       - name: Build
         run: npm run build
 
@@ -48,7 +45,7 @@ jobs:
       - name: Add files
         run: |
           git add .
-          git reset .gitignore
+          git add --force dist obniz.js # ignored on develop
 
       - name: Commit builds
         run: git commit -m "update builds" -n
